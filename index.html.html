@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGM - BEYOND GENTLEMEN | Luxury Men's Store</title>
-  
-  <!-- Google Fonts: Inter & Playfair Display for subtle luxury touches -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <title>BGM — BEYOND GENTLEMEN | Luxury Menswear & Accessories</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -23,20 +23,19 @@
           colors: {
             bgm: {
               bg: '#121316',
+              surface: '#16171B',
               card: '#1C1D21',
               cardHover: '#222429',
               border: '#2C2E33',
-              gold: '#E2C275',
-              goldHover: '#D4B262',
-              goldDark: '#B89748',
+              gold: '#D8BA68',
+              goldLight: '#E8CD82',
+              goldDark: '#B59645',
               muted: '#9CA3AF',
-              green: '#247A4B',
-              orange: '#C8523B',
             }
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -47,7 +46,7 @@
       overflow-x: hidden;
     }
 
-    /* Custom sleek dark scrollbar */
+    /* Custom Dark Luxury Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -60,10 +59,10 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #E2C275;
+      background: #D8BA68;
     }
 
-    /* Hide scrollbar for horizontal category bar on small screens */
+    /* Hide scrollbar for horizontal category bar on small viewports */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -71,98 +70,122 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-modal {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#E2C275] selection:text-[#121316]">
+<body class="min-h-screen flex flex-col bg-[#121316] text-gray-100 selection:bg-[#D8BA68] selection:text-[#121316]">
 
-  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <!-- ==================== STICKY HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-[#121316]/95 backdrop-blur-md border-b border-[#2C2E33]/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        
-        <!-- Left: BGM Custom Geometric Crown/Monogram Logo -->
-        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <!-- Custom Geometric Gold Crown/Monogram SVG matching sample -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+
+        <!-- Left: Custom Gold Geometric BGM Monogram/Crown + Wordmark -->
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-              <path d="M32 6L38 18L50 12L46 38L32 56L18 38L14 12L26 18L32 6Z" stroke="#E2C275" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M22 22V42L32 48L42 42V22" stroke="#E2C275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M32 14V48" stroke="#E2C275" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M16 28L32 36L48 28" stroke="#E2C275" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="32" cy="4" r="2" fill="#E2C275"/>
-              <circle cx="13" cy="10" r="1.8" fill="#E2C275"/>
-              <circle cx="51" cy="10" r="1.8" fill="#E2C275"/>
+              <path d="M32 6L38 18L50 12L46 38L32 56L18 38L14 12L26 18L32 6Z" stroke="#D8BA68" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M22 22V42L32 48L42 42V22" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M32 14V48" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M16 28L32 36L48 28" stroke="#D8BA68" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="32" cy="4" r="2" fill="#D8BA68" />
+              <circle cx="13" cy="10" r="1.8" fill="#D8BA68" />
+              <circle cx="51" cy="10" r="1.8" fill="#D8BA68" />
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="text-2xl sm:text-[26px] font-bold tracking-wider text-[#E2C275] leading-none">BGM</span>
-            <span class="text-[8px] sm:text-[9px] font-semibold tracking-[0.22em] text-[#E2C275]/90 uppercase mt-1">BEYOND GENTLEMEN</span>
+            <span class="text-2xl sm:text-[26px] font-bold tracking-wider text-[#D8BA68] leading-none">BGM</span>
+            <span class="text-[8px] sm:text-[9px] font-semibold tracking-[0.22em] text-[#D8BA68]/90 uppercase mt-1">BEYOND GENTLEMEN</span>
           </div>
-        </a>
+        </button>
 
-        <!-- Center: Rounded Search Bar with Solid Gold Search Button -->
+        <!-- Center: Rounded Search Bar with Integrated Gold Search Button -->
         <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-lg mx-auto">
-          <div class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#E2C275] rounded-full overflow-hidden transition-colors duration-200 shadow-inner">
-            <input 
-              type="text" 
+          <form id="searchForm" class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#D8BA68] rounded-full overflow-hidden transition-colors duration-200">
+            <input
+              type="text"
               id="searchInput"
-              oninput="handleSearch(this.value)"
-              placeholder="Search watches, wallets, shoes..." 
+              placeholder="Search watches, wallets, shoes..."
+              autocomplete="off"
               class="w-full bg-transparent text-sm text-gray-100 placeholder-[#9CA3AF] pl-5 pr-3 py-2.5 focus:outline-none"
             />
-            <button 
+            <button
+              type="button"
               id="clearSearchBtn"
-              onclick="clearSearch()"
               title="Clear search"
-              class="hidden text-gray-400 hover:text-white px-2 focus:outline-none"
+              class="hidden text-gray-400 hover:text-white px-2 focus:outline-none cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <button 
-              onclick="triggerSearchFocus()"
+            <button
+              type="submit"
               aria-label="Search"
-              class="bg-[#E2C275] hover:bg-[#D4B262] active:bg-[#B89748] text-[#121316] px-5 py-2.5 flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              class="bg-[#D8BA68] hover:bg-[#E8CD82] active:bg-[#B59645] text-[#121316] px-5 py-2.5 flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
               </svg>
             </button>
-          </div>
+          </form>
         </div>
 
         <!-- Right: Admin Panel Pill Button, Profile Icon & Wishlist Heart with Gold Badge -->
-        <div class="order-2 md:order-3 flex items-center gap-3 sm:gap-4">
-          <button 
-            onclick="openAdminModal()"
-            class="bg-[#E2C275] hover:bg-[#D4B262] active:scale-95 text-[#121316] font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-[#E2C275]/10 cursor-pointer"
+        <div class="order-2 md:order-3 flex items-center gap-2.5 sm:gap-3.5">
+          <button
+            type="button"
+            id="adminNavBtn"
+            class="bg-[#D8BA68] hover:bg-[#E8CD82] active:scale-95 text-[#121316] font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-[#D8BA68]/10 flex items-center gap-2 cursor-pointer"
           >
-            Admin Panel
+            <span id="adminStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-700"></span>
+            <span id="adminNavLabel">Admin Panel</span>
           </button>
 
-          <!-- User Profile / Orders Icon -->
-          <!-- User Profile / Showcase Info Icon -->
-          <button 
-            onclick="openOrdersModal()"
-            title="Account & Showcase Info"
-            class="p-2 text-gray-200 hover:text-[#E2C275] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
+          <!-- User / Account Status Icon Button -->
+          <button
+            type="button"
+            id="profileNavBtn"
+            title="Admin Account"
+            class="p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
             </svg>
+            <span id="authActiveBadge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121316]"></span>
           </button>
 
-          <!-- Wishlist Heart Icon with Gold Notification Badge -->
-          <button 
-            onclick="openWishlistModal()"
-            title="Wishlist"
-            class="p-2 text-gray-200 hover:text-[#E2C275] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
+          <!-- Wishlist Heart Icon Button with Live Gold Counter -->
+          <button
+            type="button"
+            id="wishlistNavBtn"
+            title="Saved Wishlist"
+            class="p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
-            <span id="wishlistCountBadge" class="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-[#E2C275] text-[#121316] text-[11px] font-bold rounded-full flex items-center justify-center shadow">
+            <span id="wishlistCountBadge" class="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-[#D8BA68] text-[#121316] text-[11px] font-bold rounded-full flex items-center justify-center shadow">
               0
             </span>
           </button>
@@ -172,55 +195,339 @@
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    
-    <!-- Category Filter Bar -->
-    <nav aria-label="Product Categories" class="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-8">
-      <button onclick="selectCategory('All')" data-category="All" class="category-pill active px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm">
-        All
-      </button>
-      <button onclick="selectCategory('Watches')" data-category="Watches" class="category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60">
-        Watches
-      </button>
-      <button onclick="selectCategory('Wallets')" data-category="Wallets" class="category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60">
-        Wallets
-      </button>
-      <button onclick="selectCategory('Shoes')" data-category="Shoes" class="category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60">
-        Shoes
-      </button>
-      <button onclick="selectCategory('Perfumes')" data-category="Perfumes" class="category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60">
-        Perfumes
-      </button>
-      <button onclick="selectCategory('Apparel')" data-category="Apparel" class="category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60">
-        Apparel
-      </button>
-    </nav>
 
-    <!-- Active Filter / Results Status (Subtle, only shows when searching or filtered) -->
-    <div id="filterStatusBar" class="hidden flex items-center justify-between mb-5 text-sm text-[#9CA3AF]">
-      <span id="resultsCountText">Showing 8 luxury items</span>
-      <button onclick="resetFilters()" class="text-[#E2C275] hover:underline text-xs font-medium cursor-pointer">Reset Filters</button>
-    </div>
+    <!-- ==================== 1. CATALOG VIEW ==================== -->
+    <section id="catalogView">
+      <!-- Centered Category Filter Pills -->
+      <nav aria-label="Product Categories" id="categoryFilters" class="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-8">
+        <button type="button" data-category="All" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm">
+          All
+        </button>
+        <button type="button" data-category="Watches" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
+          Watches
+        </button>
+        <button type="button" data-category="Wallets" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
+          Wallets
+        </button>
+        <button type="button" data-category="Shoes" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
+          Shoes
+        </button>
+        <button type="button" data-category="Perfumes" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
+          Perfumes
+        </button>
+        <button type="button" data-category="Apparel" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
+          Apparel
+        </button>
+      </nav>
 
-    <!-- Product Grid (4 Columns on Desktop, 2 on Tablet, 1 on Mobile) -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Product cards dynamically injected via JavaScript -->
-    </div>
-
-    <!-- Empty State when no products match -->
-    <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center">
-      <div class="w-16 h-16 rounded-full bg-[#1C1D21] border border-[#2C2E33] flex items-center justify-center mb-4 text-[#E2C275]">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
-        </svg>
+      <!-- Subtle Status / Filter Bar -->
+      <div id="catalogMetaBar" class="hidden flex items-center justify-between mb-5 text-xs sm:text-sm text-[#9CA3AF]">
+        <span id="catalogStatus">Loading luxury collection...</span>
+        <button type="button" id="resetFiltersBtn" class="hidden text-[#D8BA68] hover:underline font-medium cursor-pointer">
+          Reset Filters
+        </button>
       </div>
-      <h3 class="text-lg font-semibold text-white mb-1">No matching items found</h3>
-      <p class="text-sm text-[#9CA3AF] max-w-md mb-5">We couldn't find any gentleman's essentials matching your search or category selection.</p>
-      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-[#E2C275] text-[#121316] text-sm font-semibold hover:bg-[#D4B262] transition-colors cursor-pointer">
-        View All Collections
-      </button>
-    </div>
+
+      <!-- Loading Skeletons (Shown while connecting to Firestore) -->
+      <div id="loadingSkeletons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-3.5 animate-pulse">
+          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
+          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        </div>
+        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-3.5 animate-pulse hidden sm:block">
+          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
+          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        </div>
+        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-3.5 animate-pulse hidden lg:block">
+          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
+          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        </div>
+        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-3.5 animate-pulse hidden lg:block">
+          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
+          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
+          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        </div>
+      </div>
+
+      <!-- 4-Column Responsive Product Grid -->
+      <div id="productsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <!-- Empty Catalog / Search State -->
+      <div id="emptyCatalogState" class="hidden flex-col items-center justify-center py-20 text-center bg-[#1C1D21]/50 border border-[#2C2E33] rounded-2xl px-4">
+        <div class="w-14 h-14 rounded-full bg-[#1C1D21] border border-[#2C2E33] flex items-center justify-center mb-4 text-[#D8BA68]">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
+        <h3 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No products available</h3>
+        <p id="emptyStateSubtitle" class="text-sm text-[#9CA3AF] max-w-md mb-5">
+          Sign in to the Admin Panel to publish luxury watches, wallets, shoes, perfumes, or apparel.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="emptyResetBtn" class="hidden px-5 py-2.5 rounded-full bg-[#D8BA68] text-[#121316] text-sm font-semibold hover:bg-[#E8CD82] transition-colors cursor-pointer">
+            View All Items
+          </button>
+          <button type="button" id="emptyGoAdminBtn" class="px-5 py-2.5 rounded-full border border-[#D8BA68] text-[#D8BA68] hover:bg-[#D8BA68] hover:text-[#121316] text-sm font-semibold transition-colors cursor-pointer">
+            Open Admin Panel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ADMIN PORTAL VIEW ==================== -->
+    <section id="adminView" class="hidden">
+      <!-- Top Back Navigation -->
+      <div class="mb-6 flex items-center justify-between">
+        <button type="button" id="adminBackToStoreBtn" class="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#D8BA68] transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Back to Storefront</span>
+        </button>
+        <span class="text-xs uppercase tracking-[0.2em] text-[#D8BA68]/80 font-semibold">BGM Portal</span>
+      </div>
+
+      <!-- A. Admin Sign-In Box (When Logged Out) -->
+      <div id="adminLoginBox" class="max-w-md mx-auto rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-[#D8BA68]/15 border border-[#D8BA68]/40 flex items-center justify-center text-[#D8BA68]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-white">BGM Admin Sign In</h2>
+            <p class="text-xs text-[#9CA3AF]">Authenticated access via Firebase</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Admin Email</label>
+            <input
+              id="loginEmail"
+              type="email"
+              required
+              placeholder="admin@beyondgentlemen.com"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+            />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Password</label>
+            <input
+              id="loginPassword"
+              type="password"
+              required
+              placeholder="••••••••"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+            />
+          </div>
+
+          <div id="loginError" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-red-300"></div>
+
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10"
+          >
+            Sign In to Admin Workspace
+          </button>
+        </form>
+      </div>
+
+      <!-- B. Admin Dashboard (When Logged In) -->
+      <div id="adminDashboard" class="hidden space-y-6">
+        <!-- Admin Header Bar -->
+        <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs uppercase tracking-widest text-[#D8BA68] font-semibold">Live Cloud Sync Active</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">BGM Storefront Management</h2>
+            <p id="adminUserEmail" class="text-xs text-[#9CA3AF] mt-0.5"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-[#121316] border border-[#2C2E33] text-xs">
+              <span class="text-[#9CA3AF]">Published Items:</span>
+              <span id="adminTopCount" class="font-bold text-[#D8BA68] ml-1">0</span>
+            </div>
+            <button
+              type="button"
+              id="seedSamplesBtn"
+              class="px-4 py-2 rounded-xl bg-[#121316] hover:bg-[#222429] text-[#D8BA68] border border-[#D8BA68]/40 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              + Load 4 Sample BGM Products
+            </button>
+            <button
+              type="button"
+              id="logoutBtn"
+              class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Admin Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Add / Edit Product Form -->
+          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
+            <div class="flex items-center justify-between mb-5">
+              <h3 id="formTitle" class="text-base font-bold text-white uppercase tracking-wider">Add New Product</h3>
+              <button type="button" id="cancelEditBtn" class="hidden text-xs text-[#D8BA68] hover:underline font-medium cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="productForm" class="space-y-4">
+              <input type="hidden" id="editProductId" />
+              <input type="hidden" id="existingImageUrl" />
+
+              <div>
+                <label for="prodName" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Product Title *</label>
+                <input
+                  id="prodName"
+                  type="text"
+                  required
+                  placeholder="e.g., Premium metal-strap"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="prodCategory" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Category *</label>
+                  <select
+                    id="prodCategory"
+                    required
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                  >
+                    <option value="Watches">Watches</option>
+                    <option value="Wallets">Wallets</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Perfumes">Perfumes</option>
+                    <option value="Apparel">Apparel</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="prodPrice" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Price (PKR) *</label>
+                  <input
+                    id="prodPrice"
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                    placeholder="4500"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="prodStockStatus" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Availability Status *</label>
+                <select
+                  id="prodStockStatus"
+                  required
+                  class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                >
+                  <option value="In Stock">In Stock</option>
+                  <option value="Limited Stock">Limited Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+              </div>
+
+              <!-- Cloudinary Photo Upload + Direct Image URL Fallback -->
+              <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
+                <div>
+                  <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1.5">
+                    Upload Product Photo (Cloudinary) <span id="photoReqStar">*</span>
+                  </label>
+                  <input
+                    id="prodImageFile"
+                    type="file"
+                    accept="image/*"
+                    class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D8BA68]/20 file:text-[#D8BA68] hover:file:bg-[#D8BA68]/30 cursor-pointer"
+                  />
+                </div>
+
+                <div class="relative flex items-center py-0.5">
+                  <div class="flex-grow border-t border-[#2C2E33]"></div>
+                  <span class="flex-shrink mx-2 text-[10px] uppercase tracking-widest text-[#9CA3AF]">OR Image URL</span>
+                  <div class="flex-grow border-t border-[#2C2E33]"></div>
+                </div>
+
+                <div>
+                  <input
+                    id="prodImageUrlInput"
+                    type="url"
+                    placeholder="https://images.unsplash.com/..."
+                    class="w-full px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  />
+                </div>
+
+                <div id="imagePreviewWrap" class="hidden pt-1 flex items-center gap-3">
+                  <img id="imagePreview" src="" alt="Preview" class="w-16 h-16 object-cover rounded-lg border border-[#2C2E33]" />
+                  <span class="text-xs text-[#9CA3AF]">Selected image preview</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="prodDesc" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Description</label>
+                <textarea
+                  id="prodDesc"
+                  rows="3"
+                  placeholder="Material, craftsmanship, dimensions, scent notes, or sizing..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                ></textarea>
+              </div>
+
+              <div id="formMessage" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"></div>
+
+              <button
+                type="submit"
+                id="saveProductBtn"
+                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10"
+              >
+                Publish Product
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Firestore Inventory List -->
+          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+                Published Inventory (<span id="adminCount">0</span>)
+              </h3>
+              <input
+                id="adminSearchInput"
+                type="text"
+                placeholder="Filter inventory..."
+                class="w-full sm:w-56 px-3.5 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+              />
+            </div>
+
+            <div id="adminProductList" class="space-y-3 max-h-[640px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -228,848 +535,1274 @@
   <footer class="border-t border-[#2C2E33]/80 bg-[#121316] mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
       <div class="flex items-center gap-2">
-        <span class="font-bold text-[#E2C275] tracking-wider text-sm">BGM</span>
+        <span class="font-bold text-[#D8BA68] tracking-wider text-sm">BGM</span>
         <span>&bull;</span>
-        <span>BEYOND GENTLEMEN</span>
+        <span class="tracking-widest uppercase">BEYOND GENTLEMEN</span>
       </div>
-      <p>&copy; 2026 BGM Luxury Menswear & Accessories. All rights reserved.</p>
+      <p>&copy; <span id="yearSpan"></span> BGM Beyond Gentlemen. All rights reserved.</p>
       <div class="flex items-center gap-4">
-        <button onclick="openAdminModal()" class="hover:text-[#E2C275] transition-colors cursor-pointer">Store Admin</button>
-        <button onclick="openWishlistModal()" class="hover:text-[#E2C275] transition-colors cursor-pointer">Saved Wishlist</button>
+        <button type="button" id="footerCatalogBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Catalog</button>
+        <button type="button" id="footerAdminBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Admin Portal</button>
       </div>
     </div>
   </footer>
 
   <!-- ==================== FLOATING SCROLL-TO-TOP BUTTON ==================== -->
-  <button 
+  <button
+    type="button"
     id="scrollTopBtn"
-    onclick="scrollToTop()"
     aria-label="Scroll to top"
-    class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-[#24262B] hover:bg-[#E2C275] text-gray-200 hover:text-[#121316] border border-[#2C2E33] shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer"
+    class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-[#24262B] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
     </svg>
   </button>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== VIEW DETAILS SHOWCASE MODAL ==================== -->
+  <!-- ==================== PRODUCT DETAIL MODAL (DISPLAY MODE + WHATSAPP READY) ==================== -->
   <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-fadeIn relative max-h-[92vh] flex flex-col">
-      <!-- Close button -->
-      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#121316]/80 hover:bg-[#E2C275] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer">
+    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative max-h-[92vh] flex flex-col">
+      <!-- Close Button -->
+      <button
+        type="button"
+        id="closeProductModalBtn"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#121316]/85 hover:bg-[#D8BA68] text-gray-300 hover:text-[#121316] border border-[#2C2E33] flex items-center justify-center transition-colors cursor-pointer"
+      >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <div id="productModalBody" class="overflow-y-auto p-6 sm:p-8">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="productModalBody" class="overflow-y-auto p-6 sm:p-8"></div>
     </div>
   </div>
 
-  <!-- ==================== ADMIN PANEL MODAL ==================== -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171A]">
-        <div class="flex items-center gap-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#E2C275]"></span>
-          <h2 class="text-lg font-bold text-white">BGM Storefront Admin Panel</h2>
-        </div>
-        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-[#24262B] hover:bg-[#E2C275] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Add New Product Form -->
-        <div class="lg:col-span-5 bg-[#121316] p-5 rounded-xl border border-[#2C2E33]">
-          <h3 class="text-sm font-semibold text-[#E2C275] uppercase tracking-wider mb-4">Add New Product</h3>
-          <form id="addProductForm" onsubmit="handleAddProduct(event)" class="space-y-3.5">
-            <div>
-              <label class="block text-xs text-[#9CA3AF] mb-1">Product Title *</label>
-              <input type="text" id="newTitle" required placeholder="e.g., Chronograph Gold Watch" class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none">
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-[#9CA3AF] mb-1">Category *</label>
-                <select id="newCategory" class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                  <option value="Watches">Watches</option>
-                  <option value="Wallets">Wallets</option>
-                  <option value="Shoes">Shoes</option>
-                  <option value="Perfumes">Perfumes</option>
-                  <option value="Apparel">Apparel</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs text-[#9CA3AF] mb-1">Price (PKR) *</label>
-                <input type="number" id="newPrice" required min="100" step="50" placeholder="4500" class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs text-[#9CA3AF] mb-1">Stock Status *</label>
-              <select id="newStock" class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
-                <option value="In Stock">In Stock</option>
-                <option value="Limited Stock">Limited Stock</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs text-[#9CA3AF] mb-1">Image URL (optional - auto-picks luxury preset if blank)</label>
-              <input type="url" id="newImage" placeholder="https://images.unsplash.com/..." class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none">
-            </div>
-
-            <div>
-              <label class="block text-xs text-[#9CA3AF] mb-1">Description</label>
-              <textarea id="newDesc" rows="2" placeholder="Crafted with precision for the modern gentleman..." class="w-full bg-[#1C1D21] border border-[#2C2E33] focus:border-[#E2C275] rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-2.5 rounded-full bg-[#E2C275] hover:bg-[#D4B262] text-[#121316] font-semibold text-sm transition-colors cursor-pointer mt-2">
-              + Publish to Storefront
-            </button>
-          </form>
-        </div>
-
-        <!-- Right: Manage Existing Inventory -->
-        <div class="lg:col-span-7 flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Manage Inventory (<span id="adminTotalCount">0</span>)</h3>
-            <button onclick="resetDemoCatalog()" class="text-xs text-[#9CA3AF] hover:text-[#E2C275] underline cursor-pointer">Restore Default Catalog</button>
-          </div>
-          <div id="adminProductList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== WISHLIST DRAWER MODAL ==================== -->
+  <!-- ==================== WISHLIST SLIDE-OVER DRAWER ==================== -->
   <div id="wishlistModal" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border-l border-[#2C2E33] w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171A]">
+      <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171B]">
         <div class="flex items-center gap-2.5">
-          <svg class="w-5 h-5 text-[#E2C275]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+          <svg class="w-5 h-5 text-[#D8BA68]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
           </svg>
-          <h2 class="text-base font-bold text-white">Your Gentleman's Wishlist</h2>
+          <h2 class="text-base font-bold text-white">Saved Wishlist</h2>
         </div>
-        <button onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-[#24262B] hover:bg-[#E2C275] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer">
+        <button
+          type="button"
+          id="closeWishlistModalBtn"
+          aria-label="Close wishlist"
+          class="w-8 h-8 rounded-full bg-[#24262B] hover:bg-[#D8BA68] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer"
+        >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
     </div>
   </div>
 
-  <!-- ==================== SHOWCASE / ACCOUNT INFO MODAL ==================== -->
-  <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171A]">
-        <h2 class="text-base font-bold text-white">BGM Gentleman's Showcase</h2>
-        <button onclick="closeOrdersModal()" class="w-8 h-8 rounded-full bg-[#24262B] hover:bg-[#E2C275] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+  <!-- ==================== CONFIRMATION MODAL (REPLACES NATIVE confirm()) ==================== -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-modal">
+      <h3 class="text-lg font-bold text-white mb-2">Delete Product?</h3>
+      <p id="confirmDeleteText" class="text-sm text-[#9CA3AF] mb-6">
+        This will permanently remove the product from the live BGM catalog.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-full border border-[#2C2E33] text-gray-300 hover:text-white text-xs font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="confirmDeleteBtn" class="px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold cursor-pointer">
+          Delete Item
         </button>
       </div>
-      <div id="ordersContainer" class="p-6 max-h-[70vh] overflow-y-auto space-y-3">
-        <!-- Dynamically populated -->
-      </div>
     </div>
   </div>
 
-  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
-  <script>
-    // Default Luxury Catalog matching the attached screenshot + full category coverage
-    const DEFAULT_PRODUCTS = [
+  <!-- ==================== FIREBASE + APPLICATION MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // ==================== CONFIGURATION ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyChfKy5pwTQxzyUNniwcdowt9kybHNO5E",
+      authDomain: "beyond-gentlemen.firebaseapp.com",
+      projectId: "beyond-gentlemen",
+      storageBucket: "beyond-gentlemen.firebasestorage.app",
+      messagingSenderId: "461011708363",
+      appId: "1:461011708363:web:9019e7ddfddd4dd475ee4e"
+    };
+
+    const CLOUDINARY_CLOUD_NAME = "wmvhlipd";
+    const CLOUDINARY_UPLOAD_PRESET = "bgm_products";
+
+    // Add WhatsApp number later in international format without '+' (e.g. "923001234567")
+    // When set, the Product Detail modal automatically activates the live WhatsApp Inquiry button.
+    const WHATSAPP_NUMBER = "";
+
+    // Sample starter products for one-click Firestore seeding by Admin
+    const SAMPLE_BGM_PRODUCTS = [
       {
-        id: 1,
-        brand: 'BGM',
-        title: 'Premium metal-strap',
-        category: 'Watches',
+        name: "Premium metal-strap",
+        category: "Watches",
         price: 4500,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85',
-        description: 'Two-tone stainless steel and gold-plated chronograph timepiece with obsidian black dial, luminous hands, and scratch-resistant sapphire mineral crystal.',
-        specs: ['Japanese Quartz Chronograph', '316L Two-Tone Stainless Steel', '5 ATM Water Resistance', '1-Year BGM Warranty']
+        stockStatus: "In Stock",
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85",
+        description: "Two-tone stainless steel and brushed gold chronograph timepiece with obsidian black dial, luminous hands, and scratch-resistant mineral crystal."
       },
       {
-        id: 2,
-        brand: 'BGM',
-        title: 'Genuine leather brown wallet',
-        category: 'Wallets',
+        name: "Genuine leather brown wallet",
+        category: "Wallets",
         price: 2200,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85',
-        description: 'Handcrafted full-grain espresso brown cowhide leather bifold wallet featuring secure snap-tab closure, RFID blocking lining, and debossed BGM crest.',
-        specs: ['100% Full-Grain Cowhide Leather', 'RFID Protection Layer', '8 Card Slots + Dual Currency Compartments', 'Gift Box Included']
+        stockStatus: "In Stock",
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85",
+        description: "Handcrafted full-grain espresso brown cowhide leather bifold wallet featuring secure snap-tab closure, RFID lining, and debossed BGM crest."
       },
       {
-        id: 3,
-        brand: 'BGM',
-        title: "Stylish formal/casual men's shoes",
-        category: 'Shoes',
+        name: "Stylish formal/casual men's shoes",
+        category: "Shoes",
         price: 6800,
-        stock: 'Limited Stock',
-        image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85',
-        description: 'Artisanal burnished tan and espresso cap-toe Derby dress shoes tailored for executive meetings and evening occasions with cushioned memory-foam insoles.',
-        specs: ['Hand-Burnished Calfskin Finish', 'Breathable Leather Lining', 'Anti-Slip Stacked Heel', 'Sizes: 40, 41, 42, 43, 44']
+        stockStatus: "Limited Stock",
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85",
+        description: "Artisanal burnished tan and espresso cap-toe Derby shoes tailored for executive meetings and evening occasions with cushioned insoles."
       },
       {
-        id: 4,
-        brand: 'BGM',
-        title: 'Luxury perfume',
-        category: 'Perfumes',
+        name: "Luxury perfume",
+        category: "Perfumes",
         price: 3500,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85',
-        description: 'Signature BGM Eau de Parfum combining warm amber, smoked cedarwood, bergamot, and subtle Arabian oud for an unmistakable 12-hour trail.',
-        specs: ['100ml Heavy Fluted Glass Bottle', 'Eau de Parfum Concentration (22%)', 'Top Notes: Bergamot & Black Pepper', 'Base Notes: Amber, Oud & Vetiver']
-      },
-      {
-        id: 5,
-        brand: 'BGM',
-        title: 'Classic Obsidian Chrono Watch',
-        category: 'Watches',
-        price: 5200,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=85',
-        description: 'Minimalist matte-black dress watch accented with brushed champagne gold indices and supple genuine leather strap.',
-        specs: ['Ultra-Slim 7.5mm Case', 'Brushed Champagne Gold Bezel', 'Quick-Release Leather Strap', '2-Year Movement Warranty']
-      },
-      {
-        id: 6,
-        brand: 'BGM',
-        title: 'Tailored Midnight Crewneck Tee',
-        category: 'Apparel',
-        price: 2400,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85',
-        description: 'Heavyweight 240 GSM mercerized Supima cotton crewneck tee in jet black with an athletic tailored drape that holds its structure wash after wash.',
-        specs: ['100% Mercerized Supima Cotton', '240 GSM Luxury Weight', 'Anti-Shrink & Fade Resistant', 'Sizes: S, M, L, XL']
-      },
-      {
-        id: 7,
-        brand: 'BGM',
-        title: 'Executive Noir Structured Cap',
-        category: 'Apparel',
-        price: 1850,
-        stock: 'Limited Stock',
-        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85',
-        description: 'Structured 6-panel brushed cotton twill cap in deep charcoal black with tonal metallic buckle closure.',
-        specs: ['Premium Brushed Cotton Twill', 'Adjustable Gold-Tone Clasp', 'Moisture-Wicking Sweatband', 'One Size Fits All']
-      },
-      {
-        id: 8,
-        brand: 'BGM',
-        title: 'Imperial Suede Loafers',
-        category: 'Shoes',
-        price: 7200,
-        stock: 'In Stock',
-        image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85',
-        description: 'Velvety dark chocolate suede penny loafers built with Goodyear-inspired stitching for effortless smart-casual sophistication.',
-        specs: ['Water-Repellent Italian Suede', 'Full Leather Footbed', 'Flexible Driving & Dress Sole', 'Sizes: 40 - 44']
+        stockStatus: "In Stock",
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",
+        description: "Signature BGM Eau de Parfum blending warm amber, smoked cedarwood, bergamot, and subtle Arabian oud for an unmistakable 12-hour trail."
       }
     ];
 
-    // Category Fallback Images for Admin quick-add
-    const CATEGORY_IMAGES = {
-      Watches: 'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=800&q=85',
-      Wallets: 'https://images.unsplash.com/photo-1606503825008-909a67e63c3d?auto=format&fit=crop&w=800&q=85',
-      Shoes: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85',
-      Perfumes: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=85',
-      Apparel: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=85'
-    };
+    // ==================== INITIALIZE FIREBASE ====================
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const productsRef = collection(db, "products");
 
-    // State Management
-    let products = JSON.parse(localStorage.getItem('bgm_products')) || [...DEFAULT_PRODUCTS];
-    let wishlist = JSON.parse(localStorage.getItem('bgm_wishlist')) || [1]; // Pre-populate 1 item like the badge in screenshot
-    let activeCategory = 'All';
-    let searchQuery = '';
+    // ==================== APPLICATION STATE ====================
+    let allProducts = [];
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let adminFilterQuery = "";
+    let currentUser = null;
+    let initialLoadComplete = false;
+    let pendingDeleteId = null;
+    let activeModalProductId = null;
 
-    // Save helpers
-    function saveState() {
-      localStorage.setItem('bgm_products', JSON.stringify(products));
-      localStorage.setItem('bgm_wishlist', JSON.stringify(wishlist));
+    // Wishlist stored locally per visitor browser
+    let wishlist = [];
+    try {
+      wishlist = JSON.parse(localStorage.getItem("bgm_wishlist")) || [];
+    } catch {
+      wishlist = [];
     }
 
-    // Format PKR Currency
-    function formatPKR(amount) {
-      return `Rs. ${Number(amount).toLocaleString('en-PK')} PKR`;
+    // ==================== DOM REFERENCES ====================
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    const catalogView = document.getElementById("catalogView");
+    const adminView = document.getElementById("adminView");
+    const loadingSkeletons = document.getElementById("loadingSkeletons");
+    const productsGrid = document.getElementById("productsGrid");
+    const emptyCatalogState = document.getElementById("emptyCatalogState");
+    const emptyStateTitle = document.getElementById("emptyStateTitle");
+    const emptyStateSubtitle = document.getElementById("emptyStateSubtitle");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const emptyGoAdminBtn = document.getElementById("emptyGoAdminBtn");
+
+    const catalogMetaBar = document.getElementById("catalogMetaBar");
+    const catalogStatus = document.getElementById("catalogStatus");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    const adminNavBtn = document.getElementById("adminNavBtn");
+    const adminNavLabel = document.getElementById("adminNavLabel");
+    const adminStatusDot = document.getElementById("adminStatusDot");
+    const authActiveBadge = document.getElementById("authActiveBadge");
+    const wishlistCountBadge = document.getElementById("wishlistCountBadge");
+
+    const adminLoginBox = document.getElementById("adminLoginBox");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const adminUserEmail = document.getElementById("adminUserEmail");
+    const adminTopCount = document.getElementById("adminTopCount");
+    const adminCount = document.getElementById("adminCount");
+    const adminProductList = document.getElementById("adminProductList");
+    const adminSearchInput = document.getElementById("adminSearchInput");
+
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+    const productForm = document.getElementById("productForm");
+    const formTitle = document.getElementById("formTitle");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const editProductId = document.getElementById("editProductId");
+    const existingImageUrl = document.getElementById("existingImageUrl");
+    const prodName = document.getElementById("prodName");
+    const prodCategory = document.getElementById("prodCategory");
+    const prodPrice = document.getElementById("prodPrice");
+    const prodStockStatus = document.getElementById("prodStockStatus");
+    const prodImageFile = document.getElementById("prodImageFile");
+    const prodImageUrlInput = document.getElementById("prodImageUrlInput");
+    const photoReqStar = document.getElementById("photoReqStar");
+    const imagePreviewWrap = document.getElementById("imagePreviewWrap");
+    const imagePreview = document.getElementById("imagePreview");
+    const prodDesc = document.getElementById("prodDesc");
+    const formMessage = document.getElementById("formMessage");
+    const saveProductBtn = document.getElementById("saveProductBtn");
+
+    // ==================== HELPER FUNCTIONS ====================
+    function formatPKR(price) {
+      const num = Number(price || 0);
+      return `Rs. ${num.toLocaleString("en-PK")} PKR`;
     }
 
-    // Show sleek non-blocking Toast Message
-    function showToast(message, type = 'gold') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const bgClass = type === 'success' ? 'bg-emerald-600 text-white' : 'bg-[#E2C275] text-[#121316]';
-      toast.className = `${bgClass} px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
-      toast.innerHTML = `<span>${message}</span>`;
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Backwards-compatible stock resolver (supports both `stockStatus` string and legacy `inStock` boolean)
+    function resolveStockStatus(product) {
+      if (product.stockStatus) {
+        return product.stockStatus;
+      }
+      return product.inStock === false ? "Out of Stock" : "In Stock";
+    }
+
+    function getStockBadgeStyle(status) {
+      if (status === "Limited Stock") {
+        return "bg-[#A8432E]/25 text-[#F97316] border border-[#F97316]/30";
+      }
+      if (status === "Out of Stock") {
+        return "bg-[#7F1D1D]/40 text-[#FCA5A5] border border-red-500/30";
+      }
+      return "bg-[#1E6F43]/30 text-[#22C55E] border border-[#22C55E]/30";
+    }
+
+    function showToast(message, variant = "gold") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const classes =
+        variant === "success"
+          ? "bg-emerald-600 text-white"
+          : variant === "error"
+          ? "bg-red-600 text-white"
+          : "bg-[#D8BA68] text-[#121316]";
+      toast.className = `${classes} px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
       container.appendChild(toast);
 
       requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
+        toast.classList.remove("translate-y-2", "opacity-0");
       });
 
       setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
+        toast.classList.add("translate-y-2", "opacity-0");
         setTimeout(() => toast.remove(), 300);
-      }, 2600);
+      }, 2800);
     }
 
-    // Render Product Grid
-    function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      const emptyState = document.getElementById('emptyState');
-      const filterStatusBar = document.getElementById('filterStatusBar');
-      const resultsCountText = document.getElementById('resultsCountText');
+    function showFormMessage(msg, isError = false) {
+      formMessage.textContent = msg;
+      formMessage.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium ${
+        isError
+          ? "bg-red-500/10 border border-red-500/30 text-red-300"
+          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+      }`;
+      formMessage.classList.remove("hidden");
+    }
 
-      const filtered = products.filter(item => {
-        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch = !q || 
-          item.title.toLowerCase().includes(q) || 
-          item.category.toLowerCase().includes(q) || 
-          item.description.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
+    function buildWhatsAppUrl(product) {
+      const productLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
+      const text =
+        `Assalam-o-Alaikum BGM — Beyond Gentlemen,\n` +
+        `I would like to inquire about this item:\n\n` +
+        `*Product:* ${product.name}\n` +
+        `*Category:* ${product.category}\n` +
+        `*Price:* ${formatPKR(product.price)}\n` +
+        `*Link:* ${productLink}`;
+      const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+      return cleanNumber
+        ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`
+        : "";
+    }
 
-      // Toggle filter status bar when filtered
-      if (activeCategory !== 'All' || searchQuery.trim() !== '') {
-        filterStatusBar.classList.remove('hidden');
-        resultsCountText.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}${activeCategory !== 'All' ? ` in ${activeCategory}` : ''}`;
-      } else {
-        filterStatusBar.classList.add('hidden');
+    function copyTextFallback(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Product link copied to clipboard!");
+      } catch {
+        showToast("Unable to copy link", "error");
       }
+      document.body.removeChild(temp);
+    }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        grid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
+    // ==================== NAVIGATION ====================
+    function showSection(section) {
+      catalogView.classList.add("hidden");
+      adminView.classList.add("hidden");
+
+      if (section === "admin") {
+        adminView.classList.remove("hidden");
+      } else {
+        catalogView.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearProductQueryParam() {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("product")) {
+        url.searchParams.delete("product");
+        history.replaceState(null, "", url.pathname + url.search);
+      }
+    }
+
+    document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      clearProductQueryParam();
+      resetFilters();
+      showSection("catalog");
+    });
+
+    document.getElementById("footerCatalogBtn").addEventListener("click", () => {
+      clearProductQueryParam();
+      showSection("catalog");
+    });
+
+    adminNavBtn.addEventListener("click", () => showSection("admin"));
+    document.getElementById("profileNavBtn").addEventListener("click", () => showSection("admin"));
+    document.getElementById("footerAdminBtn").addEventListener("click", () => showSection("admin"));
+    emptyGoAdminBtn.addEventListener("click", () => showSection("admin"));
+    document.getElementById("adminBackToStoreBtn").addEventListener("click", () => showSection("catalog"));
+
+    // ==================== WISHLIST LOGIC ====================
+    function updateWishlistBadge() {
+      if (initialLoadComplete) {
+        wishlist = wishlist.filter((id) => allProducts.some((p) => p.id === id));
+        localStorage.setItem("bgm_wishlist", JSON.stringify(wishlist));
+      }
+      wishlistCountBadge.textContent = wishlist.length;
+    }
+
+    function toggleWishlist(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = wishlist.indexOf(productId);
+      const product = allProducts.find((p) => p.id === productId);
+      if (idx === -1) {
+        wishlist.push(productId);
+        showToast(product ? `Saved "${product.name}" to Wishlist` : "Saved to Wishlist");
+      } else {
+        wishlist.splice(idx, 1);
+        showToast("Removed from Wishlist");
+      }
+      localStorage.setItem("bgm_wishlist", JSON.stringify(wishlist));
+      updateWishlistBadge();
+      renderCatalog();
+      if (!document.getElementById("wishlistModal").classList.contains("hidden")) {
+        renderWishlistDrawer();
+      }
+      if (activeModalProductId === productId) {
+        openProductModal(productId);
+      }
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById("wishlistItemsContainer");
+      const savedProducts = allProducts.filter((p) => wishlist.includes(p.id));
+
+      if (savedProducts.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="text-sm text-[#9CA3AF] mb-4">Your saved wishlist is currently empty.</p>
+            <button type="button" id="emptyWishlistExploreBtn" class="px-5 py-2.5 rounded-full bg-[#D8BA68] text-[#121316] text-xs font-semibold hover:bg-[#E8CD82] cursor-pointer">
+              Explore Collection
+            </button>
+          </div>
+        `;
+        document.getElementById("emptyWishlistExploreBtn")?.addEventListener("click", closeWishlistModal);
         return;
       }
 
-      emptyState.classList.add('hidden');
-      emptyState.classList.remove('flex');
-      grid.classList.remove('hidden');
-
-      grid.innerHTML = filtered.map(product => {
-        const isWishlisted = wishlist.includes(product.id);
-        const isLimited = product.stock === 'Limited Stock';
-        const badgeClasses = isLimited 
-          ? 'bg-[#C8523B] text-white' 
-          : 'bg-[#247A4B] text-white';
-
-        return `
-          <article class="group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#E2C275]/50 rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
-            <div>
-              <!-- Image Container -->
-              <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-[#121316] mb-4">
-                <img 
-                  src="${product.image}" 
-                  alt="${product.title}" 
-                  loading="lazy"
-                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/E2C275?text=BGM+Luxury';"
-                  onclick="openProductModal(${product.id})"
-                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
-                />
-                <!-- Subtle Wishlist Quick-Toggle Button on Image Top-Right -->
-                <button 
-                  onclick="toggleWishlist(${product.id}, event)"
-                  aria-label="Toggle Wishlist"
-                  title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}"
-                  class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-[#121316]/75 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer ${isWishlisted ? 'text-[#E2C275]' : 'text-gray-300 hover:text-[#E2C275]'}"
-                >
-                  <svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Brand Label -->
-              <p class="text-xs font-medium text-[#9CA3AF] tracking-wide uppercase mb-1">${product.brand}</p>
-
-              <!-- Product Title -->
-              <h2 onclick="openProductModal(${product.id})" class="text-[17px] font-semibold text-white leading-snug mb-3 line-clamp-2 min-h-[46px] group-hover:text-[#E2C275] transition-colors cursor-pointer">
-                ${product.title}
-              </h2>
+      container.innerHTML = savedProducts
+        .map(
+          (item) => `
+          <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
+            <img
+              src="${escapeHtml(item.imageUrl)}"
+              alt="${escapeHtml(item.name)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/200x200/1C1D21/D8BA68?text=BGM';"
+              class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21] shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] text-[#9CA3AF] uppercase">${escapeHtml(item.category)}</p>
+              <h4 class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</h4>
+              <p class="text-xs font-bold text-[#D8BA68] mt-0.5">${formatPKR(item.price)}</p>
             </div>
-
-            <div>
-              <!-- Price & Stock Status Row -->
-              <div class="flex items-center justify-between gap-2 mb-3.5">
-                <span class="text-[15px] font-bold text-white tracking-tight">${formatPKR(product.price)}</span>
-                <span class="${badgeClasses} text-[11px] font-semibold px-2.5 py-0.5 rounded-md whitespace-nowrap shadow-sm">
-                  ${product.stock}
-                </span>
-              </div>
-
-              <!-- Full-Width Dark Outlined 'View Details' Button -->
-              <button 
-                onclick="openProductModal(${product.id})"
-                class="w-full py-2.5 px-4 rounded-full bg-transparent hover:bg-[#E2C275] text-gray-100 hover:text-[#121316] border border-[#3A3D45] hover:border-[#E2C275] text-sm font-medium transition-all duration-200 cursor-pointer"
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-view-wish="${item.id}"
+                class="px-3 py-1 rounded-full bg-[#D8BA68] text-[#121316] text-[11px] font-semibold hover:bg-[#E8CD82] cursor-pointer"
               >
-                View Details
+                Details
+              </button>
+              <button
+                type="button"
+                data-rem-wish="${item.id}"
+                class="px-3 py-1 rounded-full border border-[#2C2E33] text-gray-400 hover:text-white text-[11px] cursor-pointer"
+              >
+                Remove
               </button>
             </div>
-          </article>
-        `;
-      }).join('');
-    }
+          </div>
+        `
+        )
+        .join("");
 
-    // Update Wishlist & Orders Badges
-    function updateBadges() {
-      const badge = document.getElementById('wishlistCountBadge');
-      // Filter out any deleted product IDs
-      wishlist = wishlist.filter(id => products.some(p => p.id === id));
-      badge.textContent = wishlist.length;
-
-      const ordersBadge = document.getElementById('ordersBadge');
-    // Update Wishlist Badge
-    function updateBadges() {
-      const badge = document.getElementById('wishlistCountBadge');
-      // Filter out any deleted product IDs
-      wishlist = wishlist.filter(id => products.some(p => p.id === id));
-      badge.textContent = wishlist.length;
-      saveState();
-    }
-
-    // Category Filter Selection
-    function selectCategory(category) {
-      activeCategory = category;
-      document.querySelectorAll('.category-pill').forEach(btn => {
-        if (btn.dataset.category === category) {
-          btn.className = 'category-pill active px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm';
-        } else {
-          btn.className = 'category-pill px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#E2C275]/60';
-        }
+      container.querySelectorAll("[data-view-wish]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeWishlistModal();
+          openProductModal(btn.dataset.viewWish);
+        });
       });
-      renderProducts();
+
+      container.querySelectorAll("[data-rem-wish]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleWishlist(btn.dataset.remWish));
+      });
     }
 
-    // Live Search Handlers
-    function handleSearch(val) {
-      searchQuery = val;
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (val.trim().length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-      renderProducts();
-    }
-
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      handleSearch('');
-      input.focus();
-    }
-
-    function triggerSearchFocus() {
-      document.getElementById('searchInput').focus();
-      renderProducts();
-    }
-
-    function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      searchQuery = '';
-      selectCategory('All');
-    }
-
-    // Wishlist Toggle
-    function toggleWishlist(productId, event) {
-      if (event) event.stopPropagation();
-      const index = wishlist.indexOf(productId);
-      const product = products.find(p => p.id === productId);
-      if (index === -1) {
-        wishlist.push(productId);
-        showToast(`Added "${product.title}" to Wishlist`);
-      } else {
-        wishlist.splice(index, 1);
-        showToast(`Removed from Wishlist`);
-      }
-      updateBadges();
-      renderProducts();
-      if (!document.getElementById('wishlistModal').classList.contains('hidden')) {
-        renderWishlistModal();
-      }
-    }
-
-    // ==================== PRODUCT DETAILS & CHECKOUT MODAL ====================
-    let modalQty = 1;
-    function openProductModal(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      modalQty = 1;
-
-      const isWishlisted = wishlist.includes(product.id);
-      const isLimited = product.stock === 'Limited Stock';
-      const badgeClasses = isLimited ? 'bg-[#C8523B] text-white' : 'bg-[#247A4B] text-white';
-
-      const specsList = (product.specs && product.specs.length > 0)
-        ? product.specs.map(s => `<li class="flex items-center gap-2 text-xs text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-[#E2C275]"></span>${s}</li>`).join('')
-        : `<li class="flex items-center gap-2 text-xs text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-[#E2C275]"></span>Authentic BGM Signature Quality</li>`;
-
-      const body = document.getElementById('productModalBody');
-      body.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
-          <!-- Left Image -->
-          <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
-            <img 
-              src="${product.image}" 
-              alt="${product.title}" 
-              onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/E2C275?text=BGM+Luxury';"
-              class="w-full h-full object-cover"
-            />
-          </div>
-
-          <!-- Right Info & Order Flow -->
-          <div class="flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold tracking-widest uppercase text-[#E2C275]">${product.brand} &bull; ${product.category}</span>
-                <span class="${badgeClasses} text-[11px] font-semibold px-2.5 py-0.5 rounded-md">${product.stock}</span>
-              </div>
-
-              <h2 class="text-2xl font-bold text-white mb-2">${product.title}</h2>
-              <p class="text-xl font-bold text-[#E2C275] mb-4">${formatPKR(product.price)}</p>
-
-              <p class="text-sm text-[#9CA3AF] leading-relaxed mb-5">
-                ${product.description || 'Crafted exclusively for the modern gentleman who appreciates timeless sophistication and superior durability.'}
-              </p>
-
-              <div class="bg-[#121316] border border-[#2C2E33] rounded-xl p-3.5 mb-5">
-                <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-2">Specifications</h4>
-    // ==================== PRODUCT DETAILS SHOWCASE MODAL ====================
-    function openProductModal(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-
-      const isWishlisted = wishlist.includes(product.id);
-      const isLimited = product.stock === 'Limited Stock';
-      const badgeClasses = isLimited ? 'bg-[#C8523B] text-white' : 'bg-[#247A4B] text-white';
-
-      const specsList = (product.specs && product.specs.length > 0)
-        ? product.specs.map(s => `<li class="flex items-center gap-2 text-xs text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-[#E2C275]"></span>${s}</li>`).join('')
-        : `<li class="flex items-center gap-2 text-xs text-gray-300"><span class="w-1.5 h-1.5 rounded-full bg-[#E2C275]"></span>Authentic BGM Signature Quality</li>`;
-
-      const body = document.getElementById('productModalBody');
-      body.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
-          <!-- Left Image -->
-          <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
-            <img 
-              src="${product.image}" 
-              alt="${product.title}" 
-              onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/E2C275?text=BGM+Luxury';"
-              class="w-full h-full object-cover"
-            />
-          </div>
-
-          <!-- Right Info & Showcase Display Action -->
-          <div class="flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold tracking-widest uppercase text-[#E2C275]">${product.brand} &bull; ${product.category}</span>
-                <span class="${badgeClasses} text-[11px] font-semibold px-2.5 py-0.5 rounded-md">${product.stock}</span>
-              </div>
-
-              <h2 class="text-2xl font-bold text-white mb-2">${product.title}</h2>
-              <p class="text-xl font-bold text-[#E2C275] mb-4">${formatPKR(product.price)}</p>
-
-              <p class="text-sm text-[#9CA3AF] leading-relaxed mb-5">
-                ${product.description || 'Crafted exclusively for the modern gentleman who appreciates timeless sophistication and superior durability.'}
-              </p>
-
-              <div class="bg-[#121316] border border-[#2C2E33] rounded-xl p-3.5 mb-5">
-                <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-2">Specifications</h4>
-                <ul class="space-y-1.5">
-                  ${specsList}
-                </ul>
-              </div>
-            </div>
-
-            <!-- Showcase Display Notice & Wishlist Actions -->
-            <div class="space-y-3 pt-3 border-t border-[#2C2E33]">
-              <div class="bg-[#121316] border border-[#2C2E33] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-[#E2C275] shrink-0"></span>
-                <p class="text-xs text-[#9CA3AF]">
-                  <span class="text-white font-medium">Catalog Display Mode:</span> Direct WhatsApp ordering will be enabled soon.
-                </p>
-              </div>
-
-              <div class="flex gap-3 pt-1">
-                <button 
-                  type="button"
-                  disabled
-                  title="WhatsApp number will be linked soon"
-                  class="flex-1 py-3 px-4 rounded-full bg-[#24262B] text-[#9CA3AF] border border-[#2C2E33] font-medium text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed opacity-80"
-                >
-                  <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                  </svg>
-                  <span>WhatsApp Inquiry (Coming Soon)</span>
-                </button>
-                <button 
-                  onclick="toggleWishlist(${product.id}); openProductModal(${product.id});"
-                  title="${isWishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'}"
-                  class="px-4 h-11 rounded-full border border-[#2C2E33] hover:border-[#E2C275] flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${isWishlisted ? 'bg-[#E2C275]/15 text-[#E2C275] border-[#E2C275]/50' : 'text-gray-300 hover:text-[#E2C275]'}"
-                >
-                  <svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
-                  </svg>
-                  <span class="hidden sm:inline">${isWishlisted ? 'Saved' : 'Wishlist'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('productModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProductModal() {
-      const modal = document.getElementById('productModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // ==================== ADMIN PANEL FUNCTIONS ====================
-    function openAdminModal() {
-      renderAdminList();
-      const modal = document.getElementById('adminModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAdminModal() {
-      const modal = document.getElementById('adminModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderAdminList() {
-      document.getElementById('adminTotalCount').textContent = products.length;
-      const list = document.getElementById('adminProductList');
-      list.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/100x100/1C1D21/E2C275?text=BGM';" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-[#1C1D21]">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-white truncate">${p.title}</p>
-              <p class="text-xs text-[#9CA3AF]">${p.category} &bull; <span class="text-[#E2C275] font-medium">${formatPKR(p.price)}</span></p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button 
-              onclick="toggleProductStock(${p.id})"
-              title="Click to toggle stock status"
-              class="text-[11px] font-semibold px-2.5 py-1 rounded-md cursor-pointer transition-opacity hover:opacity-85 ${p.stock === 'In Stock' ? 'bg-[#247A4B] text-white' : 'bg-[#C8523B] text-white'}"
-            >
-              ${p.stock}
-            </button>
-            <button 
-              onclick="deleteProduct(${p.id})"
-              title="Delete Product"
-              class="p-1.5 text-gray-400 hover:text-red-400 rounded-lg hover:bg-[#1C1D21] transition-colors cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function handleAddProduct(e) {
-      e.preventDefault();
-      const title = document.getElementById('newTitle').value.trim();
-      const category = document.getElementById('newCategory').value;
-      const price = parseInt(document.getElementById('newPrice').value, 10);
-      const stock = document.getElementById('newStock').value;
-      const imageInput = document.getElementById('newImage').value.trim();
-      const desc = document.getElementById('newDesc').value.trim();
-
-      const newProduct = {
-        id: Date.now(),
-        brand: 'BGM',
-        title,
-        category,
-        price,
-        stock,
-        image: imageInput || CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Watches,
-        description: desc || `Exclusive BGM ${category.toLowerCase()} piece crafted for refined gentlemen.`,
-        specs: ['Authentic BGM Release', 'Premium Quality Assurance', 'Nationwide Express Delivery']
-      };
-
-      products.unshift(newProduct);
-      saveState();
-      renderProducts();
-      renderAdminList();
-      document.getElementById('addProductForm').reset();
-      showToast(`Published "${title}" to Storefront!`);
-    }
-
-    function toggleProductStock(id) {
-      const product = products.find(p => p.id === id);
-      if (!product) return;
-      product.stock = product.stock === 'In Stock' ? 'Limited Stock' : 'In Stock';
-      saveState();
-      renderProducts();
-      renderAdminList();
-      showToast(`Updated stock status to "${product.stock}"`);
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
-      updateBadges();
-      renderProducts();
-      renderAdminList();
-      showToast('Product removed from catalog');
-    }
-
-    function resetDemoCatalog() {
-      products = [...DEFAULT_PRODUCTS];
-      saveState();
-      renderProducts();
-      renderAdminList();
-      showToast('Default BGM catalog restored');
-    }
-
-    // ==================== WISHLIST & ORDERS DRAWERS ====================
     function openWishlistModal() {
-      renderWishlistModal();
-      const modal = document.getElementById('wishlistModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      renderWishlistDrawer();
+      const modal = document.getElementById("wishlistModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
     function closeWishlistModal() {
-      const modal = document.getElementById('wishlistModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const modal = document.getElementById("wishlistModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
-    function renderWishlistModal() {
-      const container = document.getElementById('wishlistItemsContainer');
-      const savedItems = products.filter(p => wishlist.includes(p.id));
+    document.getElementById("wishlistNavBtn").addEventListener("click", openWishlistModal);
+    document.getElementById("closeWishlistModalBtn").addEventListener("click", closeWishlistModal);
 
-      if (savedItems.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-16">
-            <p class="text-sm text-[#9CA3AF] mb-4">Your wishlist is currently empty.</p>
-            <button onclick="closeWishlistModal()" class="px-5 py-2 rounded-full bg-[#E2C275] text-[#121316] text-xs font-semibold cursor-pointer">Explore Collection</button>
+    // ==================== CATALOG RENDERING ====================
+    function renderCatalog() {
+      if (!initialLoadComplete) return;
+
+      loadingSkeletons.classList.add("hidden");
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allProducts.filter((item) => {
+        const matchesCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchesSearch =
+          !q ||
+          (item.name || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q) ||
+          (item.description || "").toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      const isFiltered = selectedCategory !== "All" || q !== "";
+      if (isFiltered && allProducts.length > 0) {
+        catalogMetaBar.classList.remove("hidden");
+        catalogStatus.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "item" : "items"}${
+          selectedCategory !== "All" ? ` in ${selectedCategory}` : ""
+        }`;
+        resetFiltersBtn.classList.remove("hidden");
+      } else {
+        catalogMetaBar.classList.add("hidden");
+        resetFiltersBtn.classList.add("hidden");
+      }
+
+      if (filtered.length === 0) {
+        productsGrid.classList.add("hidden");
+        emptyCatalogState.classList.remove("hidden");
+        emptyCatalogState.classList.add("flex");
+
+        if (allProducts.length === 0) {
+          emptyStateTitle.textContent = "No products published yet";
+          emptyStateSubtitle.textContent =
+            "Sign in to the Admin Panel to publish luxury watches, wallets, shoes, perfumes, or apparel.";
+          emptyResetBtn.classList.add("hidden");
+          emptyGoAdminBtn.classList.remove("hidden");
+        } else {
+          emptyStateTitle.textContent = "No matching items found";
+          emptyStateSubtitle.textContent =
+            "We couldn't find any gentleman's pieces matching your search or category filter.";
+          emptyResetBtn.classList.remove("hidden");
+          emptyGoAdminBtn.classList.add("hidden");
+        }
+        return;
+      }
+
+      emptyCatalogState.classList.add("hidden");
+      emptyCatalogState.classList.remove("flex");
+      productsGrid.classList.remove("hidden");
+
+      productsGrid.innerHTML = filtered
+        .map((product) => {
+          const isWishlisted = wishlist.includes(product.id);
+          const stockStatus = resolveStockStatus(product);
+          const badgeStyle = getStockBadgeStyle(stockStatus);
+
+          return `
+            <article class="group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
+              <div>
+                <!-- Square Image Container -->
+                <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-[#121316] mb-4">
+                  <img
+                    src="${escapeHtml(product.imageUrl)}"
+                    alt="${escapeHtml(product.name)}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
+                    data-open-id="${product.id}"
+                    class="open-product-trigger w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
+                  />
+                  <!-- Subtle Wishlist Toggle -->
+                  <button
+                    type="button"
+                    data-wish-id="${product.id}"
+                    aria-label="Toggle Wishlist"
+                    title="${isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}"
+                    class="wish-toggle-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-[#121316]/75 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer ${
+                      isWishlisted ? "text-[#D8BA68]" : "text-gray-300 hover:text-[#D8BA68]"
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Brand Label -->
+                <p class="text-xs font-medium text-[#9CA3AF] tracking-wider uppercase mb-1">BGM</p>
+
+                <!-- Product Title -->
+                <h2
+                  data-open-id="${product.id}"
+                  class="open-product-trigger text-[17px] font-semibold text-white leading-snug mb-3 line-clamp-2 min-h-[46px] group-hover:text-[#D8BA68] transition-colors cursor-pointer"
+                >
+                  ${escapeHtml(product.name)}
+                </h2>
+              </div>
+
+              <div>
+                <!-- Price + Stock Pill Row -->
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="text-[15px] font-bold text-white tracking-tight">${formatPKR(product.price)}</span>
+                  <span class="${badgeStyle} text-[11px] font-semibold px-2.5 py-0.5 rounded-md whitespace-nowrap">
+                    ${escapeHtml(stockStatus)}
+                  </span>
+                </div>
+
+                <!-- Full-Width Outlined 'View Details' Button -->
+                <button
+                  type="button"
+                  data-open-id="${product.id}"
+                  class="open-product-trigger w-full py-2.5 px-4 rounded-lg bg-transparent hover:bg-[#D8BA68]/10 text-white hover:text-[#D8BA68] border border-[#3A3D45] hover:border-[#D8BA68] text-sm font-medium transition-all duration-200 cursor-pointer"
+                >
+                  View Details
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      productsGrid.querySelectorAll(".open-product-trigger").forEach((el) => {
+        el.addEventListener("click", () => openProductModal(el.dataset.openId));
+      });
+
+      productsGrid.querySelectorAll(".wish-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => toggleWishlist(btn.dataset.wishId, e));
+      });
+    }
+
+    // Category Pills & Search
+    function selectCategory(category) {
+      selectedCategory = category;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.dataset.category === category) {
+          btn.className =
+            "cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm";
+        } else {
+          btn.className =
+            "cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60";
+        }
+      });
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      selectCategory("All");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectCategory(btn.dataset.category));
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", searchQuery.trim().length === 0);
+      renderCatalog();
+    });
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = searchInput.value;
+      renderCatalog();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      searchInput.focus();
+      renderCatalog();
+    });
+
+    resetFiltersBtn.addEventListener("click", resetFilters);
+    emptyResetBtn.addEventListener("click", resetFilters);
+
+    // ==================== PRODUCT DETAIL MODAL (DISPLAY MODE + WHATSAPP READY) ====================
+    function openProductModal(productId) {
+      const product = allProducts.find((p) => p.id === productId);
+      if (!product) return;
+
+      activeModalProductId = product.id;
+
+      // Update shareable URL parameter
+      const url = new URL(window.location.href);
+      url.searchParams.set("product", product.id);
+      history.replaceState(null, "", url.toString());
+
+      const isWishlisted = wishlist.includes(product.id);
+      const stockStatus = resolveStockStatus(product);
+      const badgeStyle = getStockBadgeStyle(stockStatus);
+      const waUrl = buildWhatsAppUrl(product);
+      const shareableLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
+
+      const whatsappActionHtml = waUrl
+        ? `
+          <a
+            href="${waUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#121316] font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15"
+          >
+            <span>WhatsApp Inquiry</span>
+          </a>
+        `
+        : `
+          <button
+            type="button"
+            disabled
+            title="WhatsApp ordering will be enabled soon"
+            class="flex-1 py-3 px-5 rounded-full bg-[#24262B] text-[#9CA3AF] border border-[#3A3D45] font-semibold text-sm flex items-center justify-center gap-2 cursor-not-allowed opacity-85"
+          >
+            <span>WhatsApp Inquiry (Coming Soon)</span>
+          </button>
+        `;
+
+      const modalBody = document.getElementById("productModalBody");
+      modalBody.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
+          <!-- Product Image -->
+          <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
+            <img
+              src="${escapeHtml(product.imageUrl)}"
+              alt="${escapeHtml(product.name)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Product Specifications & Display Info -->
+          <div class="flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#D8BA68]">
+                  BGM &bull;
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#121316] border border-[#2C2E33] text-gray-200 tracking-normal">
+                    ${escapeHtml(product.category)}
+                  </span>
+                </span>
+                <span class="${badgeStyle} text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
+                  ${escapeHtml(stockStatus)}
+                </span>
+              </div>
+
+              <h2 class="text-2xl font-bold text-white leading-snug mb-2">${escapeHtml(product.name)}</h2>
+              <p class="text-xl font-bold text-[#D8BA68] mb-4">${formatPKR(product.price)}</p>
+
+              <p class="text-sm text-[#9CA3AF] leading-relaxed whitespace-pre-line mb-5">
+                ${escapeHtml(
+                  product.description ||
+                    "Crafted exclusively for the modern gentleman who appreciates timeless sophistication and superior durability."
+                )}
+              </p>
+
+              <!-- Catalog Display Mode Notice -->
+              <div class="bg-[#121316] border border-[#2C2E33] rounded-xl p-3.5 mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-[#D8BA68]"></span>
+                  <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Catalog Display Mode</h4>
+                </div>
+                <p class="text-xs text-[#9CA3AF] leading-relaxed">
+                  Online checkout is currently disabled while we showcase our latest collection. Direct WhatsApp ordering will be enabled soon.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Controls: WhatsApp Placeholder + Save Wishlist + Copy Link -->
+            <div class="space-y-3 pt-3 border-t border-[#2C2E33]">
+              <div class="flex items-center gap-2.5">
+                ${whatsappActionHtml}
+
+                <button
+                  type="button"
+                  id="modalWishlistBtn"
+                  title="${isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}"
+                  class="px-4 h-11 rounded-full border transition-colors flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer ${
+                    isWishlisted
+                      ? "bg-[#D8BA68]/15 border-[#D8BA68] text-[#D8BA68]"
+                      : "border-[#2C2E33] hover:border-[#D8BA68] text-gray-300 hover:text-[#D8BA68]"
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                  <span class="hidden sm:inline">${isWishlisted ? "Saved" : "Save"}</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="modalCopyLinkBtn"
+                class="w-full py-2.5 px-4 rounded-full bg-[#121316] hover:bg-[#222429] text-gray-300 hover:text-[#D8BA68] border border-[#2C2E33] text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                </svg>
+                <span>Copy Product Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalWishlistBtn").addEventListener("click", () => toggleWishlist(product.id));
+      document.getElementById("modalCopyLinkBtn").addEventListener("click", () => copyTextFallback(shareableLink));
+
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      activeModalProductId = null;
+      clearProductQueryParam();
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeProductModalBtn").addEventListener("click", closeProductModal);
+
+    // ==================== CLOUDINARY IMAGE UPLOAD ====================
+    async function uploadImageToCloudinary(file) {
+      const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const response = await fetch(url, {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Cloudinary image upload failed.");
+      }
+      return data.secure_url;
+    }
+
+    prodImageFile.addEventListener("change", () => {
+      const file = prodImageFile.files?.[0];
+      if (file) {
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreviewWrap.classList.remove("hidden");
+      }
+    });
+
+    prodImageUrlInput.addEventListener("input", () => {
+      const url = prodImageUrlInput.value.trim();
+      if (url && !prodImageFile.files?.length) {
+        imagePreview.src = url;
+        imagePreviewWrap.classList.remove("hidden");
+      } else if (!url && !prodImageFile.files?.length && !existingImageUrl.value) {
+        imagePreviewWrap.classList.add("hidden");
+      }
+    });
+
+    // ==================== FIREBASE AUTH & ADMIN WORKSPACE ====================
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        adminNavLabel.textContent = "Admin Active";
+        adminStatusDot.classList.remove("hidden");
+        authActiveBadge.classList.remove("hidden");
+        adminUserEmail.textContent = `Signed in as ${user.email}`;
+        adminLoginBox.classList.add("hidden");
+        adminDashboard.classList.remove("hidden");
+      } else {
+        adminNavLabel.textContent = "Admin Panel";
+        adminStatusDot.classList.add("hidden");
+        authActiveBadge.classList.add("hidden");
+        adminUserEmail.textContent = "";
+        adminDashboard.classList.add("hidden");
+        adminLoginBox.classList.remove("hidden");
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Signing in...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPassword").value
+        );
+        loginForm.reset();
+        showToast("Signed in to BGM Admin Workspace", "success");
+      } catch (err) {
+        loginError.textContent = err.message || "Invalid email or password.";
+        loginError.classList.remove("hidden");
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = "Sign In to Admin Workspace";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      resetProductForm();
+      await signOut(auth);
+      showToast("Signed out of Admin Portal");
+    });
+
+    function resetProductForm() {
+      editProductId.value = "";
+      existingImageUrl.value = "";
+      productForm.reset();
+      prodStockStatus.value = "In Stock";
+      formTitle.textContent = "Add New Product";
+      saveProductBtn.textContent = "Publish Product";
+      cancelEditBtn.classList.add("hidden");
+      photoReqStar.classList.remove("hidden");
+      imagePreviewWrap.classList.add("hidden");
+      imagePreview.src = "";
+      formMessage.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetProductForm);
+
+    function startEditProduct(productId) {
+      const item = allProducts.find((p) => p.id === productId);
+      if (!item) return;
+
+      editProductId.value = item.id;
+      existingImageUrl.value = item.imageUrl || "";
+      prodName.value = item.name || "";
+      prodCategory.value = item.category || "Watches";
+      prodPrice.value = item.price ?? "";
+      prodStockStatus.value = resolveStockStatus(item);
+      prodDesc.value = item.description || "";
+      prodImageFile.value = "";
+      prodImageUrlInput.value = item.imageUrl || "";
+
+      if (item.imageUrl) {
+        imagePreview.src = item.imageUrl;
+        imagePreviewWrap.classList.remove("hidden");
+      }
+
+      formTitle.textContent = "Edit Product";
+      saveProductBtn.textContent = "Update Product";
+      cancelEditBtn.classList.remove("hidden");
+      photoReqStar.classList.add("hidden");
+      formMessage.classList.add("hidden");
+      productForm.scrollIntoView({ behavior: "smooth" });
+    }
+
+    productForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showFormMessage("Please sign in as an admin first.", true);
+        return;
+      }
+
+      const id = editProductId.value.trim();
+      const file = prodImageFile.files?.[0];
+      const typedUrl = prodImageUrlInput.value.trim();
+      let finalImageUrl = typedUrl || existingImageUrl.value.trim();
+
+      if (!file && !finalImageUrl) {
+        showFormMessage("Please upload a product photo or provide a valid image URL.", true);
+        return;
+      }
+
+      saveProductBtn.disabled = true;
+      saveProductBtn.textContent = file ? "Uploading photo to Cloudinary..." : "Saving to Firestore...";
+      formMessage.classList.add("hidden");
+
+      try {
+        if (file) {
+          finalImageUrl = await uploadImageToCloudinary(file);
+        }
+
+        saveProductBtn.textContent = "Saving product...";
+        const stockStatusVal = prodStockStatus.value;
+        const payload = {
+          name: prodName.value.trim(),
+          category: prodCategory.value,
+          price: Number(prodPrice.value),
+          stockStatus: stockStatusVal,
+          inStock: stockStatusVal !== "Out of Stock",
+          imageUrl: finalImageUrl,
+          description: prodDesc.value.trim(),
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        };
+
+        if (id) {
+          await updateDoc(doc(db, "products", id), payload);
+          showFormMessage("Product updated successfully!");
+          showToast("Product updated in live catalog", "success");
+        } else {
+          payload.createdBy = currentUser.email;
+          payload.createdAt = serverTimestamp();
+          await addDoc(productsRef, payload);
+          showFormMessage("Product published to live catalog!");
+          showToast("New product published!", "success");
+        }
+
+        resetProductForm();
+      } catch (err) {
+        showFormMessage(err.message || "Failed to save product.", true);
+      } finally {
+        saveProductBtn.disabled = false;
+        saveProductBtn.textContent = editProductId.value ? "Update Product" : "Publish Product";
+      }
+    });
+
+    // Quick Stock Cycle in Admin List
+    async function cycleStockStatus(productId) {
+      if (!currentUser) return;
+      const item = allProducts.find((p) => p.id === productId);
+      if (!item) return;
+
+      const current = resolveStockStatus(item);
+      const next =
+        current === "In Stock"
+          ? "Limited Stock"
+          : current === "Limited Stock"
+          ? "Out of Stock"
+          : "In Stock";
+
+      try {
+        await updateDoc(doc(db, "products", productId), {
+          stockStatus: next,
+          inStock: next !== "Out of Stock",
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`Status changed to "${next}"`);
+      } catch (err) {
+        showToast("Status update failed: " + err.message, "error");
+      }
+    }
+
+    // One-Click Seed Helper for Empty Firestore
+    document.getElementById("seedSamplesBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const btn = document.getElementById("seedSamplesBtn");
+      btn.disabled = true;
+      btn.textContent = "Adding 4 Sample Products...";
+
+      try {
+        for (const item of SAMPLE_BGM_PRODUCTS) {
+          await addDoc(productsRef, {
+            ...item,
+            createdBy: currentUser.email,
+            updatedBy: currentUser.email,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        showToast("4 sample BGM products added to Firestore!", "success");
+      } catch (err) {
+        showToast("Failed to seed samples: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Load 4 Sample BGM Products";
+      }
+    });
+
+    // Custom Delete Confirmation Modal
+    const confirmDeleteModal = document.getElementById("confirmDeleteModal");
+    function openDeleteConfirm(productId) {
+      const item = allProducts.find((p) => p.id === productId);
+      if (!item) return;
+      pendingDeleteId = productId;
+      document.getElementById("confirmDeleteText").textContent = `Remove "${item.name}" permanently from the BGM catalog?`;
+      confirmDeleteModal.classList.remove("hidden");
+      confirmDeleteModal.classList.add("flex");
+    }
+
+    function closeDeleteConfirm() {
+      pendingDeleteId = null;
+      confirmDeleteModal.classList.add("hidden");
+      confirmDeleteModal.classList.remove("flex");
+    }
+
+    document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteConfirm);
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      if (!currentUser || !pendingDeleteId) return;
+      const targetId = pendingDeleteId;
+      closeDeleteConfirm();
+      try {
+        await deleteDoc(doc(db, "products", targetId));
+        if (editProductId.value === targetId) {
+          resetProductForm();
+        }
+        showToast("Product removed from catalog");
+      } catch (err) {
+        showToast("Delete failed: " + err.message, "error");
+      }
+    });
+
+    // Admin Inventory List Rendering
+    adminSearchInput.addEventListener("input", (e) => {
+      adminFilterQuery = e.target.value;
+      renderAdminList();
+    });
+
+    function renderAdminList() {
+      adminTopCount.textContent = allProducts.length;
+      adminCount.textContent = allProducts.length;
+
+      const q = adminFilterQuery.trim().toLowerCase();
+      const filtered = allProducts.filter(
+        (item) =>
+          !q ||
+          (item.name || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q)
+      );
+
+      if (allProducts.length === 0) {
+        adminProductList.innerHTML = `
+          <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-6 text-center">
+            <p class="text-sm text-[#9CA3AF] mb-2">Your Firestore catalog is currently empty.</p>
+            <p class="text-xs text-gray-500">Use the form on the left or click "+ Load 4 Sample BGM Products" above.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = savedItems.map(item => `
-        <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
-          <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21]">
-          <div class="flex-1 min-w-0">
-            <p class="text-[11px] text-[#9CA3AF] uppercase">${item.category}</p>
-            <h4 class="text-sm font-semibold text-white truncate">${item.title}</h4>
-            <p class="text-xs font-bold text-[#E2C275] mt-0.5">${formatPKR(item.price)}</p>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <button onclick="closeWishlistModal(); openProductModal(${item.id});" class="px-3 py-1 rounded-full bg-[#E2C275] text-[#121316] text-[11px] font-semibold cursor-pointer">View</button>
-            <button onclick="toggleWishlist(${item.id})" class="px-3 py-1 rounded-full border border-[#2C2E33] text-gray-400 hover:text-white text-[11px] cursor-pointer">Remove</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openOrdersModal() {
-      const container = document.getElementById('ordersContainer');
-      container.innerHTML = `
-        <div class="text-center py-8">
-          <div class="w-12 h-12 rounded-full bg-[#E2C275]/15 text-[#E2C275] flex items-center justify-center mx-auto mb-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <p class="text-sm text-white font-semibold mb-1">Welcome, Gentleman</p>
-          <p class="text-xs text-[#9CA3AF] max-w-sm mx-auto mb-5 leading-relaxed">
-            BGM is currently operating in <span class="text-[#E2C275] font-medium">Catalog Display Mode</span>. Save your favorite items to your Wishlist—direct WhatsApp ordering is launching soon!
-          </p>
-          <div class="flex items-center justify-center gap-3">
-            <button onclick="closeOrdersModal(); openWishlistModal();" class="px-5 py-2 rounded-full bg-[#E2C275] text-[#121316] text-xs font-semibold cursor-pointer">View Wishlist (${wishlist.length})</button>
-            <button onclick="closeOrdersModal()" class="px-5 py-2 rounded-full border border-[#2C2E33] text-gray-300 hover:text-white text-xs font-medium cursor-pointer">Continue Browsing</button>
-          </div>
-        </div>
-      `;
-      const modal = document.getElementById('ordersModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeOrdersModal() {
-      const modal = document.getElementById('ordersModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // ==================== SCROLL TO TOP LOGIC ====================
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('scrollTopBtn');
-      if (window.scrollY > 220) {
-        btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-      } else {
-        btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      if (filtered.length === 0) {
+        adminProductList.innerHTML = `<p class="text-sm text-[#9CA3AF] py-6 text-center">No inventory items match "${escapeHtml(adminFilterQuery)}".</p>`;
+        return;
       }
-    });
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      adminProductList.innerHTML = filtered
+        .map((item) => {
+          const stockStatus = resolveStockStatus(item);
+          const badgeStyle = getStockBadgeStyle(stockStatus);
 
-    // Close modals on backdrop click or Escape key
-    ['productModal', 'adminModal', 'wishlistModal', 'ordersModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) {
-          e.target.classList.add('hidden');
-          e.target.classList.remove('flex');
-        }
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33] hover:border-[#D8BA68]/40 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  src="${escapeHtml(item.imageUrl)}"
+                  alt="${escapeHtml(item.name)}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/120x120/1C1D21/D8BA68?text=BGM';"
+                  class="w-14 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
+                />
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm text-white truncate">${escapeHtml(item.name)}</p>
+                  <p class="text-xs text-[#9CA3AF] mt-0.5">
+                    ${escapeHtml(item.category)} &bull;
+                    <span class="text-[#D8BA68] font-semibold">${formatPKR(item.price)}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-cycle-stock="${item.id}"
+                  title="Click to cycle stock status"
+                  class="admin-stock-btn ${badgeStyle} text-[11px] font-semibold px-2.5 py-1 rounded-md cursor-pointer transition-opacity hover:opacity-80"
+                >
+                  ${escapeHtml(stockStatus)}
+                </button>
+                <button
+                  type="button"
+                  data-edit="${item.id}"
+                  class="edit-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C1D21] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] transition-colors cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  data-del="${item.id}"
+                  class="del-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      adminProductList.querySelectorAll(".admin-stock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => cycleStockStatus(btn.dataset.cycleStock));
       });
-    });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeProductModal();
-        closeAdminModal();
-        closeWishlistModal();
-        closeOrdersModal();
+      adminProductList.querySelectorAll(".edit-prod-btn").forEach((btn) => {
+        btn.addEventListener("click", () => startEditProduct(btn.dataset.edit));
+      });
+
+      adminProductList.querySelectorAll(".del-prod-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openDeleteConfirm(btn.dataset.del));
+      });
+    }
+
+    // ==================== REAL-TIME FIRESTORE LISTENER ====================
+    const productsQuery = query(productsRef, orderBy("createdAt", "desc"));
+    onSnapshot(
+      productsQuery,
+      (snapshot) => {
+        initialLoadComplete = true;
+        allProducts = snapshot.docs.map((docSnap) => ({
+          id: docSnap.id,
+          ...docSnap.data()
+        }));
+
+        updateWishlistBadge();
+        renderCatalog();
+        renderAdminList();
+
+        // Check if URL has ?product=<id> for direct sharing
+        const params = new URLSearchParams(window.location.search);
+        const sharedId = params.get("product");
+        if (sharedId && document.getElementById("productModal").classList.contains("hidden")) {
+          const found = allProducts.find((p) => p.id === sharedId);
+          if (found) {
+            openProductModal(found.id);
+          }
+        }
+      },
+      (error) => {
+        initialLoadComplete = true;
+        loadingSkeletons.classList.add("hidden");
+        catalogMetaBar.classList.remove("hidden");
+        catalogStatus.textContent = "Unable to connect to catalog: " + error.message;
+      }
+    );
+
+    // ==================== SCROLL-TO-TOP & MODAL BACKDROP HANDLERS ====================
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("scrollTopBtn");
+      if (window.scrollY > 220) {
+        btn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      } else {
+        btn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
       }
     });
 
-    // Initialize Storefront on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      updateBadges();
-      renderProducts();
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    document.getElementById("productModal").addEventListener("click", (e) => {
+      if (e.target.id === "productModal") closeProductModal();
+    });
+
+    document.getElementById("wishlistModal").addEventListener("click", (e) => {
+      if (e.target.id === "wishlistModal") closeWishlistModal();
+    });
+
+    confirmDeleteModal.addEventListener("click", (e) => {
+      if (e.target.id === "confirmDeleteModal") closeDeleteConfirm();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeWishlistModal();
+        closeDeleteConfirm();
+      }
+    });
+
+    // Set initial wishlist counter on load
+    updateWishlistBadge();
   </script>
 </body>
 </html>
