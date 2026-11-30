@@ -12,10 +12,16 @@
     name="keywords"
     content="Beyond Gentlemen, BGM, mens watches Pakistan, leather wallets, mens shoes, mens accessories, menswear catalog"
   />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#121316" />
+  <meta name="format-detection" content="telephone=no" />
 
-  <!-- Open Graph / Social Preview -->
+  <!-- Favicon (inline, no extra request) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121316'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%23D8BA68' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Preview (updated dynamically when a product is opened) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_PK" />
   <meta property="og:site_name" content="BGM — Beyond Gentlemen" />
   <meta property="og:title" content="BGM — BEYOND GENTLEMEN | Luxury Menswear &amp; Accessories" />
   <meta
@@ -26,6 +32,16 @@
     property="og:image"
     content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80"
   />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BGM — BEYOND GENTLEMEN | Luxury Menswear &amp; Accessories" />
+  <meta
+    name="twitter:description"
+    content="Curated luxury watches, leather wallets, shoes, and mens accessories for the modern gentleman."
+  />
+  <meta
+    name="twitter:image"
+    content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80"
+  />
 
   <!-- JSON-LD Structured Data for Search Engines -->
   <script type="application/ld+json">
@@ -33,11 +49,15 @@
       "@context": "https://schema.org",
       "@type": "Store",
       "name": "BGM — Beyond Gentlemen",
-      "description": "Curated luxury watches, leather wallets, shoes, and mens accessories."
+      "description": "Curated luxury watches, leather wallets, shoes, and mens accessories.",
+      "areaServed": "PK",
+      "currenciesAccepted": "PKR"
     }
   </script>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Faster connections to the services we use -->
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -113,6 +133,12 @@
       }
     }
 
+    /* Skip rendering work for cards that are off-screen (faster on long catalogs) */
+    .bgm-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 300px 400px;
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -156,6 +182,14 @@
     .animate-modal {
       animation: fadeSlideUp 0.22s ease-out forwards;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#121316] text-gray-100 selection:bg-[#D8BA68] selection:text-[#121316]">
@@ -166,9 +200,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
 
         <!-- Left: Custom Gold Geometric BGM Monogram + Wordmark -->
-        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none cursor-pointer">
+        <button id="brandHomeBtn" type="button" aria-label="BGM Beyond Gentlemen home" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
               <path d="M32 6L38 18L50 12L46 38L32 56L18 38L14 12L26 18L32 6Z" stroke="#D8BA68" stroke-width="2.5" stroke-linejoin="round" />
               <path d="M22 22V42L32 48L42 42V22" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M32 14V48" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" />
@@ -186,10 +220,11 @@
 
         <!-- Center: Rounded Search Bar -->
         <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-lg mx-auto">
-          <form id="searchForm" class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#D8BA68] rounded-full overflow-hidden transition-colors duration-200">
+          <form id="searchForm" role="search" class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#D8BA68] rounded-full overflow-hidden transition-colors duration-200">
             <input
               type="text"
               id="searchInput"
+              aria-label="Search products"
               placeholder="Search shoes, watches, wallet, mens accessories..."
               autocomplete="off"
               class="w-full bg-transparent text-xs sm:text-sm text-gray-100 placeholder-[#9CA3AF] pl-4 sm:pl-5 pr-3 py-2 sm:py-2.5 focus:outline-none"
@@ -198,6 +233,7 @@
               type="button"
               id="clearSearchBtn"
               title="Clear search"
+              aria-label="Clear search"
               class="hidden text-gray-400 hover:text-white px-2 focus:outline-none cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -231,6 +267,7 @@
             type="button"
             id="profileNavBtn"
             title="Admin Account"
+            aria-label="Admin Account"
             class="p-1.5 sm:p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
           >
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -243,6 +280,7 @@
             type="button"
             id="wishlistNavBtn"
             title="Saved Wishlist"
+            aria-label="Saved Wishlist"
             class="p-1.5 sm:p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
           >
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -260,6 +298,16 @@
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- One clear H1 for search engines (visually hidden) -->
+    <h1 class="sr-only">BGM — Beyond Gentlemen: Men's Watches, Leather Wallets, Shoes &amp; Mens Accessories in Pakistan</h1>
+
+    <noscript>
+      <p class="text-sm text-gray-300 mb-6">
+        BGM — Beyond Gentlemen offers a curated collection of men's watches, leather wallets, formal and casual shoes,
+        and mens accessories. Please enable JavaScript to browse the live catalog.
+      </p>
+    </noscript>
 
     <!-- ==================== 1. CATALOG VIEW ==================== -->
     <section id="catalogView">
@@ -343,7 +391,7 @@
       </div>
 
       <!-- Loading Skeletons: 2 per row on Mobile, 5 per row on PC -->
-      <div id="loadingSkeletons" class="bgm-products-grid">
+      <div id="loadingSkeletons" class="bgm-products-grid" aria-hidden="true">
         <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse">
           <div class="aspect-square rounded-xl bg-[#121316] mb-3 sm:mb-4"></div>
           <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
@@ -384,6 +432,17 @@
       <!-- Responsive Product Grid: 2 Columns on Mobile, 3 on Tablet, 4 on Laptop, 5 on PC -->
       <div id="productsGrid" class="bgm-products-grid hidden"></div>
 
+      <!-- Load More (keeps the page light when the catalog grows) -->
+      <div id="loadMoreWrap" class="hidden justify-center mt-7 sm:mt-9">
+        <button
+          type="button"
+          id="loadMoreBtn"
+          class="px-7 py-2.5 rounded-full border border-[#D8BA68] text-[#D8BA68] hover:bg-[#D8BA68] hover:text-[#121316] text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Load More
+        </button>
+      </div>
+
       <!-- Empty Catalog / Search State -->
       <div id="emptyCatalogState" class="hidden flex-col items-center justify-center py-20 text-center bg-[#1C1D21]/50 border border-[#2C2E33] rounded-2xl px-4">
         <div class="w-14 h-14 rounded-full bg-[#1C1D21] border border-[#2C2E33] flex items-center justify-center mb-4 text-[#D8BA68]">
@@ -391,7 +450,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
           </svg>
         </div>
-        <h3 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No products available</h3>
+        <h2 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No products available</h2>
         <p id="emptyStateSubtitle" class="text-sm text-[#9CA3AF] max-w-md mb-5">
           Sign in to the Admin Panel to publish luxury shoes, watches, wallets, or mens accessories.
         </p>
@@ -439,6 +498,7 @@
               id="loginEmail"
               type="email"
               required
+              autocomplete="username"
               placeholder="admin@beyondgentlemen.com"
               class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
             />
@@ -449,6 +509,7 @@
               id="loginPassword"
               type="password"
               required
+              autocomplete="current-password"
               placeholder="••••••••"
               class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
             />
@@ -562,9 +623,10 @@
                   id="prodName"
                   type="text"
                   required
-                  placeholder="e.g., Classic Chrono Watch"
+                  placeholder="e.g., Men's Genuine Leather Brown Wallet"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                 />
+                <p class="text-[11px] text-[#9CA3AF] mt-1">Tip: use descriptive words (material, type, colour) for better Google search results.</p>
               </div>
 
               <div>
@@ -639,10 +701,10 @@
               <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
                 <div>
                   <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1">
-                    Upload Product Photos (Auto-Compressed) <span id="photoReqStar">*</span>
+                    Upload Product Photos (Auto-Optimized) <span id="photoReqStar">*</span>
                   </label>
                   <p class="text-[11px] text-emerald-400/90 mb-2">
-                    Any image size is automatically compressed in high quality before upload. First photo is cover.
+                    iPhone / any photo size is auto-converted to light WebP (max 1200px) before upload. Up to 8 photos. First photo is the cover.
                   </p>
                   <input
                     id="prodImageFile"
@@ -689,7 +751,7 @@
               <button
                 type="submit"
                 id="saveProductBtn"
-                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10"
+                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10 disabled:opacity-70 disabled:cursor-wait"
               >
                 Publish Product
               </button>
@@ -705,6 +767,7 @@
               <div class="flex items-center gap-2">
                 <select
                   id="adminCategoryFilter"
+                  aria-label="Filter inventory by category"
                   class="px-3 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-gray-200 focus:outline-none focus:border-[#D8BA68] cursor-pointer"
                 >
                   <option value="All">All Categories</option>
@@ -712,6 +775,7 @@
                 <input
                   id="adminSearchInput"
                   type="text"
+                  aria-label="Search inventory"
                   placeholder="Search title..."
                   class="w-full sm:w-44 px-3.5 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                 />
@@ -834,7 +898,7 @@
               <!-- Slide Photo Upload or URL -->
               <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
                 <label for="slideImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold">
-                  Upload Banner Photo (Auto-Compressed)
+                  Upload Banner Photo (Auto-Optimized)
                 </label>
                 <input
                   id="slideImageFile"
@@ -856,7 +920,7 @@
               <button
                 type="submit"
                 id="saveSlideBtn"
-                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer"
+                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
               >
                 Save Slide to Live Storefront
               </button>
@@ -879,16 +943,22 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-[#2C2E33]/80 bg-[#121316] mt-16">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-[#D8BA68] tracking-wider text-sm">BGM</span>
-        <span>&bull;</span>
-        <span class="tracking-widest uppercase">BEYOND GENTLEMEN</span>
-      </div>
-      <p>&copy; <span id="yearSpan"></span> BGM Beyond Gentlemen. All rights reserved.</p>
-      <div class="flex items-center gap-4">
-        <button type="button" id="footerCatalogBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Catalog</button>
-        <button type="button" id="footerAdminBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Admin Portal</button>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <p class="text-xs text-[#9CA3AF] max-w-3xl mb-6 leading-relaxed">
+        BGM — Beyond Gentlemen is a curated menswear catalog featuring men's watches, genuine leather wallets,
+        formal and casual shoes, and refined mens accessories for the modern gentleman.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-[#D8BA68] tracking-wider text-sm">BGM</span>
+          <span>&bull;</span>
+          <span class="tracking-widest uppercase">BEYOND GENTLEMEN</span>
+        </div>
+        <p>&copy; <span id="yearSpan"></span> BGM Beyond Gentlemen. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" id="footerCatalogBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Catalog</button>
+          <button type="button" id="footerAdminBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Admin Portal</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -909,7 +979,7 @@
   <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div id="productModal" role="dialog" aria-modal="true" aria-label="Product details" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative max-h-[92vh] flex flex-col">
       <button
         type="button"
@@ -927,7 +997,7 @@
   </div>
 
   <!-- ==================== WISHLIST SLIDE-OVER DRAWER ==================== -->
-  <div id="wishlistModal" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+  <div id="wishlistModal" role="dialog" aria-modal="true" aria-label="Saved wishlist" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border-l border-[#2C2E33] w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171B]">
         <div class="flex items-center gap-2.5">
@@ -953,7 +1023,7 @@
   </div>
 
   <!-- ==================== CONFIRMATION MODAL ==================== -->
-  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div id="confirmDeleteModal" role="dialog" aria-modal="true" aria-label="Confirm delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-modal">
       <h3 class="text-lg font-bold text-white mb-2">Delete Product?</h3>
       <p id="confirmDeleteText" class="text-sm text-[#9CA3AF] mb-6">
@@ -981,6 +1051,9 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
       getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       collection,
       addDoc,
       updateDoc,
@@ -1005,7 +1078,22 @@
 
     const CLOUDINARY_CLOUD_NAME = "wmvhlipd";
     const CLOUDINARY_UPLOAD_PRESET = "beyond_gentlemen";
+
+    // WhatsApp number with country code, digits only. Example: "923001234567"
+    // Leave empty to keep the "Coming Soon" button.
     const WHATSAPP_NUMBER = "";
+
+    const PAGE_SIZE = 20;          // products shown per "Load More"
+    const MAX_PHOTOS_PER_PRODUCT = 8;
+    const UPLOAD_CONCURRENCY = 3;  // photos processed at the same time
+
+    // Image sizes used for delivery (few sizes = fewer Cloudinary transformations)
+    const IMG_THUMB = 160;
+    const IMG_CARD = 500;
+    const IMG_CARD_2X = 800;
+    const IMG_MODAL = 900;
+    const IMG_HERO_SM = 800;
+    const IMG_HERO = 1400;
 
     const DEFAULT_CATEGORIES = ["Shoes", "Watches", "Wallet", "Mens Accessories"];
 
@@ -1016,7 +1104,7 @@
         subtitle: "Explore refined watches crafted for everyday confidence and formal evenings.",
         ctaLabel: "Shop Watches",
         category: "Watches",
-        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1400&q=85"
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1400&q=80"
       },
       {
         tag: "Leather & Footwear",
@@ -1024,7 +1112,7 @@
         subtitle: "Clean lines, rich textures, and dependable craftsmanship for modern gentlemen.",
         ctaLabel: "Shop Shoes",
         category: "Shoes",
-        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1400&q=85"
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1400&q=80"
       },
       {
         tag: "Gentleman Essentials",
@@ -1032,7 +1120,7 @@
         subtitle: "Complete your look with hand-finished leather wallets and signature accessories.",
         ctaLabel: "Shop Mens Accessories",
         category: "Mens Accessories",
-        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1400&q=85"
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1400&q=80"
       }
     ];
 
@@ -1045,8 +1133,8 @@
         stockStatus: "Limited Stock",
         inStock: true,
         featured: true,
-        imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85"],
+        imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80",
+        images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80"],
         description: "Artisanal burnished tan and espresso cap-toe Derby shoes tailored for executive meetings and evening occasions with cushioned insoles."
       },
       {
@@ -1057,8 +1145,8 @@
         stockStatus: "In Stock",
         inStock: true,
         featured: true,
-        imageUrl: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"],
+        imageUrl: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80",
+        images: ["https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80"],
         description: "Two-tone stainless steel and brushed gold chronograph timepiece with obsidian black dial, luminous hands, and scratch-resistant mineral crystal."
       },
       {
@@ -1069,8 +1157,8 @@
         stockStatus: "In Stock",
         inStock: true,
         featured: false,
-        imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85"],
+        imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+        images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80"],
         description: "Handcrafted full-grain espresso brown cowhide leather bifold wallet featuring secure snap-tab closure, RFID lining, and debossed BGM crest."
       },
       {
@@ -1081,8 +1169,8 @@
         stockStatus: "In Stock",
         inStock: true,
         featured: false,
-        imageUrl: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85"],
+        imageUrl: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+        images: ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"],
         description: "Curated gold-plated cufflinks, sleek tie bar, and signature lapel pin presented in a velvet BGM collector box."
       }
     ];
@@ -1090,7 +1178,17 @@
     // ==================== INITIALIZE FIREBASE ====================
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getFirestore(app);
+
+    // Persistent local cache: returning visitors load the catalog from the browser
+    // cache first, which saves Firestore reads (free plan: 50k reads/day).
+    let db;
+    try {
+      db = initializeFirestore(app, {
+        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+      });
+    } catch {
+      db = getFirestore(app);
+    }
     const productsRef = collection(db, "products");
     const storefrontSettingsRef = doc(db, "settings", "storefront");
 
@@ -1101,6 +1199,7 @@
     let selectedCategory = "All";
     let searchQuery = "";
     let sortBy = "newest";
+    let visibleCount = PAGE_SIZE;
     let adminFilterQuery = "";
     let adminCategoryFilter = "All";
     let currentUser = null;
@@ -1110,6 +1209,7 @@
     let activeModalImageIndex = 0;
     let currentSlideIndex = 0;
     let slideTimer = null;
+    let searchDebounce = null;
 
     let formMediaItems = [];
 
@@ -1120,6 +1220,14 @@
       wishlist = [];
     }
 
+    function saveWishlist() {
+      try {
+        localStorage.setItem("bgm_wishlist", JSON.stringify(wishlist));
+      } catch {
+        /* storage may be blocked (private mode) */
+      }
+    }
+
     // ==================== DOM REFERENCES ====================
     document.getElementById("yearSpan").textContent = new Date().getFullYear();
 
@@ -1127,6 +1235,8 @@
     const adminView = document.getElementById("adminView");
     const loadingSkeletons = document.getElementById("loadingSkeletons");
     const productsGrid = document.getElementById("productsGrid");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
     const emptyCatalogState = document.getElementById("emptyCatalogState");
     const emptyStateTitle = document.getElementById("emptyStateTitle");
     const emptyStateSubtitle = document.getElementById("emptyStateSubtitle");
@@ -1182,74 +1292,220 @@
     const formMessage = document.getElementById("formMessage");
     const saveProductBtn = document.getElementById("saveProductBtn");
 
+    // ==================== SEO HELPERS ====================
+    const DEFAULT_TITLE = document.title;
+    const DEFAULT_DESC = document.querySelector('meta[name="description"]')?.content || "";
+    const DEFAULT_OG_IMAGE = document.querySelector('meta[property="og:image"]')?.content || "";
+
+    function pageBaseUrl() {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+
+    function productUrl(id) {
+      return `${pageBaseUrl()}?product=${encodeURIComponent(id)}`;
+    }
+
+    function setMetaContent(selector, value) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute("content", value);
+    }
+
+    function setCanonical(href) {
+      let link = document.querySelector('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "canonical";
+        document.head.appendChild(link);
+      }
+      link.href = href;
+      setMetaContent('meta[property="og:url"]', href);
+    }
+
+    function upsertJsonLd(id, data) {
+      let el = document.getElementById(id);
+      if (!data) {
+        el?.remove();
+        return;
+      }
+      if (!el) {
+        el = document.createElement("script");
+        el.type = "application/ld+json";
+        el.id = id;
+        document.head.appendChild(el);
+      }
+      el.textContent = JSON.stringify(data);
+    }
+
+    function setProductSEO(product) {
+      const { salePrice } = getPriceDetails(product);
+      const images = getProductImages(product);
+      const desc = (product.description || `${product.name} — ${product.category} by BGM Beyond Gentlemen`).slice(0, 155);
+      const title = `${product.name} | BGM — Beyond Gentlemen`;
+      const ogImage = optimizeCloudinaryUrl(images[0] || DEFAULT_OG_IMAGE, 1200);
+
+      document.title = title;
+      setMetaContent('meta[name="description"]', desc);
+      setMetaContent('meta[property="og:title"]', title);
+      setMetaContent('meta[property="og:description"]', desc);
+      setMetaContent('meta[property="og:image"]', ogImage);
+      setMetaContent('meta[name="twitter:title"]', title);
+      setMetaContent('meta[name="twitter:description"]', desc);
+      setMetaContent('meta[name="twitter:image"]', ogImage);
+      setCanonical(productUrl(product.id));
+
+      upsertJsonLd("productJsonLd", {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        image: images.map((u) => optimizeCloudinaryUrl(u, IMG_MODAL)),
+        description: product.description || product.name,
+        category: product.category,
+        brand: { "@type": "Brand", name: "BGM" },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "PKR",
+          price: String(salePrice),
+          url: productUrl(product.id),
+          itemCondition: "https://schema.org/NewCondition",
+          availability:
+            resolveStockStatus(product) === "Out of Stock"
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock"
+        }
+      });
+    }
+
+    function resetSEO() {
+      document.title = DEFAULT_TITLE;
+      setMetaContent('meta[name="description"]', DEFAULT_DESC);
+      setMetaContent('meta[property="og:title"]', DEFAULT_TITLE);
+      setMetaContent('meta[property="og:description"]', DEFAULT_DESC);
+      setMetaContent('meta[property="og:image"]', DEFAULT_OG_IMAGE);
+      setMetaContent('meta[name="twitter:title"]', DEFAULT_TITLE);
+      setMetaContent('meta[name="twitter:description"]', DEFAULT_DESC);
+      setMetaContent('meta[name="twitter:image"]', DEFAULT_OG_IMAGE);
+      setCanonical(pageBaseUrl());
+      upsertJsonLd("productJsonLd", null);
+    }
+
+    function updateCatalogJsonLd(list) {
+      if (!list.length) {
+        upsertJsonLd("catalogJsonLd", null);
+        return;
+      }
+      upsertJsonLd("catalogJsonLd", {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        itemListElement: list.slice(0, 20).map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: productUrl(p.id),
+          name: p.name,
+          image: getProductImages(p)[0]
+            ? optimizeCloudinaryUrl(getProductImages(p)[0], IMG_CARD)
+            : undefined
+        }))
+      });
+    }
+
+    setCanonical(pageBaseUrl());
+
+    // ==================== IMAGE HELPERS ====================
+    function isCloudinaryUrl(url) {
+      return (
+        typeof url === "string" &&
+        url.includes("res.cloudinary.com") &&
+        url.includes("/upload/")
+      );
+    }
+
+    // Serve a smaller, auto-format (WebP/AVIF) copy through Cloudinary.
+    function optimizeCloudinaryUrl(url, width = IMG_CARD) {
+      if (!isCloudinaryUrl(url)) return url;
+      if (/\/upload\/[^/]*(f_auto|q_auto|w_\d+)/.test(url)) return url; // already transformed
+      return url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
+    }
+
+    function cloudinarySrcset(url, widths) {
+      if (!isCloudinaryUrl(url)) return "";
+      return widths.map((w) => `${optimizeCloudinaryUrl(url, w)} ${w}w`).join(", ");
+    }
+
     // ==================== AUTO IMAGE COMPRESSOR ====================
+    // Converts any photo (including big iPhone photos) to a light WebP:
+    //  - fixes phone rotation (EXIF)
+    //  - resizes to maxDimension
+    //  - flattens transparency on white (no black backgrounds)
     async function compressImageFile(file, options = {}) {
-      const maxDimension = options.maxDimension || 1000;
-      const quality = options.quality || 0.82;
-      const minSizeToCompress = options.minSizeToCompress || 180 * 1024;
+      const maxDimension = options.maxDimension || 1200;
+      const quality = options.quality || 0.8;
 
       if (!file || !file.type.startsWith("image/")) {
         return file;
       }
 
-      const objectUrl = URL.createObjectURL(file);
+      let bitmap;
       try {
-        const img = await new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => resolve(image);
-          image.onerror = () => reject(new Error(`Invalid image format in "${file.name}".`));
-          image.src = objectUrl;
-        });
-
-        let targetWidth = img.naturalWidth || img.width;
-        let targetHeight = img.naturalHeight || img.height;
-
-        if (targetWidth > maxDimension || targetHeight > maxDimension) {
-          if (targetWidth >= targetHeight) {
-            targetHeight = Math.round((targetHeight * maxDimension) / targetWidth);
-            targetWidth = maxDimension;
-          } else {
-            targetWidth = Math.round((targetWidth * maxDimension) / targetHeight);
-            targetHeight = maxDimension;
-          }
+        bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch {
+        try {
+          bitmap = await createImageBitmap(file);
+        } catch {
+          throw new Error(`"${file.name}" is not a supported image. Please choose a JPG, PNG or WebP photo.`);
         }
+      }
 
-        const needsResize =
-          targetWidth < (img.naturalWidth || img.width) ||
-          targetHeight < (img.naturalHeight || img.height);
-        if (!needsResize && file.size <= minSizeToCompress) {
-          return file;
-        }
+      try {
+        const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+        const w = Math.max(1, Math.round(bitmap.width * scale));
+        const h = Math.max(1, Math.round(bitmap.height * scale));
 
         const canvas = document.createElement("canvas");
-        canvas.width = targetWidth;
-        canvas.height = targetHeight;
-
+        canvas.width = w;
+        canvas.height = h;
         const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+        ctx.drawImage(bitmap, 0, 0, w, h);
 
-        const compressedBlob = await new Promise((resolve) => {
-          canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality);
-        });
-
-        if (!compressedBlob) {
-          return file;
+        let blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", quality));
+        let ext = "webp";
+        if (!blob || blob.type !== "image/webp") {
+          blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+          ext = "jpg";
         }
+        if (!blob) return file;
 
-        if (compressedBlob.size >= file.size && !needsResize) {
-          return file;
-        }
+        // Never upload something bigger than the original
+        if (blob.size >= file.size && scale === 1) return file;
 
-        const cleanBaseName = file.name.replace(/\.[^/.]+$/, "");
-        return new File([compressedBlob], `${cleanBaseName}.jpg`, {
-          type: "image/jpeg",
+        const cleanBaseName = file.name.replace(/\.[^/.]+$/, "") || "photo";
+        return new File([blob], `${cleanBaseName}.${ext}`, {
+          type: blob.type,
           lastModified: Date.now()
         });
       } finally {
-        URL.revokeObjectURL(objectUrl);
+        if (bitmap && typeof bitmap.close === "function") bitmap.close();
       }
+    }
+
+    // Run async work on a list with a small concurrency limit (keeps phones from freezing)
+    async function mapWithLimit(items, limit, fn) {
+      const results = new Array(items.length);
+      let next = 0;
+      async function worker() {
+        while (true) {
+          const i = next++;
+          if (i >= items.length) return;
+          results[i] = await fn(items[i], i);
+        }
+      }
+      await Promise.all(
+        Array.from({ length: Math.min(limit, items.length) }, worker)
+      );
+      return results;
     }
 
     // ==================== PRICE & SALE HELPERS ====================
@@ -1278,6 +1534,129 @@
 
     prodPrice.addEventListener("input", updateDiscountPreviewHint);
     prodRealPrice.addEventListener("input", updateDiscountPreviewHint);
+
+    // ==================== HELPER FUNCTIONS ====================
+    function formatPKR(price) {
+      const num = Number(price || 0);
+      return `Rs. ${num.toLocaleString("en-PK")}`;
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length > 0) {
+        return product.images.filter(Boolean);
+      }
+      return product.imageUrl ? [product.imageUrl] : [];
+    }
+
+    function resolveStockStatus(product) {
+      if (product.stockStatus) return product.stockStatus;
+      return product.inStock === false ? "Out of Stock" : "In Stock";
+    }
+
+    function getStockBadgeStyle(status) {
+      if (status === "Limited Stock") {
+        return "bg-[#A8432E]/25 text-[#F97316] border border-[#F97316]/30";
+      }
+      if (status === "Out of Stock") {
+        return "bg-[#7F1D1D]/40 text-[#FCA5A5] border border-red-500/30";
+      }
+      return "bg-[#1E6F43]/30 text-[#22C55E] border border-[#22C55E]/30";
+    }
+
+    function showToast(message, variant = "gold") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const classes =
+        variant === "success"
+          ? "bg-emerald-600 text-white"
+          : variant === "error"
+          ? "bg-red-600 text-white"
+          : "bg-[#D8BA68] text-[#121316]";
+      toast.className = `${classes} px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function showFormMessage(msg, isError = false) {
+      formMessage.textContent = msg;
+      formMessage.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium ${
+        isError
+          ? "bg-red-500/10 border border-red-500/30 text-red-300"
+          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+      }`;
+      formMessage.classList.remove("hidden");
+    }
+
+    function buildWhatsAppUrl(product) {
+      const productLink = productUrl(product.id);
+      const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
+      const priceText = isOnSale
+        ? `${formatPKR(salePrice)} PKR (Sale - ${discountPercent}% OFF, Real Price: ${formatPKR(realPrice)} PKR)`
+        : `${formatPKR(salePrice)} PKR`;
+      const text =
+        `Assalam-o-Alaikum BGM — Beyond Gentlemen,\n` +
+        `I would like to inquire about this item:\n\n` +
+        `*Product:* ${product.name}\n` +
+        `*Category:* ${product.category}\n` +
+        `*Price:* ${priceText}\n` +
+        `*Link:* ${productLink}`;
+      const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+      return cleanNumber
+        ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`
+        : "";
+    }
+
+    async function copyProductLink(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast("Product link copied to clipboard!");
+          return;
+        }
+      } catch {
+        /* fall through to legacy copy */
+      }
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Product link copied to clipboard!");
+      } catch {
+        showToast("Unable to copy link", "error");
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Stop the page behind a modal from scrolling
+    function syncBodyScroll() {
+      const anyOpen = ["productModal", "wishlistModal", "confirmDeleteModal"].some(
+        (id) => !document.getElementById(id).classList.contains("hidden")
+      );
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+    }
 
     // ==================== CATEGORIES SYNC & UI ====================
     function renderAllCategoryUI() {
@@ -1420,6 +1799,12 @@
     }
 
     // ==================== HERO SLIDER & ADMIN SLIDER MANAGER ====================
+    const DOT_ACTIVE =
+      "hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer w-6 sm:w-7 bg-[#D8BA68]";
+    const DOT_INACTIVE =
+      "hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer w-1.5 sm:w-2 bg-white/40 hover:bg-white/70";
+
+    // Builds the slider once (and again only when the slides change in the admin panel)
     function renderHeroSlider() {
       const track = document.getElementById("heroSlidesTrack");
       const dots = document.getElementById("heroDots");
@@ -1428,15 +1813,19 @@
       if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
 
       track.innerHTML = slides
-        .map(
-          (slide, idx) => `
-          <div class="absolute inset-0 transition-opacity duration-500 ${
+        .map((slide, idx) => {
+          const srcset = cloudinarySrcset(slide.image, [IMG_HERO_SM, IMG_HERO]);
+          return `
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 ${
             idx === currentSlideIndex ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
           }">
             <img
-              src="${escapeHtml(slide.image)}"
+              src="${escapeHtml(optimizeCloudinaryUrl(slide.image, IMG_HERO))}"
+              ${srcset ? `srcset="${escapeHtml(srcset)}" sizes="(min-width: 1440px) 1440px, 100vw"` : ""}
               alt="${escapeHtml(slide.title)}"
-              onerror="this.onerror=null;this.src='https://placehold.co/1400x500/1C1D21/D8BA68?text=BGM+Beyond+Gentlemen';"
+              ${idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}
+              decoding="async"
+              onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://placehold.co/1400x500/1C1D21/D8BA68?text=BGM+Beyond+Gentlemen';"
               class="w-full h-full object-cover object-center"
             />
             <div class="absolute inset-0 bg-gradient-to-r from-[#121316]/95 via-[#121316]/65 to-transparent"></div>
@@ -1444,9 +1833,9 @@
               <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8BA68] mb-1.5 sm:mb-2">
                 ${escapeHtml(slide.tag || "BGM Collection")}
               </span>
-              <h1 class="text-xl sm:text-4xl font-bold text-white leading-tight mb-2 sm:mb-2.5">
+              <h2 class="text-xl sm:text-4xl font-bold text-white leading-tight mb-2 sm:mb-2.5">
                 ${escapeHtml(slide.title)}
-              </h1>
+              </h2>
               <p class="text-xs sm:text-sm text-gray-300 max-w-lg mb-4 sm:mb-5 line-clamp-2">
                 ${escapeHtml(slide.subtitle || "")}
               </p>
@@ -1461,8 +1850,8 @@
               </div>
             </div>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
 
       dots.innerHTML = slides
@@ -1472,9 +1861,7 @@
             type="button"
             data-dot-idx="${idx}"
             aria-label="Go to slide ${idx + 1}"
-            class="hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-              idx === currentSlideIndex ? "w-6 sm:w-7 bg-[#D8BA68]" : "w-1.5 sm:w-2 bg-white/40 hover:bg-white/70"
-            }"
+            class="${idx === currentSlideIndex ? DOT_ACTIVE : DOT_INACTIVE}"
           ></button>
         `
         )
@@ -1492,7 +1879,54 @@
       });
 
       renderAdminSlidesList();
+      restartSlideAutoplay();
     }
+
+    // Only toggles classes — no re-render, no image reloads
+    function setActiveSlide(index) {
+      const slideEls = document.querySelectorAll("#heroSlidesTrack .hero-slide");
+      const dotEls = document.querySelectorAll("#heroDots .hero-dot-btn");
+      const len = slideEls.length;
+      if (len === 0) return;
+      currentSlideIndex = ((index % len) + len) % len;
+
+      slideEls.forEach((el, idx) => {
+        const active = idx === currentSlideIndex;
+        el.classList.toggle("opacity-100", active);
+        el.classList.toggle("z-[1]", active);
+        el.classList.toggle("opacity-0", !active);
+        el.classList.toggle("z-0", !active);
+        el.classList.toggle("pointer-events-none", !active);
+      });
+      dotEls.forEach((el, idx) => {
+        el.className = idx === currentSlideIndex ? DOT_ACTIVE : DOT_INACTIVE;
+      });
+    }
+
+    function goToSlide(index) {
+      setActiveSlide(index);
+      restartSlideAutoplay();
+    }
+
+    function stopSlideAutoplay() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    function restartSlideAutoplay() {
+      stopSlideAutoplay();
+      const len = heroSlides.length > 0 ? heroSlides.length : DEFAULT_HERO_SLIDES.length;
+      if (len <= 1 || document.hidden) return;
+      slideTimer = setInterval(() => setActiveSlide(currentSlideIndex + 1), 5500);
+    }
+
+    // Pause autoplay when the tab is in the background
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopSlideAutoplay();
+      else restartSlideAutoplay();
+    });
 
     function renderAdminSlidesList() {
       const container = document.getElementById("adminSlidesList");
@@ -1506,8 +1940,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33]">
             <div class="flex items-center gap-3.5 min-w-0">
               <img
-                src="${escapeHtml(slide.image)}"
+                src="${escapeHtml(optimizeCloudinaryUrl(slide.image, IMG_THUMB))}"
                 alt="${escapeHtml(slide.title)}"
+                loading="lazy"
                 onerror="this.onerror=null;this.src='https://placehold.co/200x120/1C1D21/D8BA68?text=Slide';"
                 class="w-24 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
               />
@@ -1571,7 +2006,7 @@
       document.getElementById("slideImageFile").value = "";
 
       if (slide.image) {
-        document.getElementById("slidePreviewImg").src = slide.image;
+        document.getElementById("slidePreviewImg").src = optimizeCloudinaryUrl(slide.image, IMG_MODAL);
         document.getElementById("slidePreviewBox").classList.remove("hidden");
       }
 
@@ -1600,13 +2035,13 @@
 
       const btn = document.getElementById("saveSlideBtn");
       btn.disabled = true;
-      btn.textContent = rawFile ? "Compressing & Uploading Banner..." : "Saving Slide...";
+      btn.textContent = rawFile ? "Optimizing & Uploading Banner..." : "Saving Slide...";
 
       try {
         if (rawFile) {
           const compressedBanner = await compressImageFile(rawFile, {
             maxDimension: 1600,
-            quality: 0.84
+            quality: 0.78
           });
           imageUrl = await uploadImageToCloudinary(compressedBanner);
         }
@@ -1675,22 +2110,6 @@
       }
     }
 
-    function goToSlide(index) {
-      const len = heroSlides.length || 1;
-      currentSlideIndex = (index + len) % len;
-      renderHeroSlider();
-      restartSlideAutoplay();
-    }
-
-    function restartSlideAutoplay() {
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        const len = heroSlides.length || 1;
-        currentSlideIndex = (currentSlideIndex + 1) % len;
-        renderHeroSlider();
-      }, 5000);
-    }
-
     document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlideIndex - 1));
     document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlideIndex + 1));
 
@@ -1734,112 +2153,6 @@
       });
     });
 
-    // ==================== HELPER FUNCTIONS ====================
-    function formatPKR(price) {
-      const num = Number(price || 0);
-      return `Rs. ${num.toLocaleString("en-PK")}`;
-    }
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function getProductImages(product) {
-      if (Array.isArray(product.images) && product.images.length > 0) {
-        return product.images.filter(Boolean);
-      }
-      return product.imageUrl ? [product.imageUrl] : [];
-    }
-
-    function resolveStockStatus(product) {
-      if (product.stockStatus) return product.stockStatus;
-      return product.inStock === false ? "Out of Stock" : "In Stock";
-    }
-
-    function getStockBadgeStyle(status) {
-      if (status === "Limited Stock") {
-        return "bg-[#A8432E]/25 text-[#F97316] border border-[#F97316]/30";
-      }
-      if (status === "Out of Stock") {
-        return "bg-[#7F1D1D]/40 text-[#FCA5A5] border border-red-500/30";
-      }
-      return "bg-[#1E6F43]/30 text-[#22C55E] border border-[#22C55E]/30";
-    }
-
-    function showToast(message, variant = "gold") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const classes =
-        variant === "success"
-          ? "bg-emerald-600 text-white"
-          : variant === "error"
-          ? "bg-red-600 text-white"
-          : "bg-[#D8BA68] text-[#121316]";
-      toast.className = `${classes} px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0`;
-      toast.textContent = message;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove("translate-y-2", "opacity-0");
-      });
-
-      setTimeout(() => {
-        toast.classList.add("translate-y-2", "opacity-0");
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
-    }
-
-    function showFormMessage(msg, isError = false) {
-      formMessage.textContent = msg;
-      formMessage.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium ${
-        isError
-          ? "bg-red-500/10 border border-red-500/30 text-red-300"
-          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
-      }`;
-      formMessage.classList.remove("hidden");
-    }
-
-    function buildWhatsAppUrl(product) {
-      const productLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
-      const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
-      const priceText = isOnSale
-        ? `${formatPKR(salePrice)} PKR (Sale - ${discountPercent}% OFF, Real Price: ${formatPKR(realPrice)} PKR)`
-        : `${formatPKR(salePrice)} PKR`;
-      const text =
-        `Assalam-o-Alaikum BGM — Beyond Gentlemen,\n` +
-        `I would like to inquire about this item:\n\n` +
-        `*Product:* ${product.name}\n` +
-        `*Category:* ${product.category}\n` +
-        `*Price:* ${priceText}\n` +
-        `*Link:* ${productLink}`;
-      const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
-      return cleanNumber
-        ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`
-        : "";
-    }
-
-    function copyTextFallback(text) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      temp.setAttribute("readonly", "");
-      temp.style.position = "absolute";
-      temp.style.left = "-9999px";
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand("copy");
-        showToast("Product link copied to clipboard!");
-      } catch {
-        showToast("Unable to copy link", "error");
-      }
-      document.body.removeChild(temp);
-    }
-
     // ==================== NAVIGATION ====================
     function showSection(section) {
       catalogView.classList.add("hidden");
@@ -1862,13 +2175,13 @@
     }
 
     document.getElementById("brandHomeBtn").addEventListener("click", () => {
-      clearProductQueryParam();
+      closeProductModal();
       resetFilters();
       showSection("catalog");
     });
 
     document.getElementById("footerCatalogBtn").addEventListener("click", () => {
-      clearProductQueryParam();
+      closeProductModal();
       showSection("catalog");
     });
 
@@ -1882,7 +2195,7 @@
     function updateWishlistBadge() {
       if (initialLoadComplete) {
         wishlist = wishlist.filter((id) => allProducts.some((p) => p.id === id));
-        localStorage.setItem("bgm_wishlist", JSON.stringify(wishlist));
+        saveWishlist();
       }
       wishlistCountBadge.textContent = wishlist.length;
     }
@@ -1898,7 +2211,7 @@
         wishlist.splice(idx, 1);
         showToast("Removed from Wishlist");
       }
-      localStorage.setItem("bgm_wishlist", JSON.stringify(wishlist));
+      saveWishlist();
       updateWishlistBadge();
       renderCatalog();
       if (!document.getElementById("wishlistModal").classList.contains("hidden")) {
@@ -1933,8 +2246,9 @@
           return `
             <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
               <img
-                src="${escapeHtml(cover)}"
+                src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_THUMB))}"
                 alt="${escapeHtml(item.name)}"
+                loading="lazy"
                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/1C1D21/D8BA68?text=BGM';"
                 class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21] shrink-0"
               />
@@ -1988,12 +2302,15 @@
       const modal = document.getElementById("wishlistModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      syncBodyScroll();
     }
 
     function closeWishlistModal() {
       const modal = document.getElementById("wishlistModal");
+      if (modal.classList.contains("hidden")) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      syncBodyScroll();
     }
 
     document.getElementById("wishlistNavBtn").addEventListener("click", openWishlistModal);
@@ -2017,6 +2334,8 @@
       return copy;
     }
 
+    const GRID_SIZES = "(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
+
     function renderCatalog() {
       if (!initialLoadComplete) return;
 
@@ -2036,6 +2355,7 @@
       });
 
       const sorted = getSortedProducts(filtered);
+      const shown = sorted.slice(0, visibleCount);
       catalogCountLabel.textContent = allProducts.length > 0 ? `${sorted.length} items` : "";
 
       const isFiltered = selectedCategory !== "All" || q !== "";
@@ -2050,8 +2370,12 @@
         resetFiltersBtn.classList.add("hidden");
       }
 
+      updateCatalogJsonLd(sorted);
+
       if (sorted.length === 0) {
         productsGrid.classList.add("hidden");
+        loadMoreWrap.classList.add("hidden");
+        loadMoreWrap.classList.remove("flex");
         emptyCatalogState.classList.remove("hidden");
         emptyCatalogState.classList.add("flex");
 
@@ -2075,24 +2399,41 @@
       emptyCatalogState.classList.remove("flex");
       productsGrid.classList.remove("hidden");
 
-      productsGrid.innerHTML = sorted
-        .map((product) => {
+      // Load More button
+      const remaining = sorted.length - shown.length;
+      if (remaining > 0) {
+        loadMoreBtn.textContent = `Load More (${remaining} more)`;
+        loadMoreWrap.classList.remove("hidden");
+        loadMoreWrap.classList.add("flex");
+      } else {
+        loadMoreWrap.classList.add("hidden");
+        loadMoreWrap.classList.remove("flex");
+      }
+
+      productsGrid.innerHTML = shown
+        .map((product, index) => {
           const isWishlisted = wishlist.includes(product.id);
           const stockStatus = resolveStockStatus(product);
           const badgeStyle = getStockBadgeStyle(stockStatus);
           const images = getProductImages(product);
           const cover = images[0] || "";
           const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
+          const srcset = cloudinarySrcset(cover, [IMG_CARD, IMG_CARD_2X]);
+          const eager = index < 4; // first row loads immediately, rest are lazy
 
           return `
-            <article class="group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 min-w-0">
+            <article class="bgm-card group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 min-w-0">
               <div>
                 <div class="relative aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#121316] mb-2.5 sm:mb-3.5">
                   <img
-                    src="${escapeHtml(cover)}"
-                    alt="${escapeHtml(product.name)}"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
+                    src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_CARD))}"
+                    ${srcset ? `srcset="${escapeHtml(srcset)}" sizes="${GRID_SIZES}"` : ""}
+                    alt="${escapeHtml(product.name)} — ${escapeHtml(product.category || "BGM")}"
+                    ${eager ? 'loading="eager"' : 'loading="lazy"'}
+                    decoding="async"
+                    width="500"
+                    height="500"
+                    onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
                     data-open-id="${product.id}"
                     class="open-product-trigger w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
                   />
@@ -2135,12 +2476,12 @@
                   BGM &bull; ${escapeHtml(product.category || "")}
                 </p>
 
-                <h2
+                <h3
                   data-open-id="${product.id}"
                   class="open-product-trigger text-[13px] sm:text-[15px] font-semibold text-white leading-snug mb-2 sm:mb-2.5 line-clamp-2 min-h-[36px] sm:min-h-[42px] group-hover:text-[#D8BA68] transition-colors cursor-pointer"
                 >
                   ${escapeHtml(product.name)}
-                </h2>
+                </h3>
               </div>
 
               <div>
@@ -2182,8 +2523,13 @@
       });
     }
 
+    function resetPaging() {
+      visibleCount = PAGE_SIZE;
+    }
+
     function selectCategory(category) {
       selectedCategory = category;
+      resetPaging();
       renderAllCategoryUI();
       renderCatalog();
     }
@@ -2199,26 +2545,42 @@
 
     sortSelect.addEventListener("change", (e) => {
       sortBy = e.target.value;
+      resetPaging();
       renderCatalog();
     });
 
+    // Debounced live search (smooth typing on phones)
     searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle("hidden", searchQuery.trim().length === 0);
-      renderCatalog();
+      const value = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", value.trim().length === 0);
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        searchQuery = value;
+        resetPaging();
+        renderCatalog();
+      }, 180);
     });
 
     searchForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      clearTimeout(searchDebounce);
       searchQuery = searchInput.value;
+      resetPaging();
       renderCatalog();
     });
 
     clearSearchBtn.addEventListener("click", () => {
+      clearTimeout(searchDebounce);
       searchInput.value = "";
       searchQuery = "";
       clearSearchBtn.classList.add("hidden");
       searchInput.focus();
+      resetPaging();
+      renderCatalog();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
       renderCatalog();
     });
 
@@ -2238,13 +2600,14 @@
       const url = new URL(window.location.href);
       url.searchParams.set("product", product.id);
       history.replaceState(null, "", url.toString());
+      setProductSEO(product);
 
       const isWishlisted = wishlist.includes(product.id);
       const stockStatus = resolveStockStatus(product);
       const badgeStyle = getStockBadgeStyle(stockStatus);
       const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
       const waUrl = buildWhatsAppUrl(product);
-      const shareableLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
+      const shareableLink = productUrl(product.id);
 
       const whatsappActionHtml = waUrl
         ? `
@@ -2278,6 +2641,7 @@
                   <button
                     type="button"
                     data-thumb-idx="${idx}"
+                    aria-label="Show photo ${idx + 1}"
                     class="modal-thumb-btn w-16 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-all ${
                       idx === activeModalImageIndex
                         ? "border-[#D8BA68] ring-2 ring-[#D8BA68]/30"
@@ -2285,8 +2649,10 @@
                     }"
                   >
                     <img
-                      src="${escapeHtml(src)}"
+                      src="${escapeHtml(optimizeCloudinaryUrl(src, IMG_THUMB))}"
                       alt="${escapeHtml(product.name)} photo ${idx + 1}"
+                      loading="lazy"
+                      decoding="async"
                       onerror="this.onerror=null;this.src='https://placehold.co/150x150/1C1D21/D8BA68?text=BGM';"
                       class="w-full h-full object-cover"
                     />
@@ -2304,8 +2670,9 @@
           <div>
             <div class="relative aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
               <img
-                src="${escapeHtml(currentImg)}"
+                src="${escapeHtml(optimizeCloudinaryUrl(currentImg, IMG_MODAL))}"
                 alt="${escapeHtml(product.name)}"
+                decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
                 class="w-full h-full object-cover"
               />
@@ -2332,7 +2699,7 @@
                 </span>
               </div>
 
-              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3">${escapeHtml(product.name)}</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3 pr-8">${escapeHtml(product.name)}</h2>
 
               <div class="flex flex-wrap items-baseline gap-3 mb-4">
                 <span class="text-xl sm:text-2xl font-bold text-[#D8BA68]">${formatPKR(salePrice)} PKR</span>
@@ -2409,25 +2776,29 @@
       });
 
       document.getElementById("modalWishlistBtn").addEventListener("click", () => toggleWishlist(product.id));
-      document.getElementById("modalCopyLinkBtn").addEventListener("click", () => copyTextFallback(shareableLink));
+      document.getElementById("modalCopyLinkBtn").addEventListener("click", () => copyProductLink(shareableLink));
 
       const modal = document.getElementById("productModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      syncBodyScroll();
     }
 
     function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      if (modal.classList.contains("hidden")) return;
       activeModalProductId = null;
       activeModalImageIndex = 0;
       clearProductQueryParam();
-      const modal = document.getElementById("productModal");
+      resetSEO();
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      syncBodyScroll();
     }
 
     document.getElementById("closeProductModalBtn").addEventListener("click", closeProductModal);
 
-    // ==================== CLOUDINARY MULTIPLE IMAGE UPLOAD ====================
+    // ==================== CLOUDINARY IMAGE UPLOAD ====================
     async function uploadImageToCloudinary(file) {
       const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
       const formData = new FormData();
@@ -2455,13 +2826,14 @@
 
       imagePreviewWrap.classList.remove("hidden");
       imagePreviewList.innerHTML = formMediaItems
-        .map(
-          (item, idx) => `
+        .map((item, idx) => {
+          const previewSrc = item.type === "existing" ? optimizeCloudinaryUrl(item.url, IMG_THUMB) : item.url;
+          return `
           <div class="relative w-16 h-16 rounded-lg overflow-hidden border ${
             idx === 0 ? "border-[#D8BA68]" : "border-[#2C2E33]"
           } bg-[#1C1D21] group">
             <img
-              src="${escapeHtml(item.url)}"
+              src="${escapeHtml(previewSrc)}"
               alt="Preview ${idx + 1}"
               class="w-full h-full object-cover"
             />
@@ -2479,8 +2851,8 @@
               &times;
             </button>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
 
       imagePreviewList.querySelectorAll(".remove-media-btn").forEach((btn) => {
@@ -2497,18 +2869,24 @@
     }
 
     prodImageFile.addEventListener("change", () => {
-      const files = Array.from(prodImageFile.files || []);
-      if (files.length > 0) {
-        files.forEach((file) => {
-          formMediaItems.push({
-            type: "file",
-            url: URL.createObjectURL(file),
-            file
-          });
-        });
-        prodImageFile.value = "";
-        renderFormImagePreviews();
+      const files = Array.from(prodImageFile.files || []).filter(
+        (f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name)
+      );
+      const slotsLeft = MAX_PHOTOS_PER_PRODUCT - formMediaItems.length;
+
+      if (files.length > slotsLeft) {
+        showFormMessage(`Maximum ${MAX_PHOTOS_PER_PRODUCT} photos per product. Extra photos were skipped.`, true);
       }
+
+      files.slice(0, Math.max(0, slotsLeft)).forEach((file) => {
+        formMediaItems.push({
+          type: "file",
+          url: URL.createObjectURL(file),
+          file
+        });
+      });
+      prodImageFile.value = "";
+      renderFormImagePreviews();
     });
 
     addUrlBtn.addEventListener("click", () => {
@@ -2518,6 +2896,10 @@
         new URL(rawUrl);
       } catch {
         showFormMessage("Please enter a valid image URL starting with http:// or https://", true);
+        return;
+      }
+      if (formMediaItems.length >= MAX_PHOTOS_PER_PRODUCT) {
+        showFormMessage(`Maximum ${MAX_PHOTOS_PER_PRODUCT} photos per product.`, true);
         return;
       }
       formMediaItems.push({
@@ -2650,7 +3032,9 @@
       if (pendingUrl) {
         try {
           new URL(pendingUrl);
-          formMediaItems.push({ type: "existing", url: pendingUrl });
+          if (formMediaItems.length < MAX_PHOTOS_PER_PRODUCT) {
+            formMediaItems.push({ type: "existing", url: pendingUrl });
+          }
           prodImageUrlInput.value = "";
         } catch {
           showFormMessage("Please enter a valid image URL starting with http:// or https://", true);
@@ -2664,33 +3048,30 @@
       }
 
       const id = editProductId.value.trim();
-      const filesToUpload = formMediaItems.filter((m) => m.type === "file" && m.file);
+      const totalPhotos = formMediaItems.length;
+      let processed = 0;
 
       saveProductBtn.disabled = true;
-      saveProductBtn.textContent =
-        filesToUpload.length > 0
-          ? `Compressing ${filesToUpload.length} photo(s)...`
-          : "Saving to Firestore...";
+      saveProductBtn.textContent = `Optimizing photos (0/${totalPhotos})...`;
       formMessage.classList.add("hidden");
 
       try {
-        const finalImages = [];
-        for (let i = 0; i < formMediaItems.length; i++) {
-          const media = formMediaItems[i];
-          if (media.type === "file" && media.file) {
-            saveProductBtn.textContent = `Compressing photo ${i + 1} of ${formMediaItems.length}...`;
-            const compressedFile = await compressImageFile(media.file, {
-              maxDimension: 1000,
-              quality: 0.82
-            });
-
-            saveProductBtn.textContent = `Uploading photo ${i + 1} of ${formMediaItems.length}...`;
-            const uploadedUrl = await uploadImageToCloudinary(compressedFile);
-            finalImages.push(uploadedUrl);
-          } else if (media.url) {
-            finalImages.push(media.url);
-          }
-        }
+        // Compress + upload up to 3 photos at the same time; order is preserved.
+        const finalImages = (
+          await mapWithLimit(formMediaItems, UPLOAD_CONCURRENCY, async (media) => {
+            let resultUrl = media.url;
+            if (media.type === "file" && media.file) {
+              const compressed = await compressImageFile(media.file, {
+                maxDimension: 1200,
+                quality: 0.8
+              });
+              resultUrl = await uploadImageToCloudinary(compressed);
+            }
+            processed += 1;
+            saveProductBtn.textContent = `Optimizing photos (${processed}/${totalPhotos})...`;
+            return resultUrl;
+          })
+        ).filter(Boolean);
 
         if (finalImages.length === 0) {
           throw new Error("No valid product images could be processed.");
@@ -2721,7 +3102,7 @@
           payload.createdBy = currentUser.email;
           payload.createdAt = serverTimestamp();
           await addDoc(productsRef, payload);
-          showFormMessage(`Compressed & published ${finalImages.length} photo(s)!`);
+          showFormMessage(`Optimized & published ${finalImages.length} photo(s)!`);
           showToast("New product published!", "success");
         }
 
@@ -2794,12 +3175,15 @@
       document.getElementById("confirmDeleteText").textContent = `Remove "${item.name}" permanently from the BGM catalog?`;
       confirmDeleteModal.classList.remove("hidden");
       confirmDeleteModal.classList.add("flex");
+      syncBodyScroll();
     }
 
     function closeDeleteConfirm() {
+      if (confirmDeleteModal.classList.contains("hidden")) return;
       pendingDeleteId = null;
       confirmDeleteModal.classList.add("hidden");
       confirmDeleteModal.classList.remove("flex");
+      syncBodyScroll();
     }
 
     document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteConfirm);
@@ -2882,8 +3266,9 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33] hover:border-[#D8BA68]/40 transition-colors">
               <div class="flex items-center gap-3 min-w-0">
                 <img
-                  src="${escapeHtml(cover)}"
+                  src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_THUMB))}"
                   alt="${escapeHtml(item.name)}"
+                  loading="lazy"
                   onerror="this.onerror=null;this.src='https://placehold.co/120x120/1C1D21/D8BA68?text=BGM';"
                   class="w-14 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
                 />
@@ -3004,14 +3389,24 @@
     );
 
     // ==================== SCROLL-TO-TOP & MODAL BACKDROP HANDLERS ====================
-    window.addEventListener("scroll", () => {
-      const btn = document.getElementById("scrollTopBtn");
-      if (window.scrollY > 220) {
-        btn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
-      } else {
-        btn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
-      }
-    });
+    let scrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const btn = document.getElementById("scrollTopBtn");
+          if (window.scrollY > 220) {
+            btn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+          } else {
+            btn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+          }
+          scrollTicking = false;
+        });
+      },
+      { passive: true }
+    );
 
     document.getElementById("scrollTopBtn").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3040,7 +3435,6 @@
     // Initial render
     renderAllCategoryUI();
     renderHeroSlider();
-    restartSlideAutoplay();
     updateWishlistBadge();
   </script>
 </body>
