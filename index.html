@@ -3,7 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGM — BEYOND GENTLEMEN | Luxury Menswear & Accessories</title>
+  <title>BGM — BEYOND GENTLEMEN | Luxury Watches, Wallets, Shoes &amp; Mens Accessories</title>
+  <meta
+    name="description"
+    content="Explore BGM (Beyond Gentlemen) curated collection of men's watches, leather wallets, formal and casual shoes, and mens accessories in Pakistan."
+  />
+  <meta
+    name="keywords"
+    content="Beyond Gentlemen, BGM, mens watches Pakistan, leather wallets, mens shoes, mens accessories, menswear catalog"
+  />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BGM — Beyond Gentlemen" />
+  <meta property="og:title" content="BGM — BEYOND GENTLEMEN | Luxury Menswear &amp; Accessories" />
+  <meta
+    property="og:description"
+    content="Curated luxury watches, leather wallets, shoes, and mens accessories for the modern gentleman."
+  />
+  <meta
+    property="og:image"
+    content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80"
+  />
+
+  <!-- JSON-LD Structured Data for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "BGM — Beyond Gentlemen",
+      "description": "Curated luxury watches, leather wallets, shoes, and mens accessories."
+    }
+  </script>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +78,6 @@
       overflow-x: hidden;
     }
 
-    /* Custom Dark Luxury Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -62,7 +93,6 @@
       background: #D8BA68;
     }
 
-    /* Hide scrollbar for horizontal category bar on small viewports */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -100,7 +130,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
       <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
 
-        <!-- Left: Custom Gold Geometric BGM Monogram/Crown + Wordmark -->
+        <!-- Left: Custom Gold Geometric BGM Monogram + Wordmark -->
         <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer">
           <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
@@ -119,13 +149,13 @@
           </div>
         </button>
 
-        <!-- Center: Rounded Search Bar with Integrated Gold Search Button -->
+        <!-- Center: Rounded Search Bar -->
         <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-lg mx-auto">
           <form id="searchForm" class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#D8BA68] rounded-full overflow-hidden transition-colors duration-200">
             <input
               type="text"
               id="searchInput"
-              placeholder="Search watches, wallets, shoes..."
+              placeholder="Search shoes, watches, wallet, mens accessories..."
               autocomplete="off"
               class="w-full bg-transparent text-sm text-gray-100 placeholder-[#9CA3AF] pl-5 pr-3 py-2.5 focus:outline-none"
             />
@@ -151,7 +181,7 @@
           </form>
         </div>
 
-        <!-- Right: Admin Panel Pill Button, Profile Icon & Wishlist Heart with Gold Badge -->
+        <!-- Right: Admin Panel Pill Button, Profile Icon & Wishlist Heart -->
         <div class="order-2 md:order-3 flex items-center gap-2.5 sm:gap-3.5">
           <button
             type="button"
@@ -162,7 +192,6 @@
             <span id="adminNavLabel">Admin Panel</span>
           </button>
 
-          <!-- User / Account Status Icon Button -->
           <button
             type="button"
             id="profileNavBtn"
@@ -175,7 +204,6 @@
             <span id="authActiveBadge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121316]"></span>
           </button>
 
-          <!-- Wishlist Heart Icon Button with Live Gold Counter -->
           <button
             type="button"
             id="wishlistNavBtn"
@@ -196,33 +224,82 @@
   </header>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ==================== 1. CATALOG VIEW ==================== -->
     <section id="catalogView">
-      <!-- Centered Category Filter Pills -->
-      <nav aria-label="Product Categories" id="categoryFilters" class="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-8">
-        <button type="button" data-category="All" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm">
-          All
-        </button>
-        <button type="button" data-category="Watches" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
-          Watches
-        </button>
-        <button type="button" data-category="Wallets" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
-          Wallets
-        </button>
-        <button type="button" data-category="Shoes" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
-          Shoes
-        </button>
-        <button type="button" data-category="Perfumes" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
-          Perfumes
-        </button>
-        <button type="button" data-category="Apparel" class="cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60">
-          Apparel
-        </button>
-      </nav>
 
-      <!-- Subtle Status / Filter Bar -->
+      <!-- Top Hero Slider -->
+      <div id="heroSliderContainer" class="relative rounded-2xl overflow-hidden border border-[#2C2E33] bg-[#1C1D21] mb-6 shadow-xl">
+        <div id="heroSlidesTrack" class="relative h-64 sm:h-80 md:h-96 w-full">
+          <!-- Populated dynamically from Firestore / default slides -->
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <button
+          type="button"
+          id="prevSlideBtn"
+          aria-label="Previous slide"
+          class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#121316]/75 hover:bg-[#D8BA68] text-white hover:text-[#121316] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="nextSlideBtn"
+          aria-label="Next slide"
+          class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#121316]/75 hover:bg-[#D8BA68] text-white hover:text-[#121316] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Slider Dots -->
+        <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2"></div>
+      </div>
+
+      <!-- Professional Brand Highlight Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-4 py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
+          <p class="text-xs text-gray-300"><strong class="text-white">Curated Selection:</strong> Shoes, watches, wallet &amp; mens accessories</p>
+        </div>
+        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-4 py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
+          <p class="text-xs text-gray-300"><strong class="text-white">Real-Time Stock:</strong> Live availability &amp; seasonal offers</p>
+        </div>
+        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-4 py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
+          <p class="text-xs text-gray-300"><strong class="text-white">Shareable Links:</strong> Instant item preview &amp; wishlist</p>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills + Sort Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-7">
+        <nav aria-label="Product Categories" id="categoryFilters" class="flex items-center justify-start gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </nav>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span id="catalogCountLabel" class="text-xs text-[#9CA3AF]"></span>
+          <select
+            id="sortSelect"
+            aria-label="Sort products"
+            class="px-3.5 py-2 rounded-full bg-[#1C1D21] border border-[#2C2E33] text-xs font-medium text-gray-200 focus:outline-none focus:border-[#D8BA68] cursor-pointer"
+          >
+            <option value="newest">Sort: Newest</option>
+            <option value="featured">Featured First</option>
+            <option value="sale">On Sale First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Subtle Active Filter Bar -->
       <div id="catalogMetaBar" class="hidden flex items-center justify-between mb-5 text-xs sm:text-sm text-[#9CA3AF]">
         <span id="catalogStatus">Loading luxury collection...</span>
         <button type="button" id="resetFiltersBtn" class="hidden text-[#D8BA68] hover:underline font-medium cursor-pointer">
@@ -263,7 +340,7 @@
       </div>
 
       <!-- 4-Column Responsive Product Grid -->
-      <div id="productsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      <div id="productsGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
 
       <!-- Empty Catalog / Search State -->
       <div id="emptyCatalogState" class="hidden flex-col items-center justify-center py-20 text-center bg-[#1C1D21]/50 border border-[#2C2E33] rounded-2xl px-4">
@@ -274,7 +351,7 @@
         </div>
         <h3 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No products available</h3>
         <p id="emptyStateSubtitle" class="text-sm text-[#9CA3AF] max-w-md mb-5">
-          Sign in to the Admin Panel to publish luxury watches, wallets, shoes, perfumes, or apparel.
+          Sign in to the Admin Panel to publish luxury shoes, watches, wallets, or mens accessories.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button type="button" id="emptyResetBtn" class="hidden px-5 py-2.5 rounded-full bg-[#D8BA68] text-[#121316] text-sm font-semibold hover:bg-[#E8CD82] transition-colors cursor-pointer">
@@ -349,6 +426,7 @@
 
       <!-- B. Admin Dashboard -->
       <div id="adminDashboard" class="hidden space-y-6">
+        <!-- Top Status Header -->
         <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
@@ -360,10 +438,6 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <div class="px-4 py-2 rounded-xl bg-[#121316] border border-[#2C2E33] text-xs">
-              <span class="text-[#9CA3AF]">Published Items:</span>
-              <span id="adminTopCount" class="font-bold text-[#D8BA68] ml-1">0</span>
-            </div>
             <button
               type="button"
               id="seedSamplesBtn"
@@ -381,7 +455,53 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Professional Analytics Overview Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
+            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">Total Products</p>
+            <p id="statTotalProducts" class="text-2xl font-bold text-white">0</p>
+          </div>
+          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
+            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">In Stock</p>
+            <p id="statInStock" class="text-2xl font-bold text-emerald-400">0</p>
+          </div>
+          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
+            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">Limited Stock</p>
+            <p id="statLimitedStock" class="text-2xl font-bold text-orange-400">0</p>
+          </div>
+          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
+            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">On Sale Items</p>
+            <p id="statOnSale" class="text-2xl font-bold text-[#D8BA68]">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Workspace Tabs -->
+        <div class="flex items-center gap-2 border-b border-[#2C2E33] pb-3 overflow-x-auto no-scrollbar">
+          <button
+            type="button"
+            data-admin-tab="products"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#D8BA68] text-[#121316] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Products &amp; Inventory
+          </button>
+          <button
+            type="button"
+            data-admin-tab="categories"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Categories Manager
+          </button>
+          <button
+            type="button"
+            data-admin-tab="slider"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Hero Slider Photos
+          </button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS & INVENTORY -->
+        <div id="adminTabProducts" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Add / Edit Product Form -->
           <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
             <div class="flex items-center justify-between mb-5">
@@ -400,29 +520,28 @@
                   id="prodName"
                   type="text"
                   required
-                  placeholder="e.g., Premium metal-strap"
+                  placeholder="e.g., Classic Chrono Watch"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                 />
               </div>
 
+              <div>
+                <label for="prodCategory" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Category *</label>
+                <select
+                  id="prodCategory"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                >
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <!-- 2 Prices: Sale Price & Real (Original) Price -->
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="prodCategory" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Category *</label>
-                  <select
-                    id="prodCategory"
-                    required
-                    class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
-                  >
-                    <option value="Watches">Watches</option>
-                    <option value="Wallets">Wallets</option>
-                    <option value="Shoes">Shoes</option>
-                    <option value="Perfumes">Perfumes</option>
-                    <option value="Apparel">Apparel</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="prodPrice" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Price (PKR) *</label>
+                  <label for="prodPrice" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1.5">
+                    Sale / Current Price *
+                  </label>
                   <input
                     id="prodPrice"
                     type="number"
@@ -433,19 +552,45 @@
                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label for="prodStockStatus" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Availability Status *</label>
-                <select
-                  id="prodStockStatus"
-                  required
-                  class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
-                >
-                  <option value="In Stock">In Stock</option>
-                  <option value="Limited Stock">Limited Stock</option>
-                  <option value="Out of Stock">Out of Stock</option>
-                </select>
+                <div>
+                  <label for="prodRealPrice" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                    Real Price (Before Sale)
+                  </label>
+                  <input
+                    id="prodRealPrice"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="e.g. 6000 (Optional)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  />
+                </div>
+              </div>
+              <p id="discountPreviewHint" class="hidden text-[11px] text-emerald-400 font-medium -mt-2"></p>
+
+              <div class="grid grid-cols-2 gap-3 items-end">
+                <div>
+                  <label for="prodStockStatus" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Availability *</label>
+                  <select
+                    id="prodStockStatus"
+                    required
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                  >
+                    <option value="In Stock">In Stock</option>
+                    <option value="Limited Stock">Limited Stock</option>
+                    <option value="Out of Stock">Out of Stock</option>
+                  </select>
+                </div>
+
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] cursor-pointer select-none">
+                  <input
+                    id="prodFeatured"
+                    type="checkbox"
+                    class="w-4 h-4 accent-[#D8BA68] rounded cursor-pointer"
+                  />
+                  <span class="text-xs font-medium text-gray-200">Featured Badge</span>
+                </label>
               </div>
 
               <!-- Multiple Cloudinary Photo Upload + Add Extra Image URLs -->
@@ -480,7 +625,6 @@
                   </button>
                 </div>
 
-                <!-- Selected / Existing Images Preview Strip -->
                 <div id="imagePreviewWrap" class="hidden pt-1">
                   <div id="imagePreviewList" class="flex flex-wrap gap-2.5"></div>
                 </div>
@@ -491,7 +635,7 @@
                 <textarea
                   id="prodDesc"
                   rows="3"
-                  placeholder="Material, craftsmanship, dimensions, scent notes, or sizing..."
+                  placeholder="Material, craftsmanship, dimensions, or sizing..."
                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                 ></textarea>
               </div>
@@ -514,15 +658,174 @@
               <h3 class="text-base font-bold text-white uppercase tracking-wider">
                 Published Inventory (<span id="adminCount">0</span>)
               </h3>
-              <input
-                id="adminSearchInput"
-                type="text"
-                placeholder="Filter inventory..."
-                class="w-full sm:w-56 px-3.5 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
-              />
+              <div class="flex items-center gap-2">
+                <select
+                  id="adminCategoryFilter"
+                  class="px-3 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-gray-200 focus:outline-none focus:border-[#D8BA68] cursor-pointer"
+                >
+                  <option value="All">All Categories</option>
+                </select>
+                <input
+                  id="adminSearchInput"
+                  type="text"
+                  placeholder="Search title..."
+                  class="w-full sm:w-44 px-3.5 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+              </div>
             </div>
 
             <div id="adminProductList" class="space-y-3 max-h-[640px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CATEGORIES MANAGER -->
+        <div id="adminTabCategories" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
+            <h3 class="text-base font-bold text-white uppercase tracking-wider mb-2">Add New Category</h3>
+            <p class="text-xs text-[#9CA3AF] mb-5">
+              Categories added here automatically appear in the Storefront filter bar and Product upload dropdown.
+            </p>
+
+            <form id="addCategoryForm" class="space-y-4">
+              <div>
+                <label for="newCategoryInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                  Category Name *
+                </label>
+                <input
+                  id="newCategoryInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Sunglasses, Belts, Cufflinks"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="addCategorySubmitBtn"
+                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer"
+              >
+                + Add Category
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+                Active Storefront Categories (<span id="adminCategoryCount">4</span>)
+              </h3>
+            </div>
+            <div id="adminCategoriesList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HERO SLIDER PHOTOS MANAGER -->
+        <div id="adminTabSlider" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="sliderFormTitle" class="text-base font-bold text-white uppercase tracking-wider">Add / Edit Hero Slide</h3>
+              <button type="button" id="cancelSlideEditBtn" class="hidden text-xs text-[#D8BA68] hover:underline font-medium cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="sliderForm" class="space-y-4">
+              <input type="hidden" id="editSlideIndex" value="-1" />
+
+              <div>
+                <label for="slideTagInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Top Tagline</label>
+                <input
+                  id="slideTagInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Signature Timepieces"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+              </div>
+
+              <div>
+                <label for="slideTitleInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Main Heading *</label>
+                <input
+                  id="slideTitleInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Precision & Presence on Every Wrist"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+              </div>
+
+              <div>
+                <label for="slideSubtitleInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Subtitle</label>
+                <textarea
+                  id="slideSubtitleInput"
+                  rows="2"
+                  placeholder="Short description shown under heading..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="slideCtaInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Button Text</label>
+                  <input
+                    id="slideCtaInput"
+                    type="text"
+                    required
+                    placeholder="Shop Watches"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  />
+                </div>
+                <div>
+                  <label for="slideCategorySelect" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Target Category</label>
+                  <select
+                    id="slideCategorySelect"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                  >
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Slide Photo Upload or URL -->
+              <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
+                <label for="slideImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold">
+                  Upload Banner Photo (Cloudinary)
+                </label>
+                <input
+                  id="slideImageFile"
+                  type="file"
+                  accept="image/*"
+                  class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D8BA68]/20 file:text-[#D8BA68] hover:file:bg-[#D8BA68]/30 cursor-pointer"
+                />
+                <input
+                  id="slideImageUrlInput"
+                  type="url"
+                  placeholder="Or paste banner image URL (https://...)"
+                  class="w-full px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                />
+                <div id="slidePreviewBox" class="hidden">
+                  <img id="slidePreviewImg" src="" alt="Slide Preview" class="w-full h-28 object-cover rounded-lg border border-[#2C2E33]" />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="saveSlideBtn"
+                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer"
+              >
+                Save Slide to Live Storefront
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+                Live Hero Slider Banners (<span id="adminSlidesCount">0</span>)
+              </h3>
+            </div>
+            <div id="adminSlidesList" class="space-y-3.5"></div>
           </div>
         </div>
       </div>
@@ -638,6 +941,7 @@
       addDoc,
       updateDoc,
       deleteDoc,
+      setDoc,
       doc,
       onSnapshot,
       query,
@@ -657,50 +961,85 @@
 
     const CLOUDINARY_CLOUD_NAME = "wmvhlipd";
     const CLOUDINARY_UPLOAD_PRESET = "beyond_gentlemen";
-
-    // Add WhatsApp number later in international format without '+' (e.g. "923001234567")
     const WHATSAPP_NUMBER = "";
+
+    const DEFAULT_CATEGORIES = ["Shoes", "Watches", "Wallet", "Mens Accessories"];
+
+    const DEFAULT_HERO_SLIDES = [
+      {
+        tag: "Signature Timepieces",
+        title: "Precision & Presence on Every Wrist",
+        subtitle: "Explore refined watches crafted for everyday confidence and formal evenings.",
+        ctaLabel: "Shop Watches",
+        category: "Watches",
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1400&q=85"
+      },
+      {
+        tag: "Leather & Footwear",
+        title: "Timeless Leather Wallets & Dress Shoes",
+        subtitle: "Clean lines, rich textures, and dependable craftsmanship for modern gentlemen.",
+        ctaLabel: "Shop Shoes",
+        category: "Shoes",
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1400&q=85"
+      },
+      {
+        tag: "Gentleman Essentials",
+        title: "Refined Mens Accessories & Wallets",
+        subtitle: "Complete your look with hand-finished leather wallets and signature accessories.",
+        ctaLabel: "Shop Mens Accessories",
+        category: "Mens Accessories",
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1400&q=85"
+      }
+    ];
 
     const SAMPLE_BGM_PRODUCTS = [
       {
-        name: "Premium metal-strap",
+        name: "Stylish formal/casual men's shoes",
+        category: "Shoes",
+        price: 5400,
+        realPrice: 6800,
+        stockStatus: "Limited Stock",
+        inStock: true,
+        featured: true,
+        imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85"],
+        description: "Artisanal burnished tan and espresso cap-toe Derby shoes tailored for executive meetings and evening occasions with cushioned insoles."
+      },
+      {
+        name: "Premium metal-strap watch",
         category: "Watches",
-        price: 4500,
+        price: 3800,
+        realPrice: 4800,
         stockStatus: "In Stock",
         inStock: true,
+        featured: true,
         imageUrl: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85",
         images: ["https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"],
         description: "Two-tone stainless steel and brushed gold chronograph timepiece with obsidian black dial, luminous hands, and scratch-resistant mineral crystal."
       },
       {
         name: "Genuine leather brown wallet",
-        category: "Wallets",
+        category: "Wallet",
         price: 2200,
+        realPrice: null,
         stockStatus: "In Stock",
         inStock: true,
+        featured: false,
         imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85",
         images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85"],
         description: "Handcrafted full-grain espresso brown cowhide leather bifold wallet featuring secure snap-tab closure, RFID lining, and debossed BGM crest."
       },
       {
-        name: "Stylish formal/casual men's shoes",
-        category: "Shoes",
-        price: 6800,
-        stockStatus: "Limited Stock",
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85"],
-        description: "Artisanal burnished tan and espresso cap-toe Derby shoes tailored for executive meetings and evening occasions with cushioned insoles."
-      },
-      {
-        name: "Luxury perfume",
-        category: "Perfumes",
-        price: 3500,
+        name: "Classic gentleman gift accessory set",
+        category: "Mens Accessories",
+        price: 2700,
+        realPrice: 3500,
         stockStatus: "In Stock",
         inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",
-        images: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85"],
-        description: "Signature BGM Eau de Parfum blending warm amber, smoked cedarwood, bergamot, and subtle Arabian oud for an unmistakable 12-hour trail."
+        featured: false,
+        imageUrl: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85"],
+        description: "Curated gold-plated cufflinks, sleek tie bar, and signature lapel pin presented in a velvet BGM collector box."
       }
     ];
 
@@ -709,19 +1048,25 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const productsRef = collection(db, "products");
+    const storefrontSettingsRef = doc(db, "settings", "storefront");
 
     // ==================== APPLICATION STATE ====================
     let allProducts = [];
+    let categories = [...DEFAULT_CATEGORIES];
+    let heroSlides = [...DEFAULT_HERO_SLIDES];
     let selectedCategory = "All";
     let searchQuery = "";
+    let sortBy = "newest";
     let adminFilterQuery = "";
+    let adminCategoryFilter = "All";
     let currentUser = null;
     let initialLoadComplete = false;
     let pendingDeleteId = null;
     let activeModalProductId = null;
     let activeModalImageIndex = 0;
+    let currentSlideIndex = 0;
+    let slideTimer = null;
 
-    // Form media queue: items of { type: 'existing' | 'file', url: string, file?: File }
     let formMediaItems = [];
 
     let wishlist = [];
@@ -744,6 +1089,8 @@
     const emptyResetBtn = document.getElementById("emptyResetBtn");
     const emptyGoAdminBtn = document.getElementById("emptyGoAdminBtn");
 
+    const catalogCountLabel = document.getElementById("catalogCountLabel");
+    const sortSelect = document.getElementById("sortSelect");
     const catalogMetaBar = document.getElementById("catalogMetaBar");
     const catalogStatus = document.getElementById("catalogStatus");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
@@ -761,10 +1108,10 @@
     const adminLoginBox = document.getElementById("adminLoginBox");
     const adminDashboard = document.getElementById("adminDashboard");
     const adminUserEmail = document.getElementById("adminUserEmail");
-    const adminTopCount = document.getElementById("adminTopCount");
     const adminCount = document.getElementById("adminCount");
     const adminProductList = document.getElementById("adminProductList");
     const adminSearchInput = document.getElementById("adminSearchInput");
+    const adminCategoryFilterEl = document.getElementById("adminCategoryFilter");
 
     const loginForm = document.getElementById("loginForm");
     const loginError = document.getElementById("loginError");
@@ -777,7 +1124,10 @@
     const prodName = document.getElementById("prodName");
     const prodCategory = document.getElementById("prodCategory");
     const prodPrice = document.getElementById("prodPrice");
+    const prodRealPrice = document.getElementById("prodRealPrice");
+    const discountPreviewHint = document.getElementById("discountPreviewHint");
     const prodStockStatus = document.getElementById("prodStockStatus");
+    const prodFeatured = document.getElementById("prodFeatured");
     const prodImageFile = document.getElementById("prodImageFile");
     const prodImageUrlInput = document.getElementById("prodImageUrlInput");
     const addUrlBtn = document.getElementById("addUrlBtn");
@@ -788,10 +1138,488 @@
     const formMessage = document.getElementById("formMessage");
     const saveProductBtn = document.getElementById("saveProductBtn");
 
+    // ==================== PRICE & SALE HELPERS ====================
+    function getPriceDetails(product) {
+      const salePrice = Number(product.price || 0);
+      const realPrice = Number(product.realPrice || 0);
+      const isOnSale = realPrice > salePrice && salePrice >= 0;
+      const discountPercent = isOnSale
+        ? Math.round(((realPrice - salePrice) / realPrice) * 100)
+        : 0;
+      return { salePrice, realPrice, isOnSale, discountPercent };
+    }
+
+    function updateDiscountPreviewHint() {
+      const saleVal = Number(prodPrice.value || 0);
+      const realVal = Number(prodRealPrice.value || 0);
+      if (realVal > saleVal && saleVal > 0) {
+        const pct = Math.round(((realVal - saleVal) / realVal) * 100);
+        const saved = (realVal - saleVal).toLocaleString("en-PK");
+        discountPreviewHint.textContent = `Sale Active: ${pct}% OFF (Customer saves Rs. ${saved})`;
+        discountPreviewHint.classList.remove("hidden");
+      } else {
+        discountPreviewHint.classList.add("hidden");
+      }
+    }
+
+    prodPrice.addEventListener("input", updateDiscountPreviewHint);
+    prodRealPrice.addEventListener("input", updateDiscountPreviewHint);
+
+    // ==================== CATEGORIES SYNC & UI ====================
+    function renderAllCategoryUI() {
+      const catNav = document.getElementById("categoryFilters");
+      const pillCategories = ["All", ...categories];
+      if (!pillCategories.includes(selectedCategory)) {
+        selectedCategory = "All";
+      }
+
+      catNav.innerHTML = pillCategories
+        .map((cat) => {
+          const isActive = cat === selectedCategory;
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              class="cat-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                isActive
+                  ? "bg-white text-[#121316] border border-white shadow-sm"
+                  : "bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60"
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join("");
+
+      catNav.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectCategory(btn.dataset.category));
+      });
+
+      const currentProdCat = prodCategory.value;
+      prodCategory.innerHTML = categories
+        .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+        .join("");
+      if (categories.includes(currentProdCat)) {
+        prodCategory.value = currentProdCat;
+      }
+
+      const currentAdminFilter = adminCategoryFilterEl.value;
+      adminCategoryFilterEl.innerHTML =
+        `<option value="All">All Categories</option>` +
+        categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join("");
+      if (["All", ...categories].includes(currentAdminFilter)) {
+        adminCategoryFilterEl.value = currentAdminFilter;
+      }
+
+      const slideCatSelect = document.getElementById("slideCategorySelect");
+      const currentSlideCat = slideCatSelect.value;
+      slideCatSelect.innerHTML =
+        `<option value="All">All Products</option>` +
+        categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join("");
+      if (["All", ...categories].includes(currentSlideCat)) {
+        slideCatSelect.value = currentSlideCat;
+      }
+
+      document.getElementById("adminCategoryCount").textContent = categories.length;
+      const adminCatList = document.getElementById("adminCategoriesList");
+      adminCatList.innerHTML = categories
+        .map((cat) => {
+          const itemCount = allProducts.filter((p) => p.category === cat).length;
+          return `
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33]">
+              <div>
+                <p class="text-sm font-semibold text-white">${escapeHtml(cat)}</p>
+                <p class="text-xs text-[#9CA3AF]">${itemCount} ${itemCount === 1 ? "product" : "products"} assigned</p>
+              </div>
+              <button
+                type="button"
+                data-delete-cat="${escapeHtml(cat)}"
+                class="del-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+
+      adminCatList.querySelectorAll(".del-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeleteCategory(btn.dataset.deleteCat));
+      });
+    }
+
+    async function saveCategoriesToCloud(updatedList) {
+      await setDoc(
+        storefrontSettingsRef,
+        {
+          categories: updatedList,
+          updatedBy: currentUser?.email || "admin",
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    document.getElementById("addCategoryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const input = document.getElementById("newCategoryInput");
+      const rawName = input.value.trim();
+      if (!rawName) return;
+
+      const exists = categories.some((c) => c.toLowerCase() === rawName.toLowerCase());
+      if (exists) {
+        showToast("Category already exists!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("addCategorySubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Adding...";
+      try {
+        const updated = [...categories, rawName];
+        await saveCategoriesToCloud(updated);
+        input.value = "";
+        showToast(`Category "${rawName}" added!`, "success");
+      } catch (err) {
+        showToast("Failed to add category: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Add Category";
+      }
+    });
+
+    async function handleDeleteCategory(categoryName) {
+      if (!currentUser) return;
+      if (categories.length <= 1) {
+        showToast("At least one category must remain.", "error");
+        return;
+      }
+      try {
+        const updated = categories.filter((c) => c !== categoryName);
+        await saveCategoriesToCloud(updated);
+        showToast(`Category "${categoryName}" deleted`);
+      } catch (err) {
+        showToast("Delete failed: " + err.message, "error");
+      }
+    }
+
+    // ==================== HERO SLIDER & ADMIN SLIDER MANAGER ====================
+    function renderHeroSlider() {
+      const track = document.getElementById("heroSlidesTrack");
+      const dots = document.getElementById("heroDots");
+      const slides = heroSlides.length > 0 ? heroSlides : DEFAULT_HERO_SLIDES;
+
+      if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+
+      track.innerHTML = slides
+        .map(
+          (slide, idx) => `
+          <div class="absolute inset-0 transition-opacity duration-500 ${
+            idx === currentSlideIndex ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
+          }">
+            <img
+              src="${escapeHtml(slide.image)}"
+              alt="${escapeHtml(slide.title)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/1400x500/1C1D21/D8BA68?text=BGM+Beyond+Gentlemen';"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#121316]/95 via-[#121316]/65 to-transparent"></div>
+            <div class="relative z-10 h-full max-w-2xl px-6 sm:px-14 flex flex-col justify-center">
+              <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8BA68] mb-2">
+                ${escapeHtml(slide.tag || "BGM Collection")}
+              </span>
+              <h1 class="text-2xl sm:text-4xl font-bold text-white leading-tight mb-2.5">
+                ${escapeHtml(slide.title)}
+              </h1>
+              <p class="text-xs sm:text-sm text-gray-300 max-w-lg mb-5">
+                ${escapeHtml(slide.subtitle || "")}
+              </p>
+              <div>
+                <button
+                  type="button"
+                  data-slide-cat="${escapeHtml(slide.category || "All")}"
+                  class="slide-cta-btn px-5 py-2.5 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/15"
+                >
+                  ${escapeHtml(slide.ctaLabel || "Explore Collection")}
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      dots.innerHTML = slides
+        .map(
+          (_, idx) => `
+          <button
+            type="button"
+            data-dot-idx="${idx}"
+            aria-label="Go to slide ${idx + 1}"
+            class="hero-dot-btn h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              idx === currentSlideIndex ? "w-7 bg-[#D8BA68]" : "w-2 bg-white/40 hover:bg-white/70"
+            }"
+          ></button>
+        `
+        )
+        .join("");
+
+      track.querySelectorAll(".slide-cta-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectCategory(btn.dataset.slideCat);
+          document.getElementById("categoryFilters").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      dots.querySelectorAll(".hero-dot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => goToSlide(Number(btn.dataset.dotIdx)));
+      });
+
+      renderAdminSlidesList();
+    }
+
+    function renderAdminSlidesList() {
+      const container = document.getElementById("adminSlidesList");
+      const countEl = document.getElementById("adminSlidesCount");
+      if (!container) return;
+
+      countEl.textContent = heroSlides.length;
+      container.innerHTML = heroSlides
+        .map(
+          (slide, idx) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33]">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img
+                src="${escapeHtml(slide.image)}"
+                alt="${escapeHtml(slide.title)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x120/1C1D21/D8BA68?text=Slide';"
+                class="w-24 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
+              />
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase tracking-widest text-[#D8BA68] font-semibold">
+                  Slide ${idx + 1} &bull; ${escapeHtml(slide.category || "All")}
+                </span>
+                <p class="text-sm font-semibold text-white truncate">${escapeHtml(slide.title)}</p>
+                <p class="text-xs text-[#9CA3AF] truncate">${escapeHtml(slide.subtitle || "")}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                data-edit-slide="${idx}"
+                class="edit-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C1D21] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] transition-colors cursor-pointer"
+              >
+                Change Photo / Edit
+              </button>
+              <button
+                type="button"
+                data-del-slide="${idx}"
+                class="del-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".edit-slide-btn").forEach((btn) => {
+        btn.addEventListener("click", () => startEditSlide(Number(btn.dataset.editSlide)));
+      });
+
+      container.querySelectorAll(".del-slide-btn").forEach((btn) => {
+        btn.addEventListener("click", () => deleteSlide(Number(btn.dataset.delSlide)));
+      });
+    }
+
+    function resetSlideForm() {
+      document.getElementById("editSlideIndex").value = "-1";
+      document.getElementById("sliderForm").reset();
+      document.getElementById("sliderFormTitle").textContent = "Add / Edit Hero Slide";
+      document.getElementById("cancelSlideEditBtn").classList.add("hidden");
+      document.getElementById("slidePreviewBox").classList.add("hidden");
+    }
+
+    function startEditSlide(idx) {
+      const slide = heroSlides[idx];
+      if (!slide) return;
+      document.getElementById("editSlideIndex").value = String(idx);
+      document.getElementById("slideTagInput").value = slide.tag || "";
+      document.getElementById("slideTitleInput").value = slide.title || "";
+      document.getElementById("slideSubtitleInput").value = slide.subtitle || "";
+      document.getElementById("slideCtaInput").value = slide.ctaLabel || "";
+      document.getElementById("slideCategorySelect").value = slide.category || "All";
+      document.getElementById("slideImageUrlInput").value = slide.image || "";
+      document.getElementById("slideImageFile").value = "";
+
+      if (slide.image) {
+        document.getElementById("slidePreviewImg").src = slide.image;
+        document.getElementById("slidePreviewBox").classList.remove("hidden");
+      }
+
+      document.getElementById("sliderFormTitle").textContent = `Editing Slide #${idx + 1}`;
+      document.getElementById("cancelSlideEditBtn").classList.remove("hidden");
+      document.getElementById("sliderForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("cancelSlideEditBtn").addEventListener("click", resetSlideForm);
+
+    document.getElementById("slideImageFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        document.getElementById("slidePreviewImg").src = URL.createObjectURL(file);
+        document.getElementById("slidePreviewBox").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("sliderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const idx = Number(document.getElementById("editSlideIndex").value);
+      const file = document.getElementById("slideImageFile").files?.[0];
+      let imageUrl = document.getElementById("slideImageUrlInput").value.trim();
+
+      const btn = document.getElementById("saveSlideBtn");
+      btn.disabled = true;
+      btn.textContent = file ? "Uploading Banner Photo..." : "Saving Slide...";
+
+      try {
+        if (file) {
+          imageUrl = await uploadImageToCloudinary(file);
+        }
+
+        if (!imageUrl) {
+          throw new Error("Please upload a banner image or paste an image URL.");
+        }
+
+        const newSlide = {
+          tag: document.getElementById("slideTagInput").value.trim() || "BGM Collection",
+          title: document.getElementById("slideTitleInput").value.trim(),
+          subtitle: document.getElementById("slideSubtitleInput").value.trim(),
+          ctaLabel: document.getElementById("slideCtaInput").value.trim() || "Shop Now",
+          category: document.getElementById("slideCategorySelect").value || "All",
+          image: imageUrl
+        };
+
+        const updatedSlides = [...heroSlides];
+        if (idx >= 0 && idx < updatedSlides.length) {
+          updatedSlides[idx] = newSlide;
+        } else {
+          updatedSlides.push(newSlide);
+        }
+
+        await setDoc(
+          storefrontSettingsRef,
+          {
+            slides: updatedSlides,
+            updatedBy: currentUser.email,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+
+        resetSlideForm();
+        showToast("Hero slider updated live!", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to update slide", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Slide to Live Storefront";
+      }
+    });
+
+    async function deleteSlide(idx) {
+      if (!currentUser) return;
+      if (heroSlides.length <= 1) {
+        showToast("At least one slider banner must remain active.", "error");
+        return;
+      }
+      try {
+        const updated = heroSlides.filter((_, i) => i !== idx);
+        await setDoc(
+          storefrontSettingsRef,
+          {
+            slides: updated,
+            updatedBy: currentUser.email,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        resetSlideForm();
+        showToast("Slide removed");
+      } catch (err) {
+        showToast("Failed to remove slide: " + err.message, "error");
+      }
+    }
+
+    function goToSlide(index) {
+      const len = heroSlides.length || 1;
+      currentSlideIndex = (index + len) % len;
+      renderHeroSlider();
+      restartSlideAutoplay();
+    }
+
+    function restartSlideAutoplay() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        const len = heroSlides.length || 1;
+        currentSlideIndex = (currentSlideIndex + 1) % len;
+        renderHeroSlider();
+      }, 5000);
+    }
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlideIndex - 1));
+    document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlideIndex + 1));
+
+    // Touch swipe support on mobile for hero slider
+    let touchStartX = 0;
+    const sliderContainer = document.getElementById("heroSliderContainer");
+    sliderContainer.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    sliderContainer.addEventListener(
+      "touchend",
+      (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          goToSlide(diff < 0 ? currentSlideIndex + 1 : currentSlideIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    // ==================== ADMIN TABS ====================
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          b.className =
+            b.dataset.adminTab === tab
+              ? "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#D8BA68] text-[#121316] transition-colors cursor-pointer whitespace-nowrap"
+              : "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap";
+        });
+
+        document.getElementById("adminTabProducts").classList.toggle("hidden", tab !== "products");
+        document.getElementById("adminTabCategories").classList.toggle("hidden", tab !== "categories");
+        document.getElementById("adminTabCategories").classList.toggle("grid", tab === "categories");
+        document.getElementById("adminTabSlider").classList.toggle("hidden", tab !== "slider");
+        document.getElementById("adminTabSlider").classList.toggle("grid", tab === "slider");
+      });
+    });
+
     // ==================== HELPER FUNCTIONS ====================
     function formatPKR(price) {
       const num = Number(price || 0);
-      return `Rs. ${num.toLocaleString("en-PK")} PKR`;
+      return `Rs. ${num.toLocaleString("en-PK")}`;
     }
 
     function escapeHtml(str = "") {
@@ -860,12 +1688,16 @@
 
     function buildWhatsAppUrl(product) {
       const productLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
+      const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
+      const priceText = isOnSale
+        ? `${formatPKR(salePrice)} PKR (Sale - ${discountPercent}% OFF, Real Price: ${formatPKR(realPrice)} PKR)`
+        : `${formatPKR(salePrice)} PKR`;
       const text =
         `Assalam-o-Alaikum BGM — Beyond Gentlemen,\n` +
         `I would like to inquire about this item:\n\n` +
         `*Product:* ${product.name}\n` +
         `*Category:* ${product.category}\n` +
-        `*Price:* ${formatPKR(product.price)}\n` +
+        `*Price:* ${priceText}\n` +
         `*Link:* ${productLink}`;
       const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
       return cleanNumber
@@ -979,6 +1811,7 @@
       container.innerHTML = savedProducts
         .map((item) => {
           const cover = getProductImages(item)[0] || "";
+          const { salePrice, realPrice, isOnSale } = getPriceDetails(item);
           return `
             <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
               <img
@@ -990,7 +1823,14 @@
               <div class="flex-1 min-w-0">
                 <p class="text-[11px] text-[#9CA3AF] uppercase">${escapeHtml(item.category)}</p>
                 <h4 class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</h4>
-                <p class="text-xs font-bold text-[#D8BA68] mt-0.5">${formatPKR(item.price)}</p>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-xs font-bold text-[#D8BA68]">${formatPKR(salePrice)} PKR</span>
+                  ${
+                    isOnSale
+                      ? `<span class="text-[11px] text-gray-500 line-through">${formatPKR(realPrice)}</span>`
+                      : ""
+                  }
+                </div>
               </div>
               <div class="flex flex-col gap-1.5 shrink-0">
                 <button
@@ -1042,6 +1882,23 @@
     document.getElementById("closeWishlistModalBtn").addEventListener("click", closeWishlistModal);
 
     // ==================== CATALOG RENDERING ====================
+    function getSortedProducts(list) {
+      const copy = [...list];
+      if (sortBy === "featured") {
+        return copy.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+      if (sortBy === "sale") {
+        return copy.sort((a, b) => (getPriceDetails(b).isOnSale ? 1 : 0) - (getPriceDetails(a).isOnSale ? 1 : 0));
+      }
+      if (sortBy === "price-asc") {
+        return copy.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      }
+      if (sortBy === "price-desc") {
+        return copy.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      }
+      return copy;
+    }
+
     function renderCatalog() {
       if (!initialLoadComplete) return;
 
@@ -1049,7 +1906,9 @@
 
       const q = searchQuery.trim().toLowerCase();
       const filtered = allProducts.filter((item) => {
-        const matchesCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchesCat =
+          selectedCategory === "All" ||
+          (item.category || "").toLowerCase() === selectedCategory.toLowerCase();
         const matchesSearch =
           !q ||
           (item.name || "").toLowerCase().includes(q) ||
@@ -1058,10 +1917,13 @@
         return matchesCat && matchesSearch;
       });
 
+      const sorted = getSortedProducts(filtered);
+      catalogCountLabel.textContent = allProducts.length > 0 ? `${sorted.length} items` : "";
+
       const isFiltered = selectedCategory !== "All" || q !== "";
       if (isFiltered && allProducts.length > 0) {
         catalogMetaBar.classList.remove("hidden");
-        catalogStatus.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "item" : "items"}${
+        catalogStatus.textContent = `Showing ${sorted.length} ${sorted.length === 1 ? "item" : "items"}${
           selectedCategory !== "All" ? ` in ${selectedCategory}` : ""
         }`;
         resetFiltersBtn.classList.remove("hidden");
@@ -1070,7 +1932,7 @@
         resetFiltersBtn.classList.add("hidden");
       }
 
-      if (filtered.length === 0) {
+      if (sorted.length === 0) {
         productsGrid.classList.add("hidden");
         emptyCatalogState.classList.remove("hidden");
         emptyCatalogState.classList.add("flex");
@@ -1078,7 +1940,7 @@
         if (allProducts.length === 0) {
           emptyStateTitle.textContent = "No products published yet";
           emptyStateSubtitle.textContent =
-            "Sign in to the Admin Panel to publish luxury watches, wallets, shoes, perfumes, or apparel.";
+            "Sign in to the Admin Panel to publish luxury shoes, watches, wallets, or mens accessories.";
           emptyResetBtn.classList.add("hidden");
           emptyGoAdminBtn.classList.remove("hidden");
         } else {
@@ -1095,13 +1957,14 @@
       emptyCatalogState.classList.remove("flex");
       productsGrid.classList.remove("hidden");
 
-      productsGrid.innerHTML = filtered
+      productsGrid.innerHTML = sorted
         .map((product) => {
           const isWishlisted = wishlist.includes(product.id);
           const stockStatus = resolveStockStatus(product);
           const badgeStyle = getStockBadgeStyle(stockStatus);
           const images = getProductImages(product);
           const cover = images[0] || "";
+          const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
 
           return `
             <article class="group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
@@ -1115,6 +1978,21 @@
                     data-open-id="${product.id}"
                     class="open-product-trigger w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
                   />
+
+                  <!-- Top Left Badges: Sale % OFF & Featured -->
+                  <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 pointer-events-none">
+                    ${
+                      isOnSale
+                        ? `<span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider shadow">-${discountPercent}% OFF</span>`
+                        : ""
+                    }
+                    ${
+                      product.featured
+                        ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D8BA68] text-[#121316] text-[10px] font-bold uppercase tracking-wider shadow">Featured</span>`
+                        : ""
+                    }
+                  </div>
+
                   ${
                     images.length > 1
                       ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#121316]/85 border border-white/10 text-[10px] font-semibold text-[#D8BA68]">${images.length} Photos</span>`
@@ -1135,7 +2013,9 @@
                   </button>
                 </div>
 
-                <p class="text-xs font-medium text-[#9CA3AF] tracking-wider uppercase mb-1">BGM</p>
+                <p class="text-xs font-medium text-[#9CA3AF] tracking-wider uppercase mb-1">
+                  BGM &bull; ${escapeHtml(product.category || "")}
+                </p>
 
                 <h2
                   data-open-id="${product.id}"
@@ -1146,8 +2026,17 @@
               </div>
 
               <div>
-                <div class="flex items-center justify-between gap-2 mb-3.5">
-                  <span class="text-[15px] font-bold text-white tracking-tight">${formatPKR(product.price)}</span>
+                <div class="flex items-end justify-between gap-2 mb-3.5">
+                  <div class="flex flex-col">
+                    ${
+                      isOnSale
+                        ? `<span class="text-xs text-[#9CA3AF] line-through leading-tight">${formatPKR(realPrice)} PKR</span>`
+                        : ""
+                    }
+                    <span class="text-[15px] font-bold ${isOnSale ? "text-[#D8BA68]" : "text-white"} tracking-tight">
+                      ${formatPKR(salePrice)} PKR
+                    </span>
+                  </div>
                   <span class="${badgeStyle} text-[11px] font-semibold px-2.5 py-0.5 rounded-md whitespace-nowrap">
                     ${escapeHtml(stockStatus)}
                   </span>
@@ -1177,27 +2066,22 @@
 
     function selectCategory(category) {
       selectedCategory = category;
-      document.querySelectorAll(".cat-btn").forEach((btn) => {
-        if (btn.dataset.category === category) {
-          btn.className =
-            "cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-white text-[#121316] border border-white shadow-sm";
-        } else {
-          btn.className =
-            "cat-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60";
-        }
-      });
+      renderAllCategoryUI();
       renderCatalog();
     }
 
     function resetFilters() {
       searchInput.value = "";
       searchQuery = "";
+      sortBy = "newest";
+      sortSelect.value = "newest";
       clearSearchBtn.classList.add("hidden");
       selectCategory("All");
     }
 
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectCategory(btn.dataset.category));
+    sortSelect.addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
     });
 
     searchInput.addEventListener("input", (e) => {
@@ -1240,6 +2124,7 @@
       const isWishlisted = wishlist.includes(product.id);
       const stockStatus = resolveStockStatus(product);
       const badgeStyle = getStockBadgeStyle(stockStatus);
+      const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
       const waUrl = buildWhatsAppUrl(product);
       const shareableLink = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
 
@@ -1299,13 +2184,18 @@
       modalBody.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           <div>
-            <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
+            <div class="relative aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
               <img
                 src="${escapeHtml(currentImg)}"
                 alt="${escapeHtml(product.name)}"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
                 class="w-full h-full object-cover"
               />
+              ${
+                isOnSale
+                  ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-rose-600 text-white text-xs font-bold uppercase tracking-wider shadow">-${discountPercent}% OFF</span>`
+                  : ""
+              }
             </div>
             ${thumbnailsHtml}
           </div>
@@ -1324,8 +2214,21 @@
                 </span>
               </div>
 
-              <h2 class="text-2xl font-bold text-white leading-snug mb-2">${escapeHtml(product.name)}</h2>
-              <p class="text-xl font-bold text-[#D8BA68] mb-4">${formatPKR(product.price)}</p>
+              <h2 class="text-2xl font-bold text-white leading-snug mb-3">${escapeHtml(product.name)}</h2>
+
+              <div class="flex flex-wrap items-baseline gap-3 mb-4">
+                <span class="text-2xl font-bold text-[#D8BA68]">${formatPKR(salePrice)} PKR</span>
+                ${
+                  isOnSale
+                    ? `
+                      <span class="text-base text-[#9CA3AF] line-through">${formatPKR(realPrice)} PKR</span>
+                      <span class="px-2 py-0.5 rounded bg-rose-600/20 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+                        Save ${formatPKR(realPrice - salePrice)}
+                      </span>
+                    `
+                    : ""
+                }
+              </div>
 
               <p class="text-sm text-[#9CA3AF] leading-relaxed whitespace-pre-line mb-5">
                 ${escapeHtml(
@@ -1567,6 +2470,8 @@
       editProductId.value = "";
       productForm.reset();
       prodStockStatus.value = "In Stock";
+      prodFeatured.checked = false;
+      discountPreviewHint.classList.add("hidden");
       formTitle.textContent = "Add New Product";
       saveProductBtn.textContent = "Publish Product";
       cancelEditBtn.classList.add("hidden");
@@ -1584,9 +2489,14 @@
       resetProductForm();
       editProductId.value = item.id;
       prodName.value = item.name || "";
-      prodCategory.value = item.category || "Watches";
+      if (categories.includes(item.category)) {
+        prodCategory.value = item.category;
+      }
       prodPrice.value = item.price ?? "";
+      prodRealPrice.value = item.realPrice ?? "";
+      updateDiscountPreviewHint();
       prodStockStatus.value = resolveStockStatus(item);
+      prodFeatured.checked = Boolean(item.featured);
       prodDesc.value = item.description || "";
 
       formMediaItems = getProductImages(item).map((url) => ({
@@ -1609,7 +2519,15 @@
         return;
       }
 
-      // If user typed a URL in the input box without clicking "+ Add URL", include it automatically
+      const salePriceNum = Number(prodPrice.value);
+      const rawRealPrice = prodRealPrice.value.trim();
+      const realPriceNum = rawRealPrice !== "" ? Number(rawRealPrice) : null;
+
+      if (realPriceNum !== null && realPriceNum <= salePriceNum) {
+        showFormMessage("Real Price must be greater than the Sale Price (or leave Real Price empty if not on sale).", true);
+        return;
+      }
+
       const pendingUrl = prodImageUrlInput.value.trim();
       if (pendingUrl) {
         try {
@@ -1659,9 +2577,11 @@
         const payload = {
           name: prodName.value.trim(),
           category: prodCategory.value,
-          price: Number(prodPrice.value),
+          price: salePriceNum,
+          realPrice: realPriceNum,
           stockStatus: stockStatusVal,
           inStock: stockStatusVal !== "Out of Stock",
+          featured: prodFeatured.checked,
           imageUrl: finalImages[0],
           images: finalImages,
           description: prodDesc.value.trim(),
@@ -1779,17 +2699,37 @@
       renderAdminList();
     });
 
+    adminCategoryFilterEl.addEventListener("change", (e) => {
+      adminCategoryFilter = e.target.value;
+      renderAdminList();
+    });
+
+    function updateAdminAnalytics() {
+      document.getElementById("statTotalProducts").textContent = allProducts.length;
+      document.getElementById("statInStock").textContent = allProducts.filter(
+        (p) => resolveStockStatus(p) === "In Stock"
+      ).length;
+      document.getElementById("statLimitedStock").textContent = allProducts.filter(
+        (p) => resolveStockStatus(p) === "Limited Stock"
+      ).length;
+      document.getElementById("statOnSale").textContent = allProducts.filter(
+        (p) => getPriceDetails(p).isOnSale
+      ).length;
+    }
+
     function renderAdminList() {
-      adminTopCount.textContent = allProducts.length;
+      updateAdminAnalytics();
       adminCount.textContent = allProducts.length;
 
       const q = adminFilterQuery.trim().toLowerCase();
-      const filtered = allProducts.filter(
-        (item) =>
+      const filtered = allProducts.filter((item) => {
+        const matchCat = adminCategoryFilter === "All" || item.category === adminCategoryFilter;
+        const matchText =
           !q ||
           (item.name || "").toLowerCase().includes(q) ||
-          (item.category || "").toLowerCase().includes(q)
-      );
+          (item.category || "").toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
       if (allProducts.length === 0) {
         adminProductList.innerHTML = `
@@ -1802,7 +2742,7 @@
       }
 
       if (filtered.length === 0) {
-        adminProductList.innerHTML = `<p class="text-sm text-[#9CA3AF] py-6 text-center">No inventory items match "${escapeHtml(adminFilterQuery)}".</p>`;
+        adminProductList.innerHTML = `<p class="text-sm text-[#9CA3AF] py-6 text-center">No inventory items match your filter.</p>`;
         return;
       }
 
@@ -1812,6 +2752,7 @@
           const badgeStyle = getStockBadgeStyle(stockStatus);
           const imgs = getProductImages(item);
           const cover = imgs[0] || "";
+          const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(item);
 
           return `
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33] hover:border-[#D8BA68]/40 transition-colors">
@@ -1823,10 +2764,27 @@
                   class="w-14 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
                 />
                 <div class="min-w-0">
-                  <p class="font-semibold text-sm text-white truncate">${escapeHtml(item.name)}</p>
+                  <div class="flex items-center gap-2">
+                    <p class="font-semibold text-sm text-white truncate">${escapeHtml(item.name)}</p>
+                    ${
+                      isOnSale
+                        ? `<span class="px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-300 text-[9px] font-bold uppercase shrink-0">-${discountPercent}%</span>`
+                        : ""
+                    }
+                    ${
+                      item.featured
+                        ? `<span class="px-1.5 py-0.5 rounded bg-[#D8BA68]/20 text-[#D8BA68] text-[9px] font-bold uppercase shrink-0">Featured</span>`
+                        : ""
+                    }
+                  </div>
                   <p class="text-xs text-[#9CA3AF] mt-0.5">
                     ${escapeHtml(item.category)} &bull;
-                    <span class="text-[#D8BA68] font-semibold">${formatPKR(item.price)}</span>
+                    <span class="text-[#D8BA68] font-semibold">${formatPKR(salePrice)} PKR</span>
+                    ${
+                      isOnSale
+                        ? ` <span class="line-through text-gray-500">${formatPKR(realPrice)}</span>`
+                        : ""
+                    }
                     ${imgs.length > 1 ? ` &bull; <span>${imgs.length} photos</span>` : ""}
                   </p>
                 </div>
@@ -1874,7 +2832,21 @@
       });
     }
 
-    // ==================== REAL-TIME FIRESTORE LISTENER ====================
+    // ==================== REAL-TIME FIRESTORE LISTENERS ====================
+    onSnapshot(storefrontSettingsRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          categories = data.categories;
+        }
+        if (Array.isArray(data.slides) && data.slides.length > 0) {
+          heroSlides = data.slides;
+        }
+      }
+      renderAllCategoryUI();
+      renderHeroSlider();
+    });
+
     const productsQuery = query(productsRef, orderBy("createdAt", "desc"));
     onSnapshot(
       productsQuery,
@@ -1886,6 +2858,7 @@
         }));
 
         updateWishlistBadge();
+        renderAllCategoryUI();
         renderCatalog();
         renderAdminList();
 
@@ -1940,6 +2913,10 @@
       }
     });
 
+    // Initial render
+    renderAllCategoryUI();
+    renderHeroSlider();
+    restartSlideAutoplay();
     updateWishlistBadge();
   </script>
 </body>
