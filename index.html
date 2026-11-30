@@ -230,7 +230,7 @@
         </button>
       </div>
 
-      <!-- Loading Skeletons (Shown while connecting to Firestore) -->
+      <!-- Loading Skeletons -->
       <div id="loadingSkeletons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-3.5 animate-pulse">
           <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
@@ -289,7 +289,6 @@
 
     <!-- ==================== 2. ADMIN PORTAL VIEW ==================== -->
     <section id="adminView" class="hidden">
-      <!-- Top Back Navigation -->
       <div class="mb-6 flex items-center justify-between">
         <button type="button" id="adminBackToStoreBtn" class="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#D8BA68] transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -300,7 +299,7 @@
         <span class="text-xs uppercase tracking-[0.2em] text-[#D8BA68]/80 font-semibold">BGM Portal</span>
       </div>
 
-      <!-- A. Admin Sign-In Box (When Logged Out) -->
+      <!-- A. Admin Sign-In Box -->
       <div id="adminLoginBox" class="max-w-md mx-auto rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 sm:p-8 shadow-2xl">
         <div class="flex items-center gap-3 mb-5">
           <div class="w-10 h-10 rounded-xl bg-[#D8BA68]/15 border border-[#D8BA68]/40 flex items-center justify-center text-[#D8BA68]">
@@ -348,9 +347,8 @@
         </form>
       </div>
 
-      <!-- B. Admin Dashboard (When Logged In) -->
+      <!-- B. Admin Dashboard -->
       <div id="adminDashboard" class="hidden space-y-6">
-        <!-- Admin Header Bar -->
         <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
@@ -383,7 +381,6 @@
           </div>
         </div>
 
-        <!-- Two-Column Admin Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Add / Edit Product Form -->
           <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
@@ -396,7 +393,6 @@
 
             <form id="productForm" class="space-y-4">
               <input type="hidden" id="editProductId" />
-              <input type="hidden" id="existingImageUrl" />
 
               <div>
                 <label for="prodName" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Product Title *</label>
@@ -452,38 +448,41 @@
                 </select>
               </div>
 
-              <!-- Cloudinary Photo Upload + Direct Image URL Fallback -->
+              <!-- Multiple Cloudinary Photo Upload + Add Extra Image URLs -->
               <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
                 <div>
-                  <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1.5">
-                    Upload Product Photo (Cloudinary) <span id="photoReqStar">*</span>
+                  <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1">
+                    Upload Product Photos (Multiple Allowed) <span id="photoReqStar">*</span>
                   </label>
+                  <p class="text-[11px] text-[#9CA3AF] mb-2">First image becomes the main cover photo.</p>
                   <input
                     id="prodImageFile"
                     type="file"
                     accept="image/*"
+                    multiple
                     class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D8BA68]/20 file:text-[#D8BA68] hover:file:bg-[#D8BA68]/30 cursor-pointer"
                   />
                 </div>
 
-                <div class="relative flex items-center py-0.5">
-                  <div class="flex-grow border-t border-[#2C2E33]"></div>
-                  <span class="flex-shrink mx-2 text-[10px] uppercase tracking-widest text-[#9CA3AF]">OR Image URL</span>
-                  <div class="flex-grow border-t border-[#2C2E33]"></div>
-                </div>
-
-                <div>
+                <div class="flex items-center gap-2">
                   <input
                     id="prodImageUrlInput"
                     type="url"
-                    placeholder="https://images.unsplash.com/..."
-                    class="w-full px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                    placeholder="Optional: paste image URL & click Add"
+                    class="flex-1 px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
                   />
+                  <button
+                    type="button"
+                    id="addUrlBtn"
+                    class="px-3 py-2 rounded-lg bg-[#1C1D21] hover:bg-[#D8BA68] text-[#D8BA68] hover:text-[#121316] border border-[#D8BA68]/40 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                  >
+                    + Add URL
+                  </button>
                 </div>
 
-                <div id="imagePreviewWrap" class="hidden pt-1 flex items-center gap-3">
-                  <img id="imagePreview" src="" alt="Preview" class="w-16 h-16 object-cover rounded-lg border border-[#2C2E33]" />
-                  <span class="text-xs text-[#9CA3AF]">Selected image preview</span>
+                <!-- Selected / Existing Images Preview Strip -->
+                <div id="imagePreviewWrap" class="hidden pt-1">
+                  <div id="imagePreviewList" class="flex flex-wrap gap-2.5"></div>
                 </div>
               </div>
 
@@ -562,10 +561,9 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== PRODUCT DETAIL MODAL (DISPLAY MODE + WHATSAPP READY) ==================== -->
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
   <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative max-h-[92vh] flex flex-col">
-      <!-- Close Button -->
       <button
         type="button"
         id="closeProductModalBtn"
@@ -607,7 +605,7 @@
     </div>
   </div>
 
-  <!-- ==================== CONFIRMATION MODAL (REPLACES NATIVE confirm()) ==================== -->
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
   <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-modal">
       <h3 class="text-lg font-bold text-white mb-2">Delete Product?</h3>
@@ -649,7 +647,7 @@
 
     // ==================== CONFIGURATION ====================
     const firebaseConfig = {
-      apiKey: "AIzaSyChfKy5pwTQxzqyUNniwcdowt9kybHNO5E",
+      apiKey: "AIzaSyChfKy5pwTQxzyUNniwcdowt9kybHNO5E",
       authDomain: "beyond-gentlemen.firebaseapp.com",
       projectId: "beyond-gentlemen",
       storageBucket: "beyond-gentlemen.firebasestorage.app",
@@ -661,10 +659,8 @@
     const CLOUDINARY_UPLOAD_PRESET = "bgm_products";
 
     // Add WhatsApp number later in international format without '+' (e.g. "923001234567")
-    // When set, the Product Detail modal automatically activates the live WhatsApp Inquiry button.
     const WHATSAPP_NUMBER = "";
 
-    // Sample starter products for one-click Firestore seeding by Admin
     const SAMPLE_BGM_PRODUCTS = [
       {
         name: "Premium metal-strap",
@@ -673,6 +669,7 @@
         stockStatus: "In Stock",
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"],
         description: "Two-tone stainless steel and brushed gold chronograph timepiece with obsidian black dial, luminous hands, and scratch-resistant mineral crystal."
       },
       {
@@ -682,6 +679,7 @@
         stockStatus: "In Stock",
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85"],
         description: "Handcrafted full-grain espresso brown cowhide leather bifold wallet featuring secure snap-tab closure, RFID lining, and debossed BGM crest."
       },
       {
@@ -691,6 +689,7 @@
         stockStatus: "Limited Stock",
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85"],
         description: "Artisanal burnished tan and espresso cap-toe Derby shoes tailored for executive meetings and evening occasions with cushioned insoles."
       },
       {
@@ -700,6 +699,7 @@
         stockStatus: "In Stock",
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",
+        images: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85"],
         description: "Signature BGM Eau de Parfum blending warm amber, smoked cedarwood, bergamot, and subtle Arabian oud for an unmistakable 12-hour trail."
       }
     ];
@@ -719,8 +719,11 @@
     let initialLoadComplete = false;
     let pendingDeleteId = null;
     let activeModalProductId = null;
+    let activeModalImageIndex = 0;
 
-    // Wishlist stored locally per visitor browser
+    // Form media queue: items of { type: 'existing' | 'file', url: string, file?: File }
+    let formMediaItems = [];
+
     let wishlist = [];
     try {
       wishlist = JSON.parse(localStorage.getItem("bgm_wishlist")) || [];
@@ -771,16 +774,16 @@
     const formTitle = document.getElementById("formTitle");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const editProductId = document.getElementById("editProductId");
-    const existingImageUrl = document.getElementById("existingImageUrl");
     const prodName = document.getElementById("prodName");
     const prodCategory = document.getElementById("prodCategory");
     const prodPrice = document.getElementById("prodPrice");
     const prodStockStatus = document.getElementById("prodStockStatus");
     const prodImageFile = document.getElementById("prodImageFile");
     const prodImageUrlInput = document.getElementById("prodImageUrlInput");
+    const addUrlBtn = document.getElementById("addUrlBtn");
     const photoReqStar = document.getElementById("photoReqStar");
     const imagePreviewWrap = document.getElementById("imagePreviewWrap");
-    const imagePreview = document.getElementById("imagePreview");
+    const imagePreviewList = document.getElementById("imagePreviewList");
     const prodDesc = document.getElementById("prodDesc");
     const formMessage = document.getElementById("formMessage");
     const saveProductBtn = document.getElementById("saveProductBtn");
@@ -800,11 +803,15 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Backwards-compatible stock resolver (supports both `stockStatus` string and legacy `inStock` boolean)
-    function resolveStockStatus(product) {
-      if (product.stockStatus) {
-        return product.stockStatus;
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length > 0) {
+        return product.images.filter(Boolean);
       }
+      return product.imageUrl ? [product.imageUrl] : [];
+    }
+
+    function resolveStockStatus(product) {
+      if (product.stockStatus) return product.stockStatus;
       return product.inStock === false ? "Out of Stock" : "In Stock";
     }
 
@@ -948,7 +955,7 @@
         renderWishlistDrawer();
       }
       if (activeModalProductId === productId) {
-        openProductModal(productId);
+        openProductModal(productId, activeModalImageIndex);
       }
     }
 
@@ -970,39 +977,40 @@
       }
 
       container.innerHTML = savedProducts
-        .map(
-          (item) => `
-          <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
-            <img
-              src="${escapeHtml(item.imageUrl)}"
-              alt="${escapeHtml(item.name)}"
-              onerror="this.onerror=null;this.src='https://placehold.co/200x200/1C1D21/D8BA68?text=BGM';"
-              class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21] shrink-0"
-            />
-            <div class="flex-1 min-w-0">
-              <p class="text-[11px] text-[#9CA3AF] uppercase">${escapeHtml(item.category)}</p>
-              <h4 class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</h4>
-              <p class="text-xs font-bold text-[#D8BA68] mt-0.5">${formatPKR(item.price)}</p>
+        .map((item) => {
+          const cover = getProductImages(item)[0] || "";
+          return `
+            <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
+              <img
+                src="${escapeHtml(cover)}"
+                alt="${escapeHtml(item.name)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x200/1C1D21/D8BA68?text=BGM';"
+                class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21] shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <p class="text-[11px] text-[#9CA3AF] uppercase">${escapeHtml(item.category)}</p>
+                <h4 class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</h4>
+                <p class="text-xs font-bold text-[#D8BA68] mt-0.5">${formatPKR(item.price)}</p>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-view-wish="${item.id}"
+                  class="px-3 py-1 rounded-full bg-[#D8BA68] text-[#121316] text-[11px] font-semibold hover:bg-[#E8CD82] cursor-pointer"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  data-rem-wish="${item.id}"
+                  class="px-3 py-1 rounded-full border border-[#2C2E33] text-gray-400 hover:text-white text-[11px] cursor-pointer"
+                >
+                  Remove
+                </button>
+              </div>
             </div>
-            <div class="flex flex-col gap-1.5 shrink-0">
-              <button
-                type="button"
-                data-view-wish="${item.id}"
-                class="px-3 py-1 rounded-full bg-[#D8BA68] text-[#121316] text-[11px] font-semibold hover:bg-[#E8CD82] cursor-pointer"
-              >
-                Details
-              </button>
-              <button
-                type="button"
-                data-rem-wish="${item.id}"
-                class="px-3 py-1 rounded-full border border-[#2C2E33] text-gray-400 hover:text-white text-[11px] cursor-pointer"
-              >
-                Remove
-              </button>
-            </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
 
       container.querySelectorAll("[data-view-wish]").forEach((btn) => {
@@ -1092,21 +1100,26 @@
           const isWishlisted = wishlist.includes(product.id);
           const stockStatus = resolveStockStatus(product);
           const badgeStyle = getStockBadgeStyle(stockStatus);
+          const images = getProductImages(product);
+          const cover = images[0] || "";
 
           return `
             <article class="group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
               <div>
-                <!-- Square Image Container -->
                 <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-[#121316] mb-4">
                   <img
-                    src="${escapeHtml(product.imageUrl)}"
+                    src="${escapeHtml(cover)}"
                     alt="${escapeHtml(product.name)}"
                     loading="lazy"
                     onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
                     data-open-id="${product.id}"
                     class="open-product-trigger w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
                   />
-                  <!-- Subtle Wishlist Toggle -->
+                  ${
+                    images.length > 1
+                      ? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#121316]/85 border border-white/10 text-[10px] font-semibold text-[#D8BA68]">${images.length} Photos</span>`
+                      : ""
+                  }
                   <button
                     type="button"
                     data-wish-id="${product.id}"
@@ -1122,10 +1135,8 @@
                   </button>
                 </div>
 
-                <!-- Brand Label -->
                 <p class="text-xs font-medium text-[#9CA3AF] tracking-wider uppercase mb-1">BGM</p>
 
-                <!-- Product Title -->
                 <h2
                   data-open-id="${product.id}"
                   class="open-product-trigger text-[17px] font-semibold text-white leading-snug mb-3 line-clamp-2 min-h-[46px] group-hover:text-[#D8BA68] transition-colors cursor-pointer"
@@ -1135,7 +1146,6 @@
               </div>
 
               <div>
-                <!-- Price + Stock Pill Row -->
                 <div class="flex items-center justify-between gap-2 mb-3.5">
                   <span class="text-[15px] font-bold text-white tracking-tight">${formatPKR(product.price)}</span>
                   <span class="${badgeStyle} text-[11px] font-semibold px-2.5 py-0.5 rounded-md whitespace-nowrap">
@@ -1143,7 +1153,6 @@
                   </span>
                 </div>
 
-                <!-- Full-Width Outlined 'View Details' Button -->
                 <button
                   type="button"
                   data-open-id="${product.id}"
@@ -1158,7 +1167,7 @@
         .join("");
 
       productsGrid.querySelectorAll(".open-product-trigger").forEach((el) => {
-        el.addEventListener("click", () => openProductModal(el.dataset.openId));
+        el.addEventListener("click", () => openProductModal(el.dataset.openId, 0));
       });
 
       productsGrid.querySelectorAll(".wish-toggle-btn").forEach((btn) => {
@@ -1166,7 +1175,6 @@
       });
     }
 
-    // Category Pills & Search
     function selectCategory(category) {
       selectedCategory = category;
       document.querySelectorAll(".cat-btn").forEach((btn) => {
@@ -1215,14 +1223,16 @@
     resetFiltersBtn.addEventListener("click", resetFilters);
     emptyResetBtn.addEventListener("click", resetFilters);
 
-    // ==================== PRODUCT DETAIL MODAL (DISPLAY MODE + WHATSAPP READY) ====================
-    function openProductModal(productId) {
+    // ==================== PRODUCT DETAIL MODAL ====================
+    function openProductModal(productId, imgIndex = 0) {
       const product = allProducts.find((p) => p.id === productId);
       if (!product) return;
 
       activeModalProductId = product.id;
+      const images = getProductImages(product);
+      activeModalImageIndex = Math.max(0, Math.min(imgIndex, Math.max(0, images.length - 1)));
+      const currentImg = images[activeModalImageIndex] || "";
 
-      // Update shareable URL parameter
       const url = new URL(window.location.href);
       url.searchParams.set("product", product.id);
       history.replaceState(null, "", url.toString());
@@ -1255,20 +1265,51 @@
           </button>
         `;
 
+      const thumbnailsHtml =
+        images.length > 1
+          ? `
+            <div class="flex items-center gap-2 mt-3 overflow-x-auto pb-1">
+              ${images
+                .map(
+                  (src, idx) => `
+                  <button
+                    type="button"
+                    data-thumb-idx="${idx}"
+                    class="modal-thumb-btn w-16 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-all ${
+                      idx === activeModalImageIndex
+                        ? "border-[#D8BA68] ring-2 ring-[#D8BA68]/30"
+                        : "border-[#2C2E33] opacity-70 hover:opacity-100"
+                    }"
+                  >
+                    <img
+                      src="${escapeHtml(src)}"
+                      alt="${escapeHtml(product.name)} photo ${idx + 1}"
+                      onerror="this.onerror=null;this.src='https://placehold.co/150x150/1C1D21/D8BA68?text=BGM';"
+                      class="w-full h-full object-cover"
+                    />
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
       const modalBody = document.getElementById("productModalBody");
       modalBody.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
-          <!-- Product Image -->
-          <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
-            <img
-              src="${escapeHtml(product.imageUrl)}"
-              alt="${escapeHtml(product.name)}"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
-              class="w-full h-full object-cover"
-            />
+          <div>
+            <div class="aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
+              <img
+                src="${escapeHtml(currentImg)}"
+                alt="${escapeHtml(product.name)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/1C1D21/D8BA68?text=BGM+Luxury';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            ${thumbnailsHtml}
           </div>
 
-          <!-- Product Specifications & Display Info -->
           <div class="flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -1293,7 +1334,6 @@
                 )}
               </p>
 
-              <!-- Catalog Display Mode Notice -->
               <div class="bg-[#121316] border border-[#2C2E33] rounded-xl p-3.5 mb-5">
                 <div class="flex items-center gap-2 mb-1">
                   <span class="w-2 h-2 rounded-full bg-[#D8BA68]"></span>
@@ -1305,7 +1345,6 @@
               </div>
             </div>
 
-            <!-- Action Controls: WhatsApp Placeholder + Save Wishlist + Copy Link -->
             <div class="space-y-3 pt-3 border-t border-[#2C2E33]">
               <div class="flex items-center gap-2.5">
                 ${whatsappActionHtml}
@@ -1342,6 +1381,12 @@
         </div>
       `;
 
+      modalBody.querySelectorAll(".modal-thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openProductModal(product.id, Number(btn.dataset.thumbIdx));
+        });
+      });
+
       document.getElementById("modalWishlistBtn").addEventListener("click", () => toggleWishlist(product.id));
       document.getElementById("modalCopyLinkBtn").addEventListener("click", () => copyTextFallback(shareableLink));
 
@@ -1352,6 +1397,7 @@
 
     function closeProductModal() {
       activeModalProductId = null;
+      activeModalImageIndex = 0;
       clearProductQueryParam();
       const modal = document.getElementById("productModal");
       modal.classList.add("hidden");
@@ -1360,7 +1406,7 @@
 
     document.getElementById("closeProductModalBtn").addEventListener("click", closeProductModal);
 
-    // ==================== CLOUDINARY IMAGE UPLOAD ====================
+    // ==================== CLOUDINARY MULTIPLE IMAGE UPLOAD ====================
     async function uploadImageToCloudinary(file) {
       const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
       const formData = new FormData();
@@ -1374,27 +1420,92 @@
 
       const data = await response.json();
       if (!response.ok || !data.secure_url) {
-        throw new Error(data.error?.message || "Cloudinary image upload failed.");
+        throw new Error(data.error?.message || `Failed to upload "${file.name}".`);
       }
       return data.secure_url;
     }
 
+    function renderFormImagePreviews() {
+      if (formMediaItems.length === 0) {
+        imagePreviewWrap.classList.add("hidden");
+        imagePreviewList.innerHTML = "";
+        return;
+      }
+
+      imagePreviewWrap.classList.remove("hidden");
+      imagePreviewList.innerHTML = formMediaItems
+        .map(
+          (item, idx) => `
+          <div class="relative w-16 h-16 rounded-lg overflow-hidden border ${
+            idx === 0 ? "border-[#D8BA68]" : "border-[#2C2E33]"
+          } bg-[#1C1D21] group">
+            <img
+              src="${escapeHtml(item.url)}"
+              alt="Preview ${idx + 1}"
+              class="w-full h-full object-cover"
+            />
+            ${
+              idx === 0
+                ? `<span class="absolute bottom-0 inset-x-0 bg-[#D8BA68] text-[#121316] text-[9px] font-bold text-center leading-tight py-0.5">COVER</span>`
+                : ""
+            }
+            <button
+              type="button"
+              data-remove-media="${idx}"
+              title="Remove photo"
+              class="remove-media-btn absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/80 hover:bg-red-600 text-white text-[10px] flex items-center justify-center cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+        `
+        )
+        .join("");
+
+      imagePreviewList.querySelectorAll(".remove-media-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.removeMedia);
+          const removed = formMediaItems[idx];
+          if (removed?.type === "file" && removed.url?.startsWith("blob:")) {
+            URL.revokeObjectURL(removed.url);
+          }
+          formMediaItems.splice(idx, 1);
+          renderFormImagePreviews();
+        });
+      });
+    }
+
     prodImageFile.addEventListener("change", () => {
-      const file = prodImageFile.files?.[0];
-      if (file) {
-        imagePreview.src = URL.createObjectURL(file);
-        imagePreviewWrap.classList.remove("hidden");
+      const files = Array.from(prodImageFile.files || []);
+      if (files.length > 0) {
+        files.forEach((file) => {
+          formMediaItems.push({
+            type: "file",
+            url: URL.createObjectURL(file),
+            file
+          });
+        });
+        prodImageFile.value = "";
+        renderFormImagePreviews();
       }
     });
 
-    prodImageUrlInput.addEventListener("input", () => {
-      const url = prodImageUrlInput.value.trim();
-      if (url && !prodImageFile.files?.length) {
-        imagePreview.src = url;
-        imagePreviewWrap.classList.remove("hidden");
-      } else if (!url && !prodImageFile.files?.length && !existingImageUrl.value) {
-        imagePreviewWrap.classList.add("hidden");
+    addUrlBtn.addEventListener("click", () => {
+      const rawUrl = prodImageUrlInput.value.trim();
+      if (!rawUrl) return;
+      try {
+        new URL(rawUrl);
+      } catch {
+        showFormMessage("Please enter a valid image URL starting with http:// or https://", true);
+        return;
       }
+      formMediaItems.push({
+        type: "existing",
+        url: rawUrl
+      });
+      prodImageUrlInput.value = "";
+      formMessage.classList.add("hidden");
+      renderFormImagePreviews();
     });
 
     // ==================== FIREBASE AUTH & ADMIN WORKSPACE ====================
@@ -1447,17 +1558,21 @@
     });
 
     function resetProductForm() {
+      formMediaItems.forEach((m) => {
+        if (m.type === "file" && m.url?.startsWith("blob:")) {
+          URL.revokeObjectURL(m.url);
+        }
+      });
+      formMediaItems = [];
       editProductId.value = "";
-      existingImageUrl.value = "";
       productForm.reset();
       prodStockStatus.value = "In Stock";
       formTitle.textContent = "Add New Product";
       saveProductBtn.textContent = "Publish Product";
       cancelEditBtn.classList.add("hidden");
       photoReqStar.classList.remove("hidden");
-      imagePreviewWrap.classList.add("hidden");
-      imagePreview.src = "";
       formMessage.classList.add("hidden");
+      renderFormImagePreviews();
     }
 
     cancelEditBtn.addEventListener("click", resetProductForm);
@@ -1466,26 +1581,24 @@
       const item = allProducts.find((p) => p.id === productId);
       if (!item) return;
 
+      resetProductForm();
       editProductId.value = item.id;
-      existingImageUrl.value = item.imageUrl || "";
       prodName.value = item.name || "";
       prodCategory.value = item.category || "Watches";
       prodPrice.value = item.price ?? "";
       prodStockStatus.value = resolveStockStatus(item);
       prodDesc.value = item.description || "";
-      prodImageFile.value = "";
-      prodImageUrlInput.value = item.imageUrl || "";
 
-      if (item.imageUrl) {
-        imagePreview.src = item.imageUrl;
-        imagePreviewWrap.classList.remove("hidden");
-      }
+      formMediaItems = getProductImages(item).map((url) => ({
+        type: "existing",
+        url
+      }));
+      renderFormImagePreviews();
 
       formTitle.textContent = "Edit Product";
       saveProductBtn.textContent = "Update Product";
       cancelEditBtn.classList.remove("hidden");
       photoReqStar.classList.add("hidden");
-      formMessage.classList.add("hidden");
       productForm.scrollIntoView({ behavior: "smooth" });
     }
 
@@ -1496,23 +1609,49 @@
         return;
       }
 
-      const id = editProductId.value.trim();
-      const file = prodImageFile.files?.[0];
-      const typedUrl = prodImageUrlInput.value.trim();
-      let finalImageUrl = typedUrl || existingImageUrl.value.trim();
+      // If user typed a URL in the input box without clicking "+ Add URL", include it automatically
+      const pendingUrl = prodImageUrlInput.value.trim();
+      if (pendingUrl) {
+        try {
+          new URL(pendingUrl);
+          formMediaItems.push({ type: "existing", url: pendingUrl });
+          prodImageUrlInput.value = "";
+        } catch {
+          showFormMessage("Please enter a valid image URL starting with http:// or https://", true);
+          return;
+        }
+      }
 
-      if (!file && !finalImageUrl) {
-        showFormMessage("Please upload a product photo or provide a valid image URL.", true);
+      if (formMediaItems.length === 0) {
+        showFormMessage("Please upload at least one product photo or add an image URL.", true);
         return;
       }
 
+      const id = editProductId.value.trim();
+      const filesToUpload = formMediaItems.filter((m) => m.type === "file" && m.file);
+
       saveProductBtn.disabled = true;
-      saveProductBtn.textContent = file ? "Uploading photo to Cloudinary..." : "Saving to Firestore...";
+      saveProductBtn.textContent =
+        filesToUpload.length > 0
+          ? `Uploading ${filesToUpload.length} photo(s)...`
+          : "Saving to Firestore...";
       formMessage.classList.add("hidden");
 
       try {
-        if (file) {
-          finalImageUrl = await uploadImageToCloudinary(file);
+        const finalImages = [];
+        for (let i = 0; i < formMediaItems.length; i++) {
+          const media = formMediaItems[i];
+          if (media.type === "file" && media.file) {
+            saveProductBtn.textContent = `Uploading photo ${i + 1} of ${formMediaItems.length}...`;
+            const uploadedUrl = await uploadImageToCloudinary(media.file);
+            finalImages.push(uploadedUrl);
+          } else if (media.url) {
+            finalImages.push(media.url);
+          }
+        }
+
+        if (finalImages.length === 0) {
+          throw new Error("No valid product images could be processed.");
         }
 
         saveProductBtn.textContent = "Saving product...";
@@ -1523,7 +1662,8 @@
           price: Number(prodPrice.value),
           stockStatus: stockStatusVal,
           inStock: stockStatusVal !== "Out of Stock",
-          imageUrl: finalImageUrl,
+          imageUrl: finalImages[0],
+          images: finalImages,
           description: prodDesc.value.trim(),
           updatedBy: currentUser.email,
           updatedAt: serverTimestamp()
@@ -1537,12 +1677,13 @@
           payload.createdBy = currentUser.email;
           payload.createdAt = serverTimestamp();
           await addDoc(productsRef, payload);
-          showFormMessage("Product published to live catalog!");
+          showFormMessage(`Product published with ${finalImages.length} photo(s)!`);
           showToast("New product published!", "success");
         }
 
         resetProductForm();
       } catch (err) {
+        console.error("Product save error:", err);
         showFormMessage(err.message || "Failed to save product.", true);
       } finally {
         saveProductBtn.disabled = false;
@@ -1550,7 +1691,6 @@
       }
     });
 
-    // Quick Stock Cycle in Admin List
     async function cycleStockStatus(productId) {
       if (!currentUser) return;
       const item = allProducts.find((p) => p.id === productId);
@@ -1577,7 +1717,6 @@
       }
     }
 
-    // One-Click Seed Helper for Empty Firestore
     document.getElementById("seedSamplesBtn").addEventListener("click", async () => {
       if (!currentUser) return;
       const btn = document.getElementById("seedSamplesBtn");
@@ -1603,7 +1742,6 @@
       }
     });
 
-    // Custom Delete Confirmation Modal
     const confirmDeleteModal = document.getElementById("confirmDeleteModal");
     function openDeleteConfirm(productId) {
       const item = allProducts.find((p) => p.id === productId);
@@ -1636,7 +1774,6 @@
       }
     });
 
-    // Admin Inventory List Rendering
     adminSearchInput.addEventListener("input", (e) => {
       adminFilterQuery = e.target.value;
       renderAdminList();
@@ -1673,12 +1810,14 @@
         .map((item) => {
           const stockStatus = resolveStockStatus(item);
           const badgeStyle = getStockBadgeStyle(stockStatus);
+          const imgs = getProductImages(item);
+          const cover = imgs[0] || "";
 
           return `
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33] hover:border-[#D8BA68]/40 transition-colors">
               <div class="flex items-center gap-3 min-w-0">
                 <img
-                  src="${escapeHtml(item.imageUrl)}"
+                  src="${escapeHtml(cover)}"
                   alt="${escapeHtml(item.name)}"
                   onerror="this.onerror=null;this.src='https://placehold.co/120x120/1C1D21/D8BA68?text=BGM';"
                   class="w-14 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
@@ -1688,6 +1827,7 @@
                   <p class="text-xs text-[#9CA3AF] mt-0.5">
                     ${escapeHtml(item.category)} &bull;
                     <span class="text-[#D8BA68] font-semibold">${formatPKR(item.price)}</span>
+                    ${imgs.length > 1 ? ` &bull; <span>${imgs.length} photos</span>` : ""}
                   </p>
                 </div>
               </div>
@@ -1749,13 +1889,12 @@
         renderCatalog();
         renderAdminList();
 
-        // Check if URL has ?product=<id> for direct sharing
         const params = new URLSearchParams(window.location.search);
         const sharedId = params.get("product");
         if (sharedId && document.getElementById("productModal").classList.contains("hidden")) {
           const found = allProducts.find((p) => p.id === sharedId);
           if (found) {
-            openProductModal(found.id);
+            openProductModal(found.id, 0);
           }
         }
       },
@@ -1801,7 +1940,6 @@
       }
     });
 
-    // Set initial wishlist counter on load
     updateWishlistBadge();
   </script>
 </body>
