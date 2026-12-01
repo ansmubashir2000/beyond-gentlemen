@@ -1,6 +1,10 @@
 BGM - Beyond Gentlemen (final folder)
 
-1. GitHub repo > Add file > Upload files > teeno files drag karein > Commit changes.
-2. Vercel 1 minute mein khud site update kar dega.
-3. index.html mein WHATSAPP_NUMBER = "" mein apna number likhein (jaise "923001234567").
-4. Google Search Console mein https://beyondgentlemen.vercel.app/ add karke sitemap.xml submit karein.
+GitHub par upload: repo > Add file > Upload files > index.html, robots.txt, sitemap.xml drag karein > Commit changes.
+Vercel 1 minute mein khud update kar dega.
+
+Ab code mein kuch badalne ki zaroorat nahi. Sab kuch Admin Panel > "Store Settings" tab se hota hai:
+logo, naam, tagline, WhatsApp number, WhatsApp message, announcement bar, social links, footer,
+Google SEO title/description, aur Theme (Dark/Light, main colour, visitors ke liye switch).
+
+Domain badalne par sirf robots.txt aur sitemap.xml mein link badalna padega.
