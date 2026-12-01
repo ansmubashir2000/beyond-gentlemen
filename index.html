@@ -44,7 +44,7 @@
   />
 
   <!-- JSON-LD Structured Data for Search Engines -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="storeJsonLd">
     {
       "@context": "https://schema.org",
       "@type": "Store",
@@ -53,6 +53,65 @@
       "areaServed": "PK",
       "currenciesAccepted": "PKR"
     }
+  </script>
+
+  <!-- THEME ENGINE: runs before the page paints so there is no colour flash.
+       Colours are set from Admin > Store Settings > Theme (cached in the browser). -->
+  <script>
+    (function () {
+      function hexToRgb(h) {
+        h = String(h || "").replace("#", "");
+        if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+        if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+      function mix(c, t, a) {
+        return c.map(function (v, i) { return Math.round(v + (t[i] - v) * a); });
+      }
+      function contrast(a, b) {
+        var x = lum(a), y = lum(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+      }
+      function lum(c) {
+        var f = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
+      }
+      var DARK = { bg: [18, 19, 22], surface: [22, 23, 27], card: [28, 29, 33], hover: [34, 36, 41], border: [44, 46, 51], elev: [36, 38, 43], border2: [58, 61, 69], muted: [156, 163, 175], text: [249, 250, 251], text2: [209, 213, 219] };
+      var LIGHT = { bg: [246, 244, 239], surface: [255, 255, 255], card: [255, 255, 255], hover: [242, 240, 234], border: [226, 222, 212], elev: [240, 238, 232], border2: [208, 204, 194], muted: [107, 114, 128], text: [24, 24, 27], text2: [63, 63, 70] };
+      window.__applyTheme = function (mode, accentHex) {
+        mode = mode === "light" ? "light" : "dark";
+        var P = mode === "light" ? LIGHT : DARK;
+        var acc = hexToRgb(accentHex) || [216, 186, 104];
+        // Keep the accent readable: on a light page darken it, on a dark page lighten it, until contrast is >= 4.2
+        var gold = acc, t = 0;
+        if (mode === "light") {
+          t = 0.15; gold = mix(acc, [0, 0, 0], t);
+          while (contrast(gold, P.card) < 4.2 && t < 0.8) { t += 0.05; gold = mix(acc, [0, 0, 0], t); }
+        } else {
+          while (contrast(gold, P.card) < 4.2 && t < 0.8) { t += 0.05; gold = mix(acc, [255, 255, 255], t); }
+        }
+        var goldLight = mode === "light" ? mix(gold, [255, 255, 255], 0.18) : mix(gold, [255, 255, 255], 0.2);
+        var goldDark = mix(gold, [0, 0, 0], 0.2);
+        var dark = [18, 19, 22], white = [255, 255, 255];
+        var onAccent = contrast(gold, dark) >= contrast(gold, white) ? dark : white;
+        var root = document.documentElement;
+        function set(k, v) { root.style.setProperty("--bgm-" + k, v.join(" ")); }
+        for (var k in P) set(k, P[k]);
+        set("gold", gold); set("goldLight", goldLight); set("goldDark", goldDark); set("onaccent", onAccent);
+        root.setAttribute("data-mode", mode);
+        root.classList.toggle("dark", mode === "dark");
+        root.style.colorScheme = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#" + P.bg.map(function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""));
+      };
+      try {
+        var s = JSON.parse(localStorage.getItem("bgm_site") || "null") || {};
+        var visitorMode = localStorage.getItem("bgm_mode");
+        window.__applyTheme(s.themeToggle && visitorMode ? visitorMode : s.themeMode, s.themeAccent);
+      } catch (e) {
+        window.__applyTheme("dark", "#D8BA68");
+      }
+    })();
   </script>
 
   <!-- Faster connections to the services we use -->
@@ -73,16 +132,22 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
+            // Every colour reads a CSS variable, so the theme can change live (see theme engine above)
             bgm: {
-              bg: '#121316',
-              surface: '#16171B',
-              card: '#1C1D21',
-              cardHover: '#222429',
-              border: '#2C2E33',
-              gold: '#D8BA68',
-              goldLight: '#E8CD82',
-              goldDark: '#B59645',
-              muted: '#9CA3AF',
+              bg: 'rgb(var(--bgm-bg) / <alpha-value>)',
+              surface: 'rgb(var(--bgm-surface) / <alpha-value>)',
+              card: 'rgb(var(--bgm-card) / <alpha-value>)',
+              cardHover: 'rgb(var(--bgm-hover) / <alpha-value>)',
+              border: 'rgb(var(--bgm-border) / <alpha-value>)',
+              elev: 'rgb(var(--bgm-elev) / <alpha-value>)',
+              border2: 'rgb(var(--bgm-border2) / <alpha-value>)',
+              gold: 'rgb(var(--bgm-gold) / <alpha-value>)',
+              goldLight: 'rgb(var(--bgm-goldLight) / <alpha-value>)',
+              goldDark: 'rgb(var(--bgm-goldDark) / <alpha-value>)',
+              onaccent: 'rgb(var(--bgm-onaccent) / <alpha-value>)',
+              muted: 'rgb(var(--bgm-muted) / <alpha-value>)',
+              text: 'rgb(var(--bgm-text) / <alpha-value>)',
+              text2: 'rgb(var(--bgm-text2) / <alpha-value>)',
             }
           }
         }
@@ -91,11 +156,20 @@
   </script>
 
   <style>
+    /* Fallback theme (dark gold) in case scripts are blocked; the theme engine overrides these */
+    :root {
+      --bgm-bg: 18 19 22; --bgm-surface: 22 23 27; --bgm-card: 28 29 33; --bgm-hover: 34 36 41;
+      --bgm-border: 44 46 51; --bgm-elev: 36 38 43; --bgm-border2: 58 61 69;
+      --bgm-muted: 156 163 175; --bgm-text: 249 250 251; --bgm-text2: 209 213 219;
+      --bgm-gold: 216 186 104; --bgm-goldLight: 232 205 130; --bgm-goldDark: 181 150 69; --bgm-onaccent: 18 19 22;
+    }
+
     body {
-      background-color: #121316;
-      color: #F9FAFB;
+      background-color: rgb(var(--bgm-bg));
+      color: rgb(var(--bgm-text));
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* Guaranteed Responsive Product Grid:
@@ -144,14 +218,14 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #121316;
+      background: rgb(var(--bgm-bg));
     }
     ::-webkit-scrollbar-thumb {
-      background: #2C2E33;
+      background: rgb(var(--bgm-border));
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #D8BA68;
+      background: rgb(var(--bgm-gold));
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -192,49 +266,53 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#121316] text-gray-100 selection:bg-[#D8BA68] selection:text-[#121316]">
+<body class="min-h-screen flex flex-col bg-bgm-bg text-bgm-text selection:bg-bgm-gold selection:text-bgm-onaccent">
+
+  <!-- ==================== ANNOUNCEMENT BAR (editable from Admin > Store Settings) ==================== -->
+  <div id="announceBar" class="hidden bg-bgm-gold text-bgm-onaccent text-center text-xs sm:text-sm font-semibold px-4 py-2"></div>
 
   <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-[#121316]/95 backdrop-blur-md border-b border-[#2C2E33]/80">
+  <header class="sticky top-0 z-40 bg-bgm-bg/95 backdrop-blur-md border-b border-bgm-border/80">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
       <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
 
         <!-- Left: Custom Gold Geometric BGM Monogram + Wordmark -->
         <button id="brandHomeBtn" type="button" aria-label="BGM Beyond Gentlemen home" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
-              <path d="M32 6L38 18L50 12L46 38L32 56L18 38L14 12L26 18L32 6Z" stroke="#D8BA68" stroke-width="2.5" stroke-linejoin="round" />
-              <path d="M22 22V42L32 48L42 42V22" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M32 14V48" stroke="#D8BA68" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M16 28L32 36L48 28" stroke="#D8BA68" stroke-width="2" stroke-linejoin="round" />
-              <circle cx="32" cy="4" r="2" fill="#D8BA68" />
-              <circle cx="13" cy="10" r="1.8" fill="#D8BA68" />
-              <circle cx="51" cy="10" r="1.8" fill="#D8BA68" />
+            <img id="brandLogoImg" src="" alt="" class="hidden w-full h-full object-contain" width="44" height="44" />
+            <svg id="brandLogoSvg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-bgm-gold" aria-hidden="true">
+              <path d="M32 6L38 18L50 12L46 38L32 56L18 38L14 12L26 18L32 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M22 22V42L32 48L42 42V22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M32 14V48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M16 28L32 36L48 28" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="32" cy="4" r="2" fill="currentColor" />
+              <circle cx="13" cy="10" r="1.8" fill="currentColor" />
+              <circle cx="51" cy="10" r="1.8" fill="currentColor" />
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="text-xl sm:text-[26px] font-bold tracking-wider text-[#D8BA68] leading-none">BGM</span>
-            <span class="text-[7px] sm:text-[9px] font-semibold tracking-[0.2em] sm:tracking-[0.22em] text-[#D8BA68]/90 uppercase mt-1">BEYOND GENTLEMEN</span>
+            <span id="brandName" class="text-xl sm:text-[26px] font-bold tracking-wider text-bgm-gold leading-none">BGM</span>
+            <span id="brandTagline" class="text-[7px] sm:text-[9px] font-semibold tracking-[0.2em] sm:tracking-[0.22em] text-bgm-gold/90 uppercase mt-1">BEYOND GENTLEMEN</span>
           </div>
         </button>
 
         <!-- Center: Rounded Search Bar -->
         <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-lg mx-auto">
-          <form id="searchForm" role="search" class="relative flex items-center w-full bg-[#1C1D21] border border-[#2C2E33] focus-within:border-[#D8BA68] rounded-full overflow-hidden transition-colors duration-200">
+          <form id="searchForm" role="search" class="relative flex items-center w-full bg-bgm-card border border-bgm-border focus-within:border-bgm-gold rounded-full overflow-hidden transition-colors duration-200">
             <input
               type="text"
               id="searchInput"
               aria-label="Search products"
               placeholder="Search shoes, watches, wallet, mens accessories..."
               autocomplete="off"
-              class="w-full bg-transparent text-xs sm:text-sm text-gray-100 placeholder-[#9CA3AF] pl-4 sm:pl-5 pr-3 py-2 sm:py-2.5 focus:outline-none"
+              class="w-full bg-transparent text-xs sm:text-sm text-bgm-text2 placeholder-bgm-muted pl-4 sm:pl-5 pr-3 py-2 sm:py-2.5 focus:outline-none"
             />
             <button
               type="button"
               id="clearSearchBtn"
               title="Clear search"
               aria-label="Clear search"
-              class="hidden text-gray-400 hover:text-white px-2 focus:outline-none cursor-pointer"
+              class="hidden text-bgm-muted hover:text-bgm-text px-2 focus:outline-none cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -243,7 +321,7 @@
             <button
               type="submit"
               aria-label="Search"
-              class="bg-[#D8BA68] hover:bg-[#E8CD82] active:bg-[#B59645] text-[#121316] px-4 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0"
+              class="bg-bgm-gold hover:bg-bgm-goldLight active:bg-bgm-goldDark text-bgm-onaccent px-4 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0"
             >
               <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
@@ -256,8 +334,20 @@
         <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-3.5">
           <button
             type="button"
+            id="themeToggleBtn"
+            title="Switch light / dark theme"
+            aria-label="Switch light or dark theme"
+            class="hidden p-1.5 sm:p-2 text-bgm-text2 hover:text-bgm-gold rounded-full hover:bg-bgm-card transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.25" />
+              <path d="M12 3.75a8.25 8.25 0 010 16.5z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
             id="adminNavBtn"
-            class="bg-[#D8BA68] hover:bg-[#E8CD82] active:scale-95 text-[#121316] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-200 shadow-md shadow-[#D8BA68]/10 flex items-center gap-1.5 sm:gap-2 cursor-pointer"
+            class="bg-bgm-gold hover:bg-bgm-goldLight active:scale-95 text-bgm-onaccent font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-200 shadow-md shadow-bgm-gold/10 flex items-center gap-1.5 sm:gap-2 cursor-pointer"
           >
             <span id="adminStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-700"></span>
             <span id="adminNavLabel">Admin Panel</span>
@@ -268,12 +358,12 @@
             id="profileNavBtn"
             title="Admin Account"
             aria-label="Admin Account"
-            class="p-1.5 sm:p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
+            class="p-1.5 sm:p-2 text-bgm-text2 hover:text-bgm-gold rounded-full hover:bg-bgm-card transition-colors relative cursor-pointer"
           >
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
             </svg>
-            <span id="authActiveBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121316]"></span>
+            <span id="authActiveBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-bgm-bg"></span>
           </button>
 
           <button
@@ -281,12 +371,12 @@
             id="wishlistNavBtn"
             title="Saved Wishlist"
             aria-label="Saved Wishlist"
-            class="p-1.5 sm:p-2 text-gray-200 hover:text-[#D8BA68] rounded-full hover:bg-[#1C1D21] transition-colors relative cursor-pointer"
+            class="p-1.5 sm:p-2 text-bgm-text2 hover:text-bgm-gold rounded-full hover:bg-bgm-card transition-colors relative cursor-pointer"
           >
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
-            <span id="wishlistCountBadge" class="absolute top-0 right-0 min-w-[17px] h-[17px] px-1 bg-[#D8BA68] text-[#121316] text-[10px] sm:text-[11px] font-bold rounded-full flex items-center justify-center shadow">
+            <span id="wishlistCountBadge" class="absolute top-0 right-0 min-w-[17px] h-[17px] px-1 bg-bgm-gold text-bgm-onaccent text-[10px] sm:text-[11px] font-bold rounded-full flex items-center justify-center shadow">
               0
             </span>
           </button>
@@ -303,7 +393,7 @@
     <h1 class="sr-only">BGM — Beyond Gentlemen: Men's Watches, Leather Wallets, Shoes &amp; Mens Accessories in Pakistan</h1>
 
     <noscript>
-      <p class="text-sm text-gray-300 mb-6">
+      <p class="text-sm text-bgm-text2 mb-6">
         BGM — Beyond Gentlemen offers a curated collection of men's watches, leather wallets, formal and casual shoes,
         and mens accessories. Please enable JavaScript to browse the live catalog.
       </p>
@@ -313,7 +403,7 @@
     <section id="catalogView">
 
       <!-- Top Hero Slider -->
-      <div id="heroSliderContainer" class="relative rounded-2xl overflow-hidden border border-[#2C2E33] bg-[#1C1D21] mb-5 sm:mb-6 shadow-xl">
+      <div id="heroSliderContainer" class="relative rounded-2xl overflow-hidden border border-bgm-border bg-bgm-card mb-5 sm:mb-6 shadow-xl">
         <div id="heroSlidesTrack" class="relative h-56 sm:h-80 md:h-96 w-full">
           <!-- Populated dynamically from Firestore / default slides -->
         </div>
@@ -323,7 +413,7 @@
           type="button"
           id="prevSlideBtn"
           aria-label="Previous slide"
-          class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#121316]/75 hover:bg-[#D8BA68] text-white hover:text-[#121316] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+          class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-bgm-gold text-white hover:text-bgm-onaccent border border-white/15 items-center justify-center transition-colors cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -333,7 +423,7 @@
           type="button"
           id="nextSlideBtn"
           aria-label="Next slide"
-          class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#121316]/75 hover:bg-[#D8BA68] text-white hover:text-[#121316] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+          class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-bgm-gold text-white hover:text-bgm-onaccent border border-white/15 items-center justify-center transition-colors cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -346,17 +436,17 @@
 
       <!-- Professional Brand Highlight Bar -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6 sm:mb-7">
-        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
-          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
-          <p class="text-xs text-gray-300"><strong class="text-white">Curated Selection:</strong> Shoes, watches, wallet &amp; mens accessories</p>
+        <div class="rounded-xl bg-bgm-card border border-bgm-border px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-bgm-gold shrink-0"></span>
+          <p class="text-xs text-bgm-text2"><strong class="text-bgm-text">Curated Selection:</strong> Shoes, watches, wallet &amp; mens accessories</p>
         </div>
-        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
-          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
-          <p class="text-xs text-gray-300"><strong class="text-white">Real-Time Stock:</strong> Live availability &amp; seasonal offers</p>
+        <div class="rounded-xl bg-bgm-card border border-bgm-border px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-bgm-gold shrink-0"></span>
+          <p class="text-xs text-bgm-text2"><strong class="text-bgm-text">Real-Time Stock:</strong> Live availability &amp; seasonal offers</p>
         </div>
-        <div class="rounded-xl bg-[#1C1D21] border border-[#2C2E33] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
-          <span class="w-2 h-2 rounded-full bg-[#D8BA68] shrink-0"></span>
-          <p class="text-xs text-gray-300"><strong class="text-white">Shareable Links:</strong> Instant item preview &amp; wishlist</p>
+        <div class="rounded-xl bg-bgm-card border border-bgm-border px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-bgm-gold shrink-0"></span>
+          <p class="text-xs text-bgm-text2"><strong class="text-bgm-text">Shareable Links:</strong> Instant item preview &amp; wishlist</p>
         </div>
       </div>
 
@@ -367,11 +457,11 @@
         </nav>
 
         <div class="flex items-center justify-between sm:justify-end gap-3">
-          <span id="catalogCountLabel" class="text-xs text-[#9CA3AF]"></span>
+          <span id="catalogCountLabel" class="text-xs text-bgm-muted"></span>
           <select
             id="sortSelect"
             aria-label="Sort products"
-            class="px-3.5 py-2 rounded-full bg-[#1C1D21] border border-[#2C2E33] text-xs font-medium text-gray-200 focus:outline-none focus:border-[#D8BA68] cursor-pointer"
+            class="px-3.5 py-2 rounded-full bg-bgm-card border border-bgm-border text-xs font-medium text-bgm-text2 focus:outline-none focus:border-bgm-gold cursor-pointer"
           >
             <option value="newest">Sort: Newest</option>
             <option value="featured">Featured First</option>
@@ -383,49 +473,49 @@
       </div>
 
       <!-- Subtle Active Filter Bar -->
-      <div id="catalogMetaBar" class="hidden flex items-center justify-between mb-4 sm:mb-5 text-xs sm:text-sm text-[#9CA3AF]">
+      <div id="catalogMetaBar" class="hidden flex items-center justify-between mb-4 sm:mb-5 text-xs sm:text-sm text-bgm-muted">
         <span id="catalogStatus">Loading luxury collection...</span>
-        <button type="button" id="resetFiltersBtn" class="hidden text-[#D8BA68] hover:underline font-medium cursor-pointer">
+        <button type="button" id="resetFiltersBtn" class="hidden text-bgm-gold hover:underline font-medium cursor-pointer">
           Reset Filters
         </button>
       </div>
 
       <!-- Loading Skeletons: 2 per row on Mobile, 5 per row on PC -->
       <div id="loadingSkeletons" class="bgm-products-grid" aria-hidden="true">
-        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse">
-          <div class="aspect-square rounded-xl bg-[#121316] mb-3 sm:mb-4"></div>
-          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
-          <div class="h-4 sm:h-5 w-3/4 bg-[#2C2E33] rounded mb-3 sm:mb-4"></div>
-          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-3 sm:mb-4"></div>
-          <div class="h-9 sm:h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        <div class="bg-bgm-card border border-bgm-border rounded-2xl p-2.5 sm:p-3.5 animate-pulse">
+          <div class="aspect-square rounded-xl bg-bgm-bg mb-3 sm:mb-4"></div>
+          <div class="h-3 w-12 bg-bgm-border rounded mb-2"></div>
+          <div class="h-4 sm:h-5 w-3/4 bg-bgm-border rounded mb-3 sm:mb-4"></div>
+          <div class="h-4 w-1/2 bg-bgm-border rounded mb-3 sm:mb-4"></div>
+          <div class="h-9 sm:h-10 w-full bg-bgm-border rounded-lg"></div>
         </div>
-        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse">
-          <div class="aspect-square rounded-xl bg-[#121316] mb-3 sm:mb-4"></div>
-          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
-          <div class="h-4 sm:h-5 w-3/4 bg-[#2C2E33] rounded mb-3 sm:mb-4"></div>
-          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-3 sm:mb-4"></div>
-          <div class="h-9 sm:h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        <div class="bg-bgm-card border border-bgm-border rounded-2xl p-2.5 sm:p-3.5 animate-pulse">
+          <div class="aspect-square rounded-xl bg-bgm-bg mb-3 sm:mb-4"></div>
+          <div class="h-3 w-12 bg-bgm-border rounded mb-2"></div>
+          <div class="h-4 sm:h-5 w-3/4 bg-bgm-border rounded mb-3 sm:mb-4"></div>
+          <div class="h-4 w-1/2 bg-bgm-border rounded mb-3 sm:mb-4"></div>
+          <div class="h-9 sm:h-10 w-full bg-bgm-border rounded-lg"></div>
         </div>
-        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden sm:block">
-          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
-          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
-          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        <div class="bg-bgm-card border border-bgm-border rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden sm:block">
+          <div class="aspect-square rounded-xl bg-bgm-bg mb-4"></div>
+          <div class="h-3 w-12 bg-bgm-border rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-bgm-border rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-bgm-border rounded mb-4"></div>
+          <div class="h-10 w-full bg-bgm-border rounded-lg"></div>
         </div>
-        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden lg:block">
-          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
-          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
-          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        <div class="bg-bgm-card border border-bgm-border rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden lg:block">
+          <div class="aspect-square rounded-xl bg-bgm-bg mb-4"></div>
+          <div class="h-3 w-12 bg-bgm-border rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-bgm-border rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-bgm-border rounded mb-4"></div>
+          <div class="h-10 w-full bg-bgm-border rounded-lg"></div>
         </div>
-        <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden xl:block">
-          <div class="aspect-square rounded-xl bg-[#121316] mb-4"></div>
-          <div class="h-3 w-12 bg-[#2C2E33] rounded mb-2"></div>
-          <div class="h-5 w-3/4 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-4 w-1/2 bg-[#2C2E33] rounded mb-4"></div>
-          <div class="h-10 w-full bg-[#2C2E33] rounded-lg"></div>
+        <div class="bg-bgm-card border border-bgm-border rounded-2xl p-2.5 sm:p-3.5 animate-pulse hidden xl:block">
+          <div class="aspect-square rounded-xl bg-bgm-bg mb-4"></div>
+          <div class="h-3 w-12 bg-bgm-border rounded mb-2"></div>
+          <div class="h-5 w-3/4 bg-bgm-border rounded mb-4"></div>
+          <div class="h-4 w-1/2 bg-bgm-border rounded mb-4"></div>
+          <div class="h-10 w-full bg-bgm-border rounded-lg"></div>
         </div>
       </div>
 
@@ -437,28 +527,28 @@
         <button
           type="button"
           id="loadMoreBtn"
-          class="px-7 py-2.5 rounded-full border border-[#D8BA68] text-[#D8BA68] hover:bg-[#D8BA68] hover:text-[#121316] text-sm font-semibold transition-colors cursor-pointer"
+          class="px-7 py-2.5 rounded-full border border-bgm-gold text-bgm-gold hover:bg-bgm-gold hover:text-bgm-onaccent text-sm font-semibold transition-colors cursor-pointer"
         >
           Load More
         </button>
       </div>
 
       <!-- Empty Catalog / Search State -->
-      <div id="emptyCatalogState" class="hidden flex-col items-center justify-center py-20 text-center bg-[#1C1D21]/50 border border-[#2C2E33] rounded-2xl px-4">
-        <div class="w-14 h-14 rounded-full bg-[#1C1D21] border border-[#2C2E33] flex items-center justify-center mb-4 text-[#D8BA68]">
+      <div id="emptyCatalogState" class="hidden flex-col items-center justify-center py-20 text-center bg-bgm-card/50 border border-bgm-border rounded-2xl px-4">
+        <div class="w-14 h-14 rounded-full bg-bgm-card border border-bgm-border flex items-center justify-center mb-4 text-bgm-gold">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
           </svg>
         </div>
-        <h2 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No products available</h2>
-        <p id="emptyStateSubtitle" class="text-sm text-[#9CA3AF] max-w-md mb-5">
+        <h2 id="emptyStateTitle" class="text-lg font-semibold text-bgm-text mb-1">No products available</h2>
+        <p id="emptyStateSubtitle" class="text-sm text-bgm-muted max-w-md mb-5">
           Sign in to the Admin Panel to publish luxury shoes, watches, wallets, or mens accessories.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" id="emptyResetBtn" class="hidden px-5 py-2.5 rounded-full bg-[#D8BA68] text-[#121316] text-sm font-semibold hover:bg-[#E8CD82] transition-colors cursor-pointer">
+          <button type="button" id="emptyResetBtn" class="hidden px-5 py-2.5 rounded-full bg-bgm-gold text-bgm-onaccent text-sm font-semibold hover:bg-bgm-goldLight transition-colors cursor-pointer">
             View All Items
           </button>
-          <button type="button" id="emptyGoAdminBtn" class="px-5 py-2.5 rounded-full border border-[#D8BA68] text-[#D8BA68] hover:bg-[#D8BA68] hover:text-[#121316] text-sm font-semibold transition-colors cursor-pointer">
+          <button type="button" id="emptyGoAdminBtn" class="px-5 py-2.5 rounded-full border border-bgm-gold text-bgm-gold hover:bg-bgm-gold hover:text-bgm-onaccent text-sm font-semibold transition-colors cursor-pointer">
             Open Admin Panel
           </button>
         </div>
@@ -468,59 +558,59 @@
     <!-- ==================== 2. ADMIN PORTAL VIEW ==================== -->
     <section id="adminView" class="hidden">
       <div class="mb-6 flex items-center justify-between">
-        <button type="button" id="adminBackToStoreBtn" class="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#D8BA68] transition-colors cursor-pointer">
+        <button type="button" id="adminBackToStoreBtn" class="inline-flex items-center gap-2 text-sm text-bgm-muted hover:text-bgm-gold transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           <span>Back to Storefront</span>
         </button>
-        <span class="text-xs uppercase tracking-[0.2em] text-[#D8BA68]/80 font-semibold">BGM Portal</span>
+        <span class="text-xs uppercase tracking-[0.2em] text-bgm-gold/80 font-semibold">BGM Portal</span>
       </div>
 
       <!-- A. Admin Sign-In Box -->
-      <div id="adminLoginBox" class="max-w-md mx-auto rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 sm:p-8 shadow-2xl">
+      <div id="adminLoginBox" class="max-w-md mx-auto rounded-2xl bg-bgm-card border border-bgm-border p-6 sm:p-8 shadow-2xl">
         <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-xl bg-[#D8BA68]/15 border border-[#D8BA68]/40 flex items-center justify-center text-[#D8BA68]">
+          <div class="w-10 h-10 rounded-xl bg-bgm-gold/15 border border-bgm-gold/40 flex items-center justify-center text-bgm-gold">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
             </svg>
           </div>
           <div>
-            <h2 class="text-xl font-bold text-white">BGM Admin Sign In</h2>
-            <p class="text-xs text-[#9CA3AF]">Authenticated access via Firebase</p>
+            <h2 class="text-xl font-bold text-bgm-text">BGM Admin Sign In</h2>
+            <p class="text-xs text-bgm-muted">Authenticated access via Firebase</p>
           </div>
         </div>
 
         <form id="loginForm" class="space-y-4">
           <div>
-            <label for="loginEmail" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Admin Email</label>
+            <label for="loginEmail" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Admin Email</label>
             <input
               id="loginEmail"
               type="email"
               required
               autocomplete="username"
               placeholder="admin@beyondgentlemen.com"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+              class="w-full px-4 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
             />
           </div>
           <div>
-            <label for="loginPassword" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Password</label>
+            <label for="loginPassword" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Password</label>
             <input
               id="loginPassword"
               type="password"
               required
               autocomplete="current-password"
               placeholder="••••••••"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+              class="w-full px-4 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
             />
           </div>
 
-          <div id="loginError" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-red-300"></div>
+          <div id="loginError" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-red-600 dark:text-red-300"></div>
 
           <button
             type="submit"
             id="loginSubmitBtn"
-            class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10"
+            class="w-full py-3 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-bgm-gold/10"
           >
             Sign In to Admin Workspace
           </button>
@@ -530,28 +620,28 @@
       <!-- B. Admin Dashboard -->
       <div id="adminDashboard" class="hidden space-y-6">
         <!-- Top Status Header -->
-        <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="rounded-2xl bg-bgm-card border border-bgm-border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-xs uppercase tracking-widest text-[#D8BA68] font-semibold">Live Cloud Sync Active</span>
+              <span class="text-xs uppercase tracking-widest text-bgm-gold font-semibold">Live Cloud Sync Active</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">BGM Storefront Management</h2>
-            <p id="adminUserEmail" class="text-xs text-[#9CA3AF] mt-0.5"></p>
+            <h2 class="text-xl sm:text-2xl font-bold text-bgm-text">BGM Storefront Management</h2>
+            <p id="adminUserEmail" class="text-xs text-bgm-muted mt-0.5"></p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
               id="seedSamplesBtn"
-              class="px-4 py-2 rounded-xl bg-[#121316] hover:bg-[#222429] text-[#D8BA68] border border-[#D8BA68]/40 text-xs font-semibold transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-xl bg-bgm-bg hover:bg-bgm-cardHover text-bgm-gold border border-bgm-gold/40 text-xs font-semibold transition-colors cursor-pointer"
             >
               + Load 4 Sample BGM Products
             </button>
             <button
               type="button"
               id="logoutBtn"
-              class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-300 border border-red-500/30 text-xs font-semibold transition-colors cursor-pointer"
             >
               Sign Out
             </button>
@@ -560,56 +650,63 @@
 
         <!-- Professional Analytics Overview Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
-            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">Total Products</p>
-            <p id="statTotalProducts" class="text-2xl font-bold text-white">0</p>
+          <div class="rounded-2xl bg-bgm-card border border-bgm-border p-4">
+            <p class="text-[11px] uppercase tracking-wider text-bgm-muted mb-1">Total Products</p>
+            <p id="statTotalProducts" class="text-2xl font-bold text-bgm-text">0</p>
           </div>
-          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
-            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">In Stock</p>
-            <p id="statInStock" class="text-2xl font-bold text-emerald-400">0</p>
+          <div class="rounded-2xl bg-bgm-card border border-bgm-border p-4">
+            <p class="text-[11px] uppercase tracking-wider text-bgm-muted mb-1">In Stock</p>
+            <p id="statInStock" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">0</p>
           </div>
-          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
-            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">Limited Stock</p>
-            <p id="statLimitedStock" class="text-2xl font-bold text-orange-400">0</p>
+          <div class="rounded-2xl bg-bgm-card border border-bgm-border p-4">
+            <p class="text-[11px] uppercase tracking-wider text-bgm-muted mb-1">Limited Stock</p>
+            <p id="statLimitedStock" class="text-2xl font-bold text-orange-600 dark:text-orange-400">0</p>
           </div>
-          <div class="rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-4">
-            <p class="text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1">On Sale Items</p>
-            <p id="statOnSale" class="text-2xl font-bold text-[#D8BA68]">0</p>
+          <div class="rounded-2xl bg-bgm-card border border-bgm-border p-4">
+            <p class="text-[11px] uppercase tracking-wider text-bgm-muted mb-1">On Sale Items</p>
+            <p id="statOnSale" class="text-2xl font-bold text-bgm-gold">0</p>
           </div>
         </div>
 
         <!-- Admin Workspace Tabs -->
-        <div class="flex items-center gap-2 border-b border-[#2C2E33] pb-3 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2 border-b border-bgm-border pb-3 overflow-x-auto no-scrollbar">
           <button
             type="button"
             data-admin-tab="products"
-            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#D8BA68] text-[#121316] transition-colors cursor-pointer whitespace-nowrap"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-gold text-bgm-onaccent transition-colors cursor-pointer whitespace-nowrap"
           >
             Products &amp; Inventory
           </button>
           <button
             type="button"
             data-admin-tab="categories"
-            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-card text-bgm-text2 border border-bgm-border hover:border-bgm-gold/50 transition-colors cursor-pointer whitespace-nowrap"
           >
             Categories Manager
           </button>
           <button
             type="button"
             data-admin-tab="slider"
-            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-card text-bgm-text2 border border-bgm-border hover:border-bgm-gold/50 transition-colors cursor-pointer whitespace-nowrap"
           >
             Hero Slider Photos
+          </button>
+          <button
+            type="button"
+            data-admin-tab="settings"
+            class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-card text-bgm-text2 border border-bgm-border hover:border-bgm-gold/50 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Store Settings
           </button>
         </div>
 
         <!-- TAB 1: PRODUCTS & INVENTORY -->
         <div id="adminTabProducts" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Add / Edit Product Form -->
-          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
+          <div class="lg:col-span-5 rounded-2xl bg-bgm-card border border-bgm-border p-6 h-fit">
             <div class="flex items-center justify-between mb-5">
-              <h3 id="formTitle" class="text-base font-bold text-white uppercase tracking-wider">Add New Product</h3>
-              <button type="button" id="cancelEditBtn" class="hidden text-xs text-[#D8BA68] hover:underline font-medium cursor-pointer">
+              <h3 id="formTitle" class="text-base font-bold text-bgm-text uppercase tracking-wider">Add New Product</h3>
+              <button type="button" id="cancelEditBtn" class="hidden text-xs text-bgm-gold hover:underline font-medium cursor-pointer">
                 Cancel Edit
               </button>
             </div>
@@ -618,23 +715,23 @@
               <input type="hidden" id="editProductId" />
 
               <div>
-                <label for="prodName" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Product Title *</label>
+                <label for="prodName" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Product Title *</label>
                 <input
                   id="prodName"
                   type="text"
                   required
                   placeholder="e.g., Men's Genuine Leather Brown Wallet"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
-                <p class="text-[11px] text-[#9CA3AF] mt-1">Tip: use descriptive words (material, type, colour) for better Google search results.</p>
+                <p class="text-[11px] text-bgm-muted mt-1">Tip: use descriptive words (material, type, colour) for better Google search results.</p>
               </div>
 
               <div>
-                <label for="prodCategory" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Category *</label>
+                <label for="prodCategory" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Category *</label>
                 <select
                   id="prodCategory"
                   required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text focus:outline-none focus:border-bgm-gold"
                 >
                   <!-- Populated dynamically -->
                 </select>
@@ -643,7 +740,7 @@
               <!-- 2 Prices: Sale Price & Real (Original) Price -->
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="prodPrice" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1.5">
+                  <label for="prodPrice" class="block text-xs uppercase tracking-wider text-bgm-gold font-semibold mb-1.5">
                     Sale / Current Price *
                   </label>
                   <input
@@ -653,12 +750,12 @@
                     step="1"
                     required
                     placeholder="4500"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                   />
                 </div>
 
                 <div>
-                  <label for="prodRealPrice" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                  <label for="prodRealPrice" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">
                     Real Price (Before Sale)
                   </label>
                   <input
@@ -667,19 +764,19 @@
                     min="0"
                     step="1"
                     placeholder="e.g. 6000 (Optional)"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                   />
                 </div>
               </div>
-              <p id="discountPreviewHint" class="hidden text-[11px] text-emerald-400 font-medium -mt-2"></p>
+              <p id="discountPreviewHint" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400 font-medium -mt-2"></p>
 
               <div class="grid grid-cols-2 gap-3 items-end">
                 <div>
-                  <label for="prodStockStatus" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Availability *</label>
+                  <label for="prodStockStatus" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Availability *</label>
                   <select
                     id="prodStockStatus"
                     required
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text focus:outline-none focus:border-bgm-gold"
                   >
                     <option value="In Stock">In Stock</option>
                     <option value="Limited Stock">Limited Stock</option>
@@ -687,23 +784,23 @@
                   </select>
                 </div>
 
-                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] cursor-pointer select-none">
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border cursor-pointer select-none">
                   <input
                     id="prodFeatured"
                     type="checkbox"
-                    class="w-4 h-4 accent-[#D8BA68] rounded cursor-pointer"
+                    class="w-4 h-4 accent-bgm-gold rounded cursor-pointer"
                   />
-                  <span class="text-xs font-medium text-gray-200">Featured Badge</span>
+                  <span class="text-xs font-medium text-bgm-text2">Featured Badge</span>
                 </label>
               </div>
 
               <!-- Multiple Cloudinary Photo Upload + Auto Compression -->
-              <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
+              <div class="rounded-xl bg-bgm-bg border border-bgm-border p-3.5 space-y-3">
                 <div>
-                  <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold mb-1">
+                  <label for="prodImageFile" class="block text-xs uppercase tracking-wider text-bgm-gold font-semibold mb-1">
                     Upload Product Photos (Auto-Optimized) <span id="photoReqStar">*</span>
                   </label>
-                  <p class="text-[11px] text-emerald-400/90 mb-2">
+                  <p class="text-[11px] text-emerald-600 dark:text-emerald-400/90 mb-2">
                     iPhone / any photo size is auto-converted to light WebP (max 1200px) before upload. Up to 8 photos. First photo is the cover.
                   </p>
                   <input
@@ -711,7 +808,7 @@
                     type="file"
                     accept="image/*"
                     multiple
-                    class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D8BA68]/20 file:text-[#D8BA68] hover:file:bg-[#D8BA68]/30 cursor-pointer"
+                    class="w-full text-xs text-bgm-text2 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bgm-gold/20 file:text-bgm-gold hover:file:bg-bgm-gold/30 cursor-pointer"
                   />
                 </div>
 
@@ -720,12 +817,12 @@
                     id="prodImageUrlInput"
                     type="url"
                     placeholder="Optional: paste image URL & click Add"
-                    class="flex-1 px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                    class="flex-1 px-3 py-2 rounded-lg bg-bgm-card border border-bgm-border text-xs text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                   />
                   <button
                     type="button"
                     id="addUrlBtn"
-                    class="px-3 py-2 rounded-lg bg-[#1C1D21] hover:bg-[#D8BA68] text-[#D8BA68] hover:text-[#121316] border border-[#D8BA68]/40 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                    class="px-3 py-2 rounded-lg bg-bgm-card hover:bg-bgm-gold text-bgm-gold hover:text-bgm-onaccent border border-bgm-gold/40 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                   >
                     + Add URL
                   </button>
@@ -737,12 +834,12 @@
               </div>
 
               <div>
-                <label for="prodDesc" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Description</label>
+                <label for="prodDesc" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Description</label>
                 <textarea
                   id="prodDesc"
                   rows="3"
                   placeholder="Material, craftsmanship, dimensions, or sizing..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 ></textarea>
               </div>
 
@@ -751,7 +848,7 @@
               <button
                 type="submit"
                 id="saveProductBtn"
-                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/10 disabled:opacity-70 disabled:cursor-wait"
+                class="w-full py-3 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent font-semibold text-sm transition-colors cursor-pointer shadow-lg shadow-bgm-gold/10 disabled:opacity-70 disabled:cursor-wait"
               >
                 Publish Product
               </button>
@@ -759,16 +856,16 @@
           </div>
 
           <!-- Right: Live Firestore Inventory List -->
-          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 flex flex-col">
+          <div class="lg:col-span-7 rounded-2xl bg-bgm-card border border-bgm-border p-6 flex flex-col">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">
                 Published Inventory (<span id="adminCount">0</span>)
               </h3>
               <div class="flex items-center gap-2">
                 <select
                   id="adminCategoryFilter"
                   aria-label="Filter inventory by category"
-                  class="px-3 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-gray-200 focus:outline-none focus:border-[#D8BA68] cursor-pointer"
+                  class="px-3 py-1.5 rounded-full bg-bgm-bg border border-bgm-border text-xs text-bgm-text2 focus:outline-none focus:border-bgm-gold cursor-pointer"
                 >
                   <option value="All">All Categories</option>
                 </select>
@@ -777,7 +874,7 @@
                   type="text"
                   aria-label="Search inventory"
                   placeholder="Search title..."
-                  class="w-full sm:w-44 px-3.5 py-1.5 rounded-full bg-[#121316] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full sm:w-44 px-3.5 py-1.5 rounded-full bg-bgm-bg border border-bgm-border text-xs text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
               </div>
             </div>
@@ -788,15 +885,15 @@
 
         <!-- TAB 2: CATEGORIES MANAGER -->
         <div id="adminTabCategories" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
-            <h3 class="text-base font-bold text-white uppercase tracking-wider mb-2">Add New Category</h3>
-            <p class="text-xs text-[#9CA3AF] mb-5">
+          <div class="lg:col-span-5 rounded-2xl bg-bgm-card border border-bgm-border p-6 h-fit">
+            <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider mb-2">Add New Category</h3>
+            <p class="text-xs text-bgm-muted mb-5">
               Categories added here automatically appear in the Storefront filter bar and Product upload dropdown.
             </p>
 
             <form id="addCategoryForm" class="space-y-4">
               <div>
-                <label for="newCategoryInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                <label for="newCategoryInput" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">
                   Category Name *
                 </label>
                 <input
@@ -804,23 +901,23 @@
                   type="text"
                   required
                   placeholder="e.g., Sunglasses, Belts, Cufflinks"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
               </div>
 
               <button
                 type="submit"
                 id="addCategorySubmitBtn"
-                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer"
+                class="w-full py-3 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent font-semibold text-sm transition-colors cursor-pointer"
               >
                 + Add Category
               </button>
             </form>
           </div>
 
-          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6">
+          <div class="lg:col-span-7 rounded-2xl bg-bgm-card border border-bgm-border p-6">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">
                 Active Storefront Categories (<span id="adminCategoryCount">4</span>)
               </h3>
             </div>
@@ -830,10 +927,10 @@
 
         <!-- TAB 3: HERO SLIDER PHOTOS MANAGER -->
         <div id="adminTabSlider" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6 h-fit">
+          <div class="lg:col-span-5 rounded-2xl bg-bgm-card border border-bgm-border p-6 h-fit">
             <div class="flex items-center justify-between mb-4">
-              <h3 id="sliderFormTitle" class="text-base font-bold text-white uppercase tracking-wider">Add / Edit Hero Slide</h3>
-              <button type="button" id="cancelSlideEditBtn" class="hidden text-xs text-[#D8BA68] hover:underline font-medium cursor-pointer">
+              <h3 id="sliderFormTitle" class="text-base font-bold text-bgm-text uppercase tracking-wider">Add / Edit Hero Slide</h3>
+              <button type="button" id="cancelSlideEditBtn" class="hidden text-xs text-bgm-gold hover:underline font-medium cursor-pointer">
                 Cancel Edit
               </button>
             </div>
@@ -842,53 +939,53 @@
               <input type="hidden" id="editSlideIndex" value="-1" />
 
               <div>
-                <label for="slideTagInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Top Tagline</label>
+                <label for="slideTagInput" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Top Tagline</label>
                 <input
                   id="slideTagInput"
                   type="text"
                   required
                   placeholder="e.g., Signature Timepieces"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
               </div>
 
               <div>
-                <label for="slideTitleInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Main Heading *</label>
+                <label for="slideTitleInput" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Main Heading *</label>
                 <input
                   id="slideTitleInput"
                   type="text"
                   required
                   placeholder="e.g., Precision & Presence on Every Wrist"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
               </div>
 
               <div>
-                <label for="slideSubtitleInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Subtitle</label>
+                <label for="slideSubtitleInput" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Subtitle</label>
                 <textarea
                   id="slideSubtitleInput"
                   rows="2"
                   placeholder="Short description shown under heading..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 ></textarea>
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="slideCtaInput" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Button Text</label>
+                  <label for="slideCtaInput" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Button Text</label>
                   <input
                     id="slideCtaInput"
                     type="text"
                     required
                     placeholder="Shop Watches"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                   />
                 </div>
                 <div>
-                  <label for="slideCategorySelect" class="block text-xs uppercase tracking-wider text-[#9CA3AF] mb-1.5">Target Category</label>
+                  <label for="slideCategorySelect" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Target Category</label>
                   <select
                     id="slideCategorySelect"
-                    class="w-full px-3 py-2.5 rounded-xl bg-[#121316] border border-[#2C2E33] text-sm text-white focus:outline-none focus:border-[#D8BA68]"
+                    class="w-full px-3 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text focus:outline-none focus:border-bgm-gold"
                   >
                     <!-- Populated dynamically -->
                   </select>
@@ -896,45 +993,207 @@
               </div>
 
               <!-- Slide Photo Upload or URL -->
-              <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-3.5 space-y-3">
-                <label for="slideImageFile" class="block text-xs uppercase tracking-wider text-[#D8BA68] font-semibold">
+              <div class="rounded-xl bg-bgm-bg border border-bgm-border p-3.5 space-y-3">
+                <label for="slideImageFile" class="block text-xs uppercase tracking-wider text-bgm-gold font-semibold">
                   Upload Banner Photo (Auto-Optimized)
                 </label>
                 <input
                   id="slideImageFile"
                   type="file"
                   accept="image/*"
-                  class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D8BA68]/20 file:text-[#D8BA68] hover:file:bg-[#D8BA68]/30 cursor-pointer"
+                  class="w-full text-xs text-bgm-text2 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bgm-gold/20 file:text-bgm-gold hover:file:bg-bgm-gold/30 cursor-pointer"
                 />
                 <input
                   id="slideImageUrlInput"
                   type="url"
                   placeholder="Or paste banner image URL (https://...)"
-                  class="w-full px-3 py-2 rounded-lg bg-[#1C1D21] border border-[#2C2E33] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#D8BA68]"
+                  class="w-full px-3 py-2 rounded-lg bg-bgm-card border border-bgm-border text-xs text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"
                 />
                 <div id="slidePreviewBox" class="hidden">
-                  <img id="slidePreviewImg" src="" alt="Slide Preview" class="w-full h-28 object-cover rounded-lg border border-[#2C2E33]" />
+                  <img id="slidePreviewImg" src="" alt="Slide Preview" class="w-full h-28 object-cover rounded-lg border border-bgm-border" />
                 </div>
               </div>
 
               <button
                 type="submit"
                 id="saveSlideBtn"
-                class="w-full py-3 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] font-semibold text-sm transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+                class="w-full py-3 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent font-semibold text-sm transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
               >
                 Save Slide to Live Storefront
               </button>
             </form>
           </div>
 
-          <div class="lg:col-span-7 rounded-2xl bg-[#1C1D21] border border-[#2C2E33] p-6">
+          <div class="lg:col-span-7 rounded-2xl bg-bgm-card border border-bgm-border p-6">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-bold text-white uppercase tracking-wider">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">
                 Live Hero Slider Banners (<span id="adminSlidesCount">0</span>)
               </h3>
             </div>
             <div id="adminSlidesList" class="space-y-3.5"></div>
           </div>
+        </div>
+
+        <!-- TAB 4: STORE SETTINGS (logo, name, WhatsApp, social, SEO...) -->
+        <div id="adminTabSettings" class="hidden">
+          <form id="settingsForm" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Brand -->
+            <div class="rounded-2xl bg-bgm-card border border-bgm-border p-6 space-y-4">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">Brand &amp; Logo</h3>
+
+              <div>
+                <label for="setSiteName" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Store Name (big text)</label>
+                <input id="setSiteName" type="text" maxlength="30" placeholder="BGM"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+              </div>
+              <div>
+                <label for="setTagline" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Tagline (small text under name)</label>
+                <input id="setTagline" type="text" maxlength="40" placeholder="BEYOND GENTLEMEN"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+              </div>
+
+              <div class="rounded-xl bg-bgm-bg border border-bgm-border p-3.5 space-y-3">
+                <label for="setLogoFile" class="block text-xs uppercase tracking-wider text-bgm-gold font-semibold">Logo Image (optional)</label>
+                <p class="text-[11px] text-bgm-muted">PNG with transparent background looks best. Auto-optimized. Also used as the browser tab icon.</p>
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-lg bg-bgm-card border border-bgm-border flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="setLogoPreview" src="" alt="Logo preview" class="hidden w-full h-full object-contain" />
+                    <span id="setLogoPlaceholder" class="text-[10px] text-gray-500">No logo</span>
+                  </div>
+                  <input id="setLogoFile" type="file" accept="image/*"
+                    class="flex-1 min-w-0 text-xs text-bgm-text2 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bgm-gold/20 file:text-bgm-gold hover:file:bg-bgm-gold/30 cursor-pointer" />
+                </div>
+                <button type="button" id="removeLogoBtn" class="hidden text-xs text-red-600 dark:text-red-300 hover:underline cursor-pointer">Remove logo (use default icon)</button>
+              </div>
+
+              <div>
+                <label for="setFooterText" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Footer Description</label>
+                <textarea id="setFooterText" rows="3" maxlength="300"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"></textarea>
+              </div>
+            </div>
+
+            <!-- WhatsApp & Messages -->
+            <div class="rounded-2xl bg-bgm-card border border-bgm-border p-6 space-y-4">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">WhatsApp &amp; Messages</h3>
+
+              <div>
+                <label for="setWhatsapp" class="block text-xs uppercase tracking-wider text-bgm-gold font-semibold mb-1.5">WhatsApp Number</label>
+                <input id="setWhatsapp" type="tel" inputmode="tel" placeholder="923001234567"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+                <p class="text-[11px] text-bgm-muted mt-1">Country code ke sath, bina + ya space ke. Example: 923001234567. Khali chhorein to WhatsApp button "Coming Soon" rahega.</p>
+              </div>
+
+              <div>
+                <label for="setWaGreeting" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">First Message Line (sent to you on WhatsApp)</label>
+                <input id="setWaGreeting" type="text" maxlength="120" placeholder="Assalam-o-Alaikum, I would like to inquire about this item:"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+                <p class="text-[11px] text-bgm-muted mt-1">Product ka naam, price aur link khud is ke neeche add ho jata hai.</p>
+              </div>
+
+              <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border cursor-pointer select-none">
+                <input id="setWaFloat" type="checkbox" class="w-4 h-4 accent-bgm-gold rounded cursor-pointer" />
+                <span class="text-xs font-medium text-bgm-text2">Show floating WhatsApp button on every page</span>
+              </label>
+
+              <div>
+                <label for="setOrderNote" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Note shown inside product popup</label>
+                <textarea id="setOrderNote" rows="3" maxlength="300"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"></textarea>
+              </div>
+
+              <div>
+                <label for="setAnnouncement" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Top Announcement Bar</label>
+                <input id="setAnnouncement" type="text" maxlength="140" placeholder="e.g., Eid Sale: Up to 30% OFF on all watches"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+                <p class="text-[11px] text-bgm-muted mt-1">Khali chhorein to bar nazar nahi aayega.</p>
+              </div>
+            </div>
+
+            <!-- Social links -->
+            <div class="rounded-2xl bg-bgm-card border border-bgm-border p-6 space-y-4">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">Social Links</h3>
+              <div>
+                <label for="setInstagram" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Instagram</label>
+                <input id="setInstagram" type="text" inputmode="url" autocapitalize="off" placeholder="https://instagram.com/yourpage"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+              </div>
+              <div>
+                <label for="setFacebook" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Facebook</label>
+                <input id="setFacebook" type="text" inputmode="url" autocapitalize="off" placeholder="https://facebook.com/yourpage"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+              </div>
+              <div>
+                <label for="setTiktok" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">TikTok</label>
+                <input id="setTiktok" type="text" inputmode="url" autocapitalize="off" placeholder="https://tiktok.com/@yourpage"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+              </div>
+            </div>
+
+            <!-- SEO -->
+            <div class="rounded-2xl bg-bgm-card border border-bgm-border p-6 space-y-4">
+              <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">Google Search (SEO)</h3>
+              <div>
+                <label for="setSeoTitle" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Home Page Title</label>
+                <input id="setSeoTitle" type="text" maxlength="70"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold" />
+                <p class="text-[11px] text-bgm-muted mt-1">Google mein ye title dikhta hai. 60 characters ke andar rakhein.</p>
+              </div>
+              <div>
+                <label for="setSeoDesc" class="block text-xs uppercase tracking-wider text-bgm-muted mb-1.5">Home Page Description</label>
+                <textarea id="setSeoDesc" rows="3" maxlength="170"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border text-sm text-bgm-text placeholder-gray-500 focus:outline-none focus:border-bgm-gold"></textarea>
+                <p class="text-[11px] text-bgm-muted mt-1">150-160 characters best hain.</p>
+              </div>
+            </div>
+
+            <!-- Theme -->
+            <div class="lg:col-span-2 rounded-2xl bg-bgm-card border border-bgm-border p-6 space-y-5">
+              <div>
+                <h3 class="text-base font-bold text-bgm-text uppercase tracking-wider">Theme &amp; Colours</h3>
+                <p class="text-[11px] text-bgm-muted mt-1">Yahan jo bhi chunein wo foran website par preview hota hai. Save dabane par sab visitors ko live nazar aata hai.</p>
+              </div>
+
+              <div>
+                <p class="block text-xs uppercase tracking-wider text-bgm-muted mb-2">Mode</p>
+                <div class="flex gap-2.5">
+                  <button type="button" data-theme-mode="dark" class="theme-mode-btn flex-1 sm:flex-none sm:w-40 px-4 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-colors">Dark</button>
+                  <button type="button" data-theme-mode="light" class="theme-mode-btn flex-1 sm:flex-none sm:w-40 px-4 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-colors">Light</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="block text-xs uppercase tracking-wider text-bgm-muted mb-2">Main Colour (buttons, prices, highlights)</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <div id="themeSwatches" class="flex flex-wrap items-center gap-2.5"></div>
+                  <label class="flex items-center gap-2 pl-2 text-xs text-bgm-text2 cursor-pointer">
+                    <input id="setThemeAccent" type="color" value="#D8BA68" class="w-9 h-9 rounded-full border border-bgm-border bg-transparent cursor-pointer p-0.5" />
+                    <span>Apna colour</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-bgm-bg border border-bgm-border cursor-pointer select-none">
+                <input id="setThemeToggle" type="checkbox" class="w-4 h-4 accent-bgm-gold rounded cursor-pointer" />
+                <span class="text-xs font-medium text-bgm-text2">Visitors ke liye Light / Dark switch button dikhayein (header mein)</span>
+              </label>
+            </div>
+
+            <div class="lg:col-span-2 space-y-3">
+              <div id="settingsMessage" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"></div>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="submit" id="saveSettingsBtn"
+                  class="flex-1 py-3 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent font-semibold text-sm transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+                  Save Settings to Live Store
+                </button>
+                <button type="button" id="resetSettingsBtn"
+                  class="px-6 py-3 rounded-full border border-bgm-border text-bgm-text2 hover:text-bgm-text hover:border-bgm-gold text-sm font-medium transition-colors cursor-pointer">
+                  Reset to Defaults
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -942,33 +1201,49 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-[#2C2E33]/80 bg-[#121316] mt-16">
+  <footer class="border-t border-bgm-border/80 bg-bgm-bg mt-16">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <p class="text-xs text-[#9CA3AF] max-w-3xl mb-6 leading-relaxed">
+      <p id="footerDesc" class="text-xs text-bgm-muted max-w-3xl mb-6 leading-relaxed">
         BGM — Beyond Gentlemen is a curated menswear catalog featuring men's watches, genuine leather wallets,
         formal and casual shoes, and refined mens accessories for the modern gentleman.
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+      <div id="footerSocials" class="hidden flex-wrap items-center gap-2.5 mb-6"></div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bgm-muted">
         <div class="flex items-center gap-2">
-          <span class="font-bold text-[#D8BA68] tracking-wider text-sm">BGM</span>
+          <span id="footerBrandName" class="font-bold text-bgm-gold tracking-wider text-sm">BGM</span>
           <span>&bull;</span>
-          <span class="tracking-widest uppercase">BEYOND GENTLEMEN</span>
+          <span id="footerBrandTagline" class="tracking-widest uppercase">BEYOND GENTLEMEN</span>
         </div>
-        <p>&copy; <span id="yearSpan"></span> BGM Beyond Gentlemen. All rights reserved.</p>
+        <p>&copy; <span id="yearSpan"></span> <span id="footerCopyName">BGM Beyond Gentlemen</span>. All rights reserved.</p>
         <div class="flex items-center gap-4">
-          <button type="button" id="footerCatalogBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Catalog</button>
-          <button type="button" id="footerAdminBtn" class="hover:text-[#D8BA68] transition-colors cursor-pointer">Admin Portal</button>
+          <button type="button" id="footerCatalogBtn" class="hover:text-bgm-gold transition-colors cursor-pointer">Catalog</button>
+          <button type="button" id="footerAdminBtn" class="hover:text-bgm-gold transition-colors cursor-pointer">Admin Portal</button>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    id="waFloatBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="hidden fixed bottom-6 left-4 sm:left-6 z-30 h-12 pl-3.5 pr-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 shadow-lg shadow-black/40 items-center gap-2 text-sm font-bold transition-colors"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
 
   <!-- ==================== FLOATING SCROLL-TO-TOP BUTTON ==================== -->
   <button
     type="button"
     id="scrollTopBtn"
     aria-label="Scroll to top"
-    class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-[#24262B] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer"
+    class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-bgm-elev hover:bg-bgm-gold text-bgm-text2 hover:text-bgm-onaccent border border-bgm-border shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
@@ -980,12 +1255,12 @@
 
   <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
   <div id="productModal" role="dialog" aria-modal="true" aria-label="Product details" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative max-h-[92vh] flex flex-col">
+    <div class="bg-bgm-card border border-bgm-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative max-h-[92vh] flex flex-col">
       <button
         type="button"
         id="closeProductModalBtn"
         aria-label="Close modal"
-        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#121316]/85 hover:bg-[#D8BA68] text-gray-300 hover:text-[#121316] border border-[#2C2E33] flex items-center justify-center transition-colors cursor-pointer"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-bgm-bg/85 hover:bg-bgm-gold text-bgm-text2 hover:text-bgm-onaccent border border-bgm-border flex items-center justify-center transition-colors cursor-pointer"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -998,19 +1273,19 @@
 
   <!-- ==================== WISHLIST SLIDE-OVER DRAWER ==================== -->
   <div id="wishlistModal" role="dialog" aria-modal="true" aria-label="Saved wishlist" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border-l border-[#2C2E33] w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="px-6 py-4 border-b border-[#2C2E33] flex items-center justify-between bg-[#16171B]">
+    <div class="bg-bgm-card border-l border-bgm-border w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-bgm-border flex items-center justify-between bg-bgm-surface">
         <div class="flex items-center gap-2.5">
-          <svg class="w-5 h-5 text-[#D8BA68]" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 text-bgm-gold" fill="currentColor" viewBox="0 0 24 24">
             <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
           </svg>
-          <h2 class="text-base font-bold text-white">Saved Wishlist</h2>
+          <h2 class="text-base font-bold text-bgm-text">Saved Wishlist</h2>
         </div>
         <button
           type="button"
           id="closeWishlistModalBtn"
           aria-label="Close wishlist"
-          class="w-8 h-8 rounded-full bg-[#24262B] hover:bg-[#D8BA68] text-gray-300 hover:text-[#121316] flex items-center justify-center transition-colors cursor-pointer"
+          class="w-8 h-8 rounded-full bg-bgm-elev hover:bg-bgm-gold text-bgm-text2 hover:text-bgm-onaccent flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1024,13 +1299,13 @@
 
   <!-- ==================== CONFIRMATION MODAL ==================== -->
   <div id="confirmDeleteModal" role="dialog" aria-modal="true" aria-label="Confirm delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#1C1D21] border border-[#2C2E33] rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-modal">
-      <h3 class="text-lg font-bold text-white mb-2">Delete Product?</h3>
-      <p id="confirmDeleteText" class="text-sm text-[#9CA3AF] mb-6">
+    <div class="bg-bgm-card border border-bgm-border rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-modal">
+      <h3 class="text-lg font-bold text-bgm-text mb-2">Delete Product?</h3>
+      <p id="confirmDeleteText" class="text-sm text-bgm-muted mb-6">
         This will permanently remove the product from the live BGM catalog.
       </p>
       <div class="flex items-center justify-end gap-3">
-        <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-full border border-[#2C2E33] text-gray-300 hover:text-white text-xs font-semibold cursor-pointer">
+        <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-full border border-bgm-border text-bgm-text2 hover:text-bgm-text text-xs font-semibold cursor-pointer">
           Cancel
         </button>
         <button type="button" id="confirmDeleteBtn" class="px-5 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold cursor-pointer">
@@ -1079,8 +1354,8 @@
     const CLOUDINARY_CLOUD_NAME = "wmvhlipd";
     const CLOUDINARY_UPLOAD_PRESET = "beyond_gentlemen";
 
-    // WhatsApp number with country code, digits only. Example: "923001234567"
-    // Leave empty to keep the "Coming Soon" button.
+    // Default WhatsApp number (digits only, with country code). You do NOT need to edit this:
+    // set it from Admin Panel > Store Settings instead.
     const WHATSAPP_NUMBER = "";
 
     const PAGE_SIZE = 20;          // products shown per "Load More"
@@ -1293,9 +1568,413 @@
     const saveProductBtn = document.getElementById("saveProductBtn");
 
     // ==================== SEO HELPERS ====================
-    const DEFAULT_TITLE = document.title;
-    const DEFAULT_DESC = document.querySelector('meta[name="description"]')?.content || "";
+    let DEFAULT_TITLE = document.title;
+    let DEFAULT_DESC = document.querySelector('meta[name="description"]')?.content || "";
     const DEFAULT_OG_IMAGE = document.querySelector('meta[property="og:image"]')?.content || "";
+    const INITIAL_TITLE = DEFAULT_TITLE;
+    const INITIAL_DESC = DEFAULT_DESC;
+    const INITIAL_FAVICON = document.querySelector('link[rel="icon"]')?.getAttribute("href") || "";
+    const INITIAL_FOOTER_TEXT = document.getElementById("footerDesc")?.textContent.trim().replace(/\s+/g, " ") || "";
+
+    // ==================== STORE SETTINGS (editable from Admin > Store Settings) ====================
+    const DEFAULT_SITE = {
+      name: "BGM",
+      tagline: "BEYOND GENTLEMEN",
+      logoUrl: "",
+      footerText: INITIAL_FOOTER_TEXT,
+      whatsapp: WHATSAPP_NUMBER,
+      waGreeting: "Assalam-o-Alaikum, I would like to inquire about this item:",
+      waFloat: true,
+      orderNote: "",
+      announcement: "",
+      instagram: "",
+      facebook: "",
+      tiktok: "",
+      seoTitle: INITIAL_TITLE,
+      seoDesc: INITIAL_DESC,
+      themeMode: "dark",
+      themeAccent: "#D8BA68",
+      themeToggle: false
+    };
+
+    const THEME_PRESETS = [
+      ["Gold", "#D8BA68"],
+      ["Silver", "#C0C6D0"],
+      ["Rose Gold", "#D69A8C"],
+      ["Emerald", "#34BE82"],
+      ["Royal Blue", "#6096F0"],
+      ["Crimson", "#E1505A"],
+      ["Purple", "#A78BFA"]
+    ];
+    let themeDraft = { mode: "dark", accent: "#D8BA68" };
+
+    function currentThemeMode() {
+      let visitorMode = null;
+      try {
+        visitorMode = localStorage.getItem("bgm_mode");
+      } catch {
+        /* storage may be blocked */
+      }
+      return site.themeToggle && (visitorMode === "light" || visitorMode === "dark") ? visitorMode : site.themeMode || "dark";
+    }
+
+    let site = { ...DEFAULT_SITE };
+    try {
+      const cachedSite = JSON.parse(localStorage.getItem("bgm_site"));
+      if (cachedSite && typeof cachedSite === "object") site = { ...DEFAULT_SITE, ...cachedSite };
+    } catch {
+      /* storage may be blocked */
+    }
+
+    let pendingLogoFile = null;
+    let pendingLogoRemove = false;
+    let settingsDirty = false;
+
+    function siteBrandFull() {
+      const n = (site.name || "").trim();
+      const t = (site.tagline || "").trim().toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+      return t ? `${n} — ${t}` : n;
+    }
+
+    function safeHttpUrl(value) {
+      try {
+        const u = new URL(value);
+        return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function applySiteSettings() {
+      const name = (site.name || "").trim() || DEFAULT_SITE.name;
+      const tagline = (site.tagline || "").trim();
+
+      // Header + footer text
+      document.getElementById("brandName").textContent = name;
+      const tagEl = document.getElementById("brandTagline");
+      tagEl.textContent = tagline;
+      tagEl.classList.toggle("hidden", !tagline);
+      document.getElementById("brandHomeBtn").setAttribute("aria-label", `${siteBrandFull()} home`);
+      document.getElementById("footerBrandName").textContent = name;
+      document.getElementById("footerBrandTagline").textContent = tagline;
+      document.getElementById("footerCopyName").textContent = tagline ? `${name} ${tagline.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}` : name;
+      document.getElementById("footerDesc").textContent = (site.footerText || "").trim() || DEFAULT_SITE.footerText;
+
+      // Logo image (header + browser-tab icon)
+      const logoImg = document.getElementById("brandLogoImg");
+      const logoSvg = document.getElementById("brandLogoSvg");
+      const iconLink = document.querySelector('link[rel="icon"]');
+      if (site.logoUrl) {
+        logoImg.src = optimizeCloudinaryUrl(site.logoUrl, IMG_THUMB);
+        logoImg.alt = `${name} logo`;
+        logoImg.classList.remove("hidden");
+        logoSvg.classList.add("hidden");
+        if (iconLink) iconLink.href = optimizeCloudinaryUrl(site.logoUrl, 64);
+      } else {
+        logoImg.classList.add("hidden");
+        logoImg.removeAttribute("src");
+        logoSvg.classList.remove("hidden");
+        if (iconLink && INITIAL_FAVICON) iconLink.href = INITIAL_FAVICON;
+      }
+
+      // Announcement bar
+      const bar = document.getElementById("announceBar");
+      const ann = (site.announcement || "").trim();
+      bar.textContent = ann;
+      bar.classList.toggle("hidden", !ann);
+
+      // Social links
+      const socials = [
+        ["Instagram", safeHttpUrl(site.instagram)],
+        ["Facebook", safeHttpUrl(site.facebook)],
+        ["TikTok", safeHttpUrl(site.tiktok)]
+      ].filter(([, url]) => url);
+      const socialsEl = document.getElementById("footerSocials");
+      socialsEl.innerHTML = socials
+        .map(
+          ([label, url]) =>
+            `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer me" class="px-3.5 py-1.5 rounded-full border border-bgm-border text-xs text-bgm-text2 hover:text-bgm-gold hover:border-bgm-gold transition-colors">${label}</a>`
+        )
+        .join("");
+      socialsEl.classList.toggle("hidden", socials.length === 0);
+      socialsEl.classList.toggle("flex", socials.length > 0);
+
+      // Floating WhatsApp button
+      const waNumber = (site.whatsapp || "").replace(/\D/g, "");
+      const waBtn = document.getElementById("waFloatBtn");
+      const showWa = Boolean(waNumber) && site.waFloat !== false;
+      waBtn.classList.toggle("hidden", !showWa);
+      waBtn.classList.toggle("flex", showWa);
+      if (waNumber) {
+        const hello = (site.waGreeting || DEFAULT_SITE.waGreeting).trim();
+        waBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(hello)}`;
+      }
+
+      // Theme (dark / light + accent colour)
+      if (typeof window.__applyTheme === "function") {
+        window.__applyTheme(currentThemeMode(), site.themeAccent);
+      }
+      document.getElementById("themeToggleBtn").classList.toggle("hidden", !site.themeToggle);
+
+      // Google title/description + structured data
+      DEFAULT_TITLE = (site.seoTitle || "").trim() || INITIAL_TITLE;
+      DEFAULT_DESC = (site.seoDesc || "").trim() || INITIAL_DESC;
+      setMetaContent('meta[property="og:site_name"]', siteBrandFull());
+      const storeLd = document.getElementById("storeJsonLd");
+      if (storeLd) {
+        try {
+          const ld = JSON.parse(storeLd.textContent);
+          ld.name = siteBrandFull();
+          ld.url = pageBaseUrl();
+          if (site.logoUrl) ld.logo = site.logoUrl;
+          else delete ld.logo;
+          if (socials.length) ld.sameAs = socials.map(([, url]) => url);
+          else delete ld.sameAs;
+          if (waNumber) ld.telephone = `+${waNumber}`;
+          else delete ld.telephone;
+          storeLd.textContent = JSON.stringify(ld);
+        } catch {
+          /* keep existing */
+        }
+      }
+      if (activeModalProductId) {
+        openProductModal(activeModalProductId, activeModalImageIndex);
+      } else {
+        resetSEO();
+      }
+    }
+
+    function populateSettingsForm() {
+      const set = (id, v) => { document.getElementById(id).value = v ?? ""; };
+      set("setSiteName", site.name);
+      set("setTagline", site.tagline);
+      set("setFooterText", site.footerText);
+      set("setWhatsapp", site.whatsapp);
+      set("setWaGreeting", site.waGreeting);
+      set("setOrderNote", site.orderNote);
+      set("setAnnouncement", site.announcement);
+      set("setInstagram", site.instagram);
+      set("setFacebook", site.facebook);
+      set("setTiktok", site.tiktok);
+      set("setSeoTitle", site.seoTitle);
+      set("setSeoDesc", site.seoDesc);
+      document.getElementById("setWaFloat").checked = site.waFloat !== false;
+      document.getElementById("setThemeToggle").checked = Boolean(site.themeToggle);
+      themeDraft = { mode: site.themeMode === "light" ? "light" : "dark", accent: site.themeAccent || "#D8BA68" };
+      renderThemeControls();
+      pendingLogoFile = null;
+      pendingLogoRemove = false;
+      document.getElementById("setLogoFile").value = "";
+      renderLogoPreview(site.logoUrl ? optimizeCloudinaryUrl(site.logoUrl, IMG_THUMB) : "");
+    }
+
+    function renderThemeControls() {
+      document.querySelectorAll(".theme-mode-btn").forEach((btn) => {
+        const active = btn.dataset.themeMode === themeDraft.mode;
+        btn.className = `theme-mode-btn flex-1 sm:flex-none sm:w-40 px-4 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-colors ${
+          active
+            ? "bg-bgm-gold text-bgm-onaccent border-bgm-gold"
+            : "bg-bgm-bg text-bgm-text2 border-bgm-border hover:border-bgm-gold/60"
+        }`;
+      });
+      const sw = document.getElementById("themeSwatches");
+      sw.innerHTML = THEME_PRESETS.map(([label, hex]) => {
+        const active = hex.toLowerCase() === String(themeDraft.accent).toLowerCase();
+        return `<button type="button" data-accent="${hex}" title="${label}" aria-label="${label}" class="w-9 h-9 rounded-full border-2 cursor-pointer transition-transform hover:scale-110 ${
+          active ? "border-bgm-text ring-2 ring-bgm-gold/40" : "border-bgm-border"
+        }" style="background:${hex}"></button>`;
+      }).join("");
+      sw.querySelectorAll("button").forEach((b) =>
+        b.addEventListener("click", () => {
+          themeDraft.accent = b.dataset.accent;
+          previewThemeDraft();
+        })
+      );
+      document.getElementById("setThemeAccent").value = themeDraft.accent;
+    }
+
+    function previewThemeDraft() {
+      settingsDirty = true;
+      if (typeof window.__applyTheme === "function") window.__applyTheme(themeDraft.mode, themeDraft.accent);
+      renderThemeControls();
+    }
+
+    document.querySelectorAll(".theme-mode-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        themeDraft.mode = btn.dataset.themeMode;
+        previewThemeDraft();
+      })
+    );
+    document.getElementById("setThemeAccent").addEventListener("input", (e) => {
+      themeDraft.accent = e.target.value;
+      previewThemeDraft();
+    });
+
+    // Optional light / dark switch for visitors (only visible when enabled in settings)
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const next = (document.documentElement.getAttribute("data-mode") || "dark") === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("bgm_mode", next);
+      } catch {
+        /* storage may be blocked */
+      }
+      window.__applyTheme(next, site.themeAccent);
+    });
+
+    function renderLogoPreview(src) {
+      const img = document.getElementById("setLogoPreview");
+      const ph = document.getElementById("setLogoPlaceholder");
+      const rm = document.getElementById("removeLogoBtn");
+      if (src) {
+        img.src = src;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+        rm.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+        rm.classList.add("hidden");
+      }
+    }
+
+    function showSettingsMessage(msg, isError = false) {
+      const el = document.getElementById("settingsMessage");
+      el.textContent = msg;
+      el.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium ${
+        isError
+          ? "bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300"
+          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+      }`;
+    }
+
+    const settingsForm = document.getElementById("settingsForm");
+    settingsForm.addEventListener("input", () => { settingsDirty = true; });
+
+    document.getElementById("setLogoFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingLogoFile = file;
+      pendingLogoRemove = false;
+      settingsDirty = true;
+      renderLogoPreview(URL.createObjectURL(file));
+    });
+
+    document.getElementById("removeLogoBtn").addEventListener("click", () => {
+      pendingLogoFile = null;
+      pendingLogoRemove = true;
+      settingsDirty = true;
+      document.getElementById("setLogoFile").value = "";
+      renderLogoPreview("");
+    });
+
+    function normalizeWhatsapp(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      // Pakistani local format 03001234567 -> 923001234567
+      if (/^03\d{9}$/.test(digits)) digits = "92" + digits.slice(1);
+      return digits;
+    }
+
+    function normalizeSocialUrl(raw) {
+      const v = String(raw || "").trim();
+      if (!v) return "";
+      return safeHttpUrl(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+    }
+
+    settingsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const wa = normalizeWhatsapp(document.getElementById("setWhatsapp").value);
+      if (wa && (wa.length < 10 || wa.length > 15)) {
+        showSettingsMessage("WhatsApp number galat lag raha hai. Country code ke sath likhein, jaise 923001234567.", true);
+        return;
+      }
+
+      const socialFields = { instagram: "setInstagram", facebook: "setFacebook", tiktok: "setTiktok" };
+      const socialValues = {};
+      for (const [key, id] of Object.entries(socialFields)) {
+        const raw = document.getElementById(id).value.trim();
+        const cleaned = normalizeSocialUrl(raw);
+        if (raw && !cleaned) {
+          showSettingsMessage(`${key[0].toUpperCase() + key.slice(1)} ka link sahi nahi hai.`, true);
+          return;
+        }
+        socialValues[key] = cleaned;
+      }
+
+      const btn = document.getElementById("saveSettingsBtn");
+      btn.disabled = true;
+      btn.textContent = pendingLogoFile ? "Optimizing & uploading logo..." : "Saving...";
+
+      try {
+        let logoUrl = site.logoUrl || "";
+        if (pendingLogoRemove) logoUrl = "";
+        if (pendingLogoFile) {
+          const compressedLogo = await compressImageFile(pendingLogoFile, {
+            maxDimension: 400,
+            quality: 0.92,
+            keepTransparency: true
+          });
+          logoUrl = await uploadImageToCloudinary(compressedLogo);
+        }
+
+        const next = {
+          name: document.getElementById("setSiteName").value.trim() || DEFAULT_SITE.name,
+          tagline: document.getElementById("setTagline").value.trim(),
+          logoUrl,
+          footerText: document.getElementById("setFooterText").value.trim(),
+          whatsapp: wa,
+          waGreeting: document.getElementById("setWaGreeting").value.trim() || DEFAULT_SITE.waGreeting,
+          waFloat: document.getElementById("setWaFloat").checked,
+          orderNote: document.getElementById("setOrderNote").value.trim(),
+          announcement: document.getElementById("setAnnouncement").value.trim(),
+          ...socialValues,
+          seoTitle: document.getElementById("setSeoTitle").value.trim() || INITIAL_TITLE,
+          seoDesc: document.getElementById("setSeoDesc").value.trim() || INITIAL_DESC,
+          themeMode: themeDraft.mode,
+          themeAccent: themeDraft.accent,
+          themeToggle: document.getElementById("setThemeToggle").checked
+        };
+
+        await setDoc(
+          storefrontSettingsRef,
+          { site: next, updatedBy: currentUser.email, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+
+        settingsDirty = false;
+        pendingLogoFile = null;
+        pendingLogoRemove = false;
+        document.getElementById("setLogoFile").value = "";
+        document.getElementById("setWhatsapp").value = wa;
+        showSettingsMessage("Settings save ho gayin. Website par abhi live hain!");
+        showToast("Store settings updated live!", "success");
+      } catch (err) {
+        console.error("Settings save error:", err);
+        showSettingsMessage(err.message || "Settings save nahi ho sakin.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Settings to Live Store";
+      }
+    });
+
+    document.getElementById("resetSettingsBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      if (!window.confirm("Saari store settings (logo, naam, WhatsApp number, links, SEO) default par wapas ho jayengi. Pakka?")) return;
+      try {
+        await setDoc(
+          storefrontSettingsRef,
+          { site: { ...DEFAULT_SITE }, updatedBy: currentUser.email, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        settingsDirty = false;
+        showSettingsMessage("Settings default par wapas aa gayin.");
+      } catch (err) {
+        showSettingsMessage(err.message || "Reset nahi ho saka.", true);
+      }
+    });
 
     function pageBaseUrl() {
       return `${window.location.origin}${window.location.pathname}`;
@@ -1340,7 +2019,7 @@
       const { salePrice } = getPriceDetails(product);
       const images = getProductImages(product);
       const desc = (product.description || `${product.name} — ${product.category} by BGM Beyond Gentlemen`).slice(0, 155);
-      const title = `${product.name} | BGM — Beyond Gentlemen`;
+      const title = `${product.name} | ${siteBrandFull()}`;
       const ogImage = optimizeCloudinaryUrl(images[0] || DEFAULT_OG_IMAGE, 1200);
 
       document.title = title;
@@ -1464,8 +2143,10 @@
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, w, h);
+        if (!options.keepTransparency) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+        }
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(bitmap, 0, 0, w, h);
@@ -1564,12 +2245,12 @@
 
     function getStockBadgeStyle(status) {
       if (status === "Limited Stock") {
-        return "bg-[#A8432E]/25 text-[#F97316] border border-[#F97316]/30";
+        return "bg-orange-100 text-orange-700 border border-orange-300 dark:bg-[#A8432E]/25 dark:text-[#F97316] dark:border-[#F97316]/30";
       }
       if (status === "Out of Stock") {
-        return "bg-[#7F1D1D]/40 text-[#FCA5A5] border border-red-500/30";
+        return "bg-red-100 text-red-700 border border-red-300 dark:bg-[#7F1D1D]/40 dark:text-[#FCA5A5] dark:border-red-500/30";
       }
-      return "bg-[#1E6F43]/30 text-[#22C55E] border border-[#22C55E]/30";
+      return "bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-[#1E6F43]/30 dark:text-[#22C55E] dark:border-[#22C55E]/30";
     }
 
     function showToast(message, variant = "gold") {
@@ -1580,7 +2261,7 @@
           ? "bg-emerald-600 text-white"
           : variant === "error"
           ? "bg-red-600 text-white"
-          : "bg-[#D8BA68] text-[#121316]";
+          : "bg-bgm-gold text-bgm-onaccent";
       toast.className = `${classes} px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0`;
       toast.textContent = message;
       container.appendChild(toast);
@@ -1599,8 +2280,8 @@
       formMessage.textContent = msg;
       formMessage.className = `rounded-xl px-3.5 py-2.5 text-xs font-medium ${
         isError
-          ? "bg-red-500/10 border border-red-500/30 text-red-300"
-          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+          ? "bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300"
+          : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
       }`;
       formMessage.classList.remove("hidden");
     }
@@ -1611,14 +2292,14 @@
       const priceText = isOnSale
         ? `${formatPKR(salePrice)} PKR (Sale - ${discountPercent}% OFF, Real Price: ${formatPKR(realPrice)} PKR)`
         : `${formatPKR(salePrice)} PKR`;
+      const greeting = (site.waGreeting || DEFAULT_SITE.waGreeting).trim();
       const text =
-        `Assalam-o-Alaikum BGM — Beyond Gentlemen,\n` +
-        `I would like to inquire about this item:\n\n` +
+        `${greeting}\n\n` +
         `*Product:* ${product.name}\n` +
         `*Category:* ${product.category}\n` +
         `*Price:* ${priceText}\n` +
         `*Link:* ${productLink}`;
-      const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+      const cleanNumber = (site.whatsapp || "").replace(/[^0-9]/g, "");
       return cleanNumber
         ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`
         : "";
@@ -1675,8 +2356,8 @@
               data-category="${escapeHtml(cat)}"
               class="cat-btn px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? "bg-white text-[#121316] border border-white shadow-sm"
-                  : "bg-[#1C1D21] text-gray-200 border border-[#2C2E33] hover:border-[#D8BA68]/60"
+                  ? "bg-bgm-text text-bgm-bg border border-bgm-text shadow-sm"
+                  : "bg-bgm-card text-bgm-text2 border border-bgm-border hover:border-bgm-gold/60"
               }"
             >
               ${escapeHtml(cat)}
@@ -1720,15 +2401,15 @@
         .map((cat) => {
           const itemCount = allProducts.filter((p) => p.category === cat).length;
           return `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33]">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-bgm-bg border border-bgm-border">
               <div>
-                <p class="text-sm font-semibold text-white">${escapeHtml(cat)}</p>
-                <p class="text-xs text-[#9CA3AF]">${itemCount} ${itemCount === 1 ? "product" : "products"} assigned</p>
+                <p class="text-sm font-semibold text-bgm-text">${escapeHtml(cat)}</p>
+                <p class="text-xs text-bgm-muted">${itemCount} ${itemCount === 1 ? "product" : "products"} assigned</p>
               </div>
               <button
                 type="button"
                 data-delete-cat="${escapeHtml(cat)}"
-                class="del-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+                class="del-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-500/10 hover:bg-red-500/25 text-red-600 dark:text-red-300 border border-red-500/20 transition-colors cursor-pointer"
               >
                 Delete
               </button>
@@ -1800,7 +2481,7 @@
 
     // ==================== HERO SLIDER & ADMIN SLIDER MANAGER ====================
     const DOT_ACTIVE =
-      "hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer w-6 sm:w-7 bg-[#D8BA68]";
+      "hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer w-6 sm:w-7 bg-bgm-gold";
     const DOT_INACTIVE =
       "hero-dot-btn h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer w-1.5 sm:w-2 bg-white/40 hover:bg-white/70";
 
@@ -1828,9 +2509,9 @@
               onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://placehold.co/1400x500/1C1D21/D8BA68?text=BGM+Beyond+Gentlemen';"
               class="w-full h-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#121316]/95 via-[#121316]/65 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent"></div>
             <div class="relative z-10 h-full max-w-2xl px-5 sm:px-14 flex flex-col justify-center">
-              <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8BA68] mb-1.5 sm:mb-2">
+              <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-bgm-gold mb-1.5 sm:mb-2">
                 ${escapeHtml(slide.tag || "BGM Collection")}
               </span>
               <h2 class="text-xl sm:text-4xl font-bold text-white leading-tight mb-2 sm:mb-2.5">
@@ -1843,7 +2524,7 @@
                 <button
                   type="button"
                   data-slide-cat="${escapeHtml(slide.category || "All")}"
-                  class="slide-cta-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#D8BA68] hover:bg-[#E8CD82] text-[#121316] text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-lg shadow-[#D8BA68]/15"
+                  class="slide-cta-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-bgm-gold hover:bg-bgm-goldLight text-bgm-onaccent text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-lg shadow-bgm-gold/15"
                 >
                   ${escapeHtml(slide.ctaLabel || "Explore Collection")}
                 </button>
@@ -1937,21 +2618,21 @@
       container.innerHTML = heroSlides
         .map(
           (slide, idx) => `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-bgm-bg border border-bgm-border">
             <div class="flex items-center gap-3.5 min-w-0">
               <img
                 src="${escapeHtml(optimizeCloudinaryUrl(slide.image, IMG_THUMB))}"
                 alt="${escapeHtml(slide.title)}"
                 loading="lazy"
                 onerror="this.onerror=null;this.src='https://placehold.co/200x120/1C1D21/D8BA68?text=Slide';"
-                class="w-24 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
+                class="w-24 h-14 rounded-lg object-cover shrink-0 bg-bgm-card border border-bgm-border"
               />
               <div class="min-w-0">
-                <span class="text-[10px] uppercase tracking-widest text-[#D8BA68] font-semibold">
+                <span class="text-[10px] uppercase tracking-widest text-bgm-gold font-semibold">
                   Slide ${idx + 1} &bull; ${escapeHtml(slide.category || "All")}
                 </span>
-                <p class="text-sm font-semibold text-white truncate">${escapeHtml(slide.title)}</p>
-                <p class="text-xs text-[#9CA3AF] truncate">${escapeHtml(slide.subtitle || "")}</p>
+                <p class="text-sm font-semibold text-bgm-text truncate">${escapeHtml(slide.title)}</p>
+                <p class="text-xs text-bgm-muted truncate">${escapeHtml(slide.subtitle || "")}</p>
               </div>
             </div>
 
@@ -1959,14 +2640,14 @@
               <button
                 type="button"
                 data-edit-slide="${idx}"
-                class="edit-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C1D21] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] transition-colors cursor-pointer"
+                class="edit-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-bgm-card hover:bg-bgm-gold text-bgm-text2 hover:text-bgm-onaccent border border-bgm-border transition-colors cursor-pointer"
               >
                 Change Photo / Edit
               </button>
               <button
                 type="button"
                 data-del-slide="${idx}"
-                class="del-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+                class="del-slide-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-600 dark:text-red-300 border border-red-500/20 transition-colors cursor-pointer"
               >
                 Delete
               </button>
@@ -2141,8 +2822,8 @@
         document.querySelectorAll(".admin-tab-btn").forEach((b) => {
           b.className =
             b.dataset.adminTab === tab
-              ? "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#D8BA68] text-[#121316] transition-colors cursor-pointer whitespace-nowrap"
-              : "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1D21] text-gray-300 border border-[#2C2E33] hover:border-[#D8BA68]/50 transition-colors cursor-pointer whitespace-nowrap";
+              ? "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-gold text-bgm-onaccent transition-colors cursor-pointer whitespace-nowrap"
+              : "admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-bgm-card text-bgm-text2 border border-bgm-border hover:border-bgm-gold/50 transition-colors cursor-pointer whitespace-nowrap";
         });
 
         document.getElementById("adminTabProducts").classList.toggle("hidden", tab !== "products");
@@ -2150,6 +2831,7 @@
         document.getElementById("adminTabCategories").classList.toggle("grid", tab === "categories");
         document.getElementById("adminTabSlider").classList.toggle("hidden", tab !== "slider");
         document.getElementById("adminTabSlider").classList.toggle("grid", tab === "slider");
+        document.getElementById("adminTabSettings").classList.toggle("hidden", tab !== "settings");
       });
     });
 
@@ -2229,8 +2911,8 @@
       if (savedProducts.length === 0) {
         container.innerHTML = `
           <div class="text-center py-16">
-            <p class="text-sm text-[#9CA3AF] mb-4">Your saved wishlist is currently empty.</p>
-            <button type="button" id="emptyWishlistExploreBtn" class="px-5 py-2.5 rounded-full bg-[#D8BA68] text-[#121316] text-xs font-semibold hover:bg-[#E8CD82] cursor-pointer">
+            <p class="text-sm text-bgm-muted mb-4">Your saved wishlist is currently empty.</p>
+            <button type="button" id="emptyWishlistExploreBtn" class="px-5 py-2.5 rounded-full bg-bgm-gold text-bgm-onaccent text-xs font-semibold hover:bg-bgm-goldLight cursor-pointer">
               Explore Collection
             </button>
           </div>
@@ -2244,19 +2926,19 @@
           const cover = getProductImages(item)[0] || "";
           const { salePrice, realPrice, isOnSale } = getPriceDetails(item);
           return `
-            <div class="flex items-center gap-3.5 bg-[#121316] border border-[#2C2E33] p-3 rounded-xl">
+            <div class="flex items-center gap-3.5 bg-bgm-bg border border-bgm-border p-3 rounded-xl">
               <img
                 src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_THUMB))}"
                 alt="${escapeHtml(item.name)}"
                 loading="lazy"
                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/1C1D21/D8BA68?text=BGM';"
-                class="w-16 h-16 rounded-lg object-cover bg-[#1C1D21] shrink-0"
+                class="w-16 h-16 rounded-lg object-cover bg-bgm-card shrink-0"
               />
               <div class="flex-1 min-w-0">
-                <p class="text-[11px] text-[#9CA3AF] uppercase">${escapeHtml(item.category)}</p>
-                <h4 class="text-sm font-semibold text-white truncate">${escapeHtml(item.name)}</h4>
+                <p class="text-[11px] text-bgm-muted uppercase">${escapeHtml(item.category)}</p>
+                <h4 class="text-sm font-semibold text-bgm-text truncate">${escapeHtml(item.name)}</h4>
                 <div class="flex items-center gap-2 mt-0.5">
-                  <span class="text-xs font-bold text-[#D8BA68]">${formatPKR(salePrice)} PKR</span>
+                  <span class="text-xs font-bold text-bgm-gold">${formatPKR(salePrice)} PKR</span>
                   ${
                     isOnSale
                       ? `<span class="text-[11px] text-gray-500 line-through">${formatPKR(realPrice)}</span>`
@@ -2268,14 +2950,14 @@
                 <button
                   type="button"
                   data-view-wish="${item.id}"
-                  class="px-3 py-1 rounded-full bg-[#D8BA68] text-[#121316] text-[11px] font-semibold hover:bg-[#E8CD82] cursor-pointer"
+                  class="px-3 py-1 rounded-full bg-bgm-gold text-bgm-onaccent text-[11px] font-semibold hover:bg-bgm-goldLight cursor-pointer"
                 >
                   Details
                 </button>
                 <button
                   type="button"
                   data-rem-wish="${item.id}"
-                  class="px-3 py-1 rounded-full border border-[#2C2E33] text-gray-400 hover:text-white text-[11px] cursor-pointer"
+                  class="px-3 py-1 rounded-full border border-bgm-border text-bgm-muted hover:text-bgm-text text-[11px] cursor-pointer"
                 >
                   Remove
                 </button>
@@ -2422,9 +3104,9 @@
           const eager = index < 4; // first row loads immediately, rest are lazy
 
           return `
-            <article class="bgm-card group bg-[#1C1D21] border border-[#2C2E33] hover:border-[#D8BA68]/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 min-w-0">
+            <article class="bgm-card group bg-bgm-card border border-bgm-border hover:border-bgm-gold/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 min-w-0">
               <div>
-                <div class="relative aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#121316] mb-2.5 sm:mb-3.5">
+                <div class="relative aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-bgm-bg mb-2.5 sm:mb-3.5">
                   <img
                     src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_CARD))}"
                     ${srcset ? `srcset="${escapeHtml(srcset)}" sizes="${GRID_SIZES}"` : ""}
@@ -2447,14 +3129,14 @@
                     }
                     ${
                       product.featured
-                        ? `<span class="px-1.5 sm:px-2 py-0.5 rounded bg-[#D8BA68] text-[#121316] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow">Featured</span>`
+                        ? `<span class="px-1.5 sm:px-2 py-0.5 rounded bg-bgm-gold text-bgm-onaccent text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow">Featured</span>`
                         : ""
                     }
                   </div>
 
                   ${
                     images.length > 1
-                      ? `<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-[#121316]/85 border border-white/10 text-[9px] font-semibold text-[#D8BA68]">${images.length} Photos</span>`
+                      ? `<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 border border-white/10 text-[9px] font-semibold text-bgm-goldLight">${images.length} Photos</span>`
                       : ""
                   }
                   <button
@@ -2462,8 +3144,8 @@
                     data-wish-id="${product.id}"
                     aria-label="Toggle Wishlist"
                     title="${isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}"
-                    class="wish-toggle-btn absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#121316]/75 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer ${
-                      isWishlisted ? "text-[#D8BA68]" : "text-gray-300 hover:text-[#D8BA68]"
+                    class="wish-toggle-btn absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/55 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer ${
+                      isWishlisted ? "text-bgm-goldLight" : "text-gray-200 hover:text-bgm-goldLight"
                     }"
                   >
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2472,13 +3154,13 @@
                   </button>
                 </div>
 
-                <p class="text-[10px] sm:text-[11px] font-medium text-[#9CA3AF] tracking-wider uppercase mb-0.5 sm:mb-1 truncate">
+                <p class="text-[10px] sm:text-[11px] font-medium text-bgm-muted tracking-wider uppercase mb-0.5 sm:mb-1 truncate">
                   BGM &bull; ${escapeHtml(product.category || "")}
                 </p>
 
                 <h3
                   data-open-id="${product.id}"
-                  class="open-product-trigger text-[13px] sm:text-[15px] font-semibold text-white leading-snug mb-2 sm:mb-2.5 line-clamp-2 min-h-[36px] sm:min-h-[42px] group-hover:text-[#D8BA68] transition-colors cursor-pointer"
+                  class="open-product-trigger text-[13px] sm:text-[15px] font-semibold text-bgm-text leading-snug mb-2 sm:mb-2.5 line-clamp-2 min-h-[36px] sm:min-h-[42px] group-hover:text-bgm-gold transition-colors cursor-pointer"
                 >
                   ${escapeHtml(product.name)}
                 </h3>
@@ -2489,10 +3171,10 @@
                   <div class="flex flex-col">
                     ${
                       isOnSale
-                        ? `<span class="text-[10px] sm:text-[11px] text-[#9CA3AF] line-through leading-tight">${formatPKR(realPrice)}</span>`
+                        ? `<span class="text-[10px] sm:text-[11px] text-bgm-muted line-through leading-tight">${formatPKR(realPrice)}</span>`
                         : ""
                     }
-                    <span class="text-[13px] sm:text-[14px] font-bold ${isOnSale ? "text-[#D8BA68]" : "text-white"} tracking-tight">
+                    <span class="text-[13px] sm:text-[14px] font-bold ${isOnSale ? "text-bgm-gold" : "text-bgm-text"} tracking-tight">
                       ${formatPKR(salePrice)}
                     </span>
                   </div>
@@ -2504,7 +3186,7 @@
                 <button
                   type="button"
                   data-open-id="${product.id}"
-                  class="open-product-trigger w-full py-1.5 sm:py-2 px-3 rounded-lg bg-transparent hover:bg-[#D8BA68]/10 text-white hover:text-[#D8BA68] border border-[#3A3D45] hover:border-[#D8BA68] text-xs font-medium transition-all duration-200 cursor-pointer"
+                  class="open-product-trigger w-full py-1.5 sm:py-2 px-3 rounded-lg bg-transparent hover:bg-bgm-gold/10 text-bgm-text hover:text-bgm-gold border border-bgm-border2 hover:border-bgm-gold text-xs font-medium transition-all duration-200 cursor-pointer"
                 >
                   View Details
                 </button>
@@ -2608,6 +3290,11 @@
       const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(product);
       const waUrl = buildWhatsAppUrl(product);
       const shareableLink = productUrl(product.id);
+      const orderNoteText =
+        (site.orderNote || "").trim() ||
+        (waUrl
+          ? "Tap WhatsApp Inquiry to ask about price, availability or to place your order."
+          : "Online checkout is currently disabled while we showcase our latest collection. Direct WhatsApp ordering will be enabled soon.");
 
       const whatsappActionHtml = waUrl
         ? `
@@ -2615,7 +3302,7 @@
             href="${waUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 py-3 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#121316] font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15"
+            class="flex-1 py-3 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15"
           >
             <span>WhatsApp Inquiry</span>
           </a>
@@ -2625,7 +3312,7 @@
             type="button"
             disabled
             title="WhatsApp ordering will be enabled soon"
-            class="flex-1 py-3 px-5 rounded-full bg-[#24262B] text-[#9CA3AF] border border-[#3A3D45] font-semibold text-sm flex items-center justify-center gap-2 cursor-not-allowed opacity-85"
+            class="flex-1 py-3 px-5 rounded-full bg-bgm-elev text-bgm-muted border border-bgm-border2 font-semibold text-sm flex items-center justify-center gap-2 cursor-not-allowed opacity-85"
           >
             <span>WhatsApp Inquiry (Coming Soon)</span>
           </button>
@@ -2644,8 +3331,8 @@
                     aria-label="Show photo ${idx + 1}"
                     class="modal-thumb-btn w-16 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-all ${
                       idx === activeModalImageIndex
-                        ? "border-[#D8BA68] ring-2 ring-[#D8BA68]/30"
-                        : "border-[#2C2E33] opacity-70 hover:opacity-100"
+                        ? "border-bgm-gold ring-2 ring-bgm-gold/30"
+                        : "border-bgm-border opacity-70 hover:opacity-100"
                     }"
                   >
                     <img
@@ -2668,7 +3355,7 @@
       modalBody.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           <div>
-            <div class="relative aspect-square rounded-xl overflow-hidden bg-[#121316] border border-[#2C2E33]">
+            <div class="relative aspect-square rounded-xl overflow-hidden bg-bgm-bg border border-bgm-border">
               <img
                 src="${escapeHtml(optimizeCloudinaryUrl(currentImg, IMG_MODAL))}"
                 alt="${escapeHtml(product.name)}"
@@ -2688,9 +3375,9 @@
           <div class="flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-[#D8BA68]">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-bgm-gold">
                   BGM &bull;
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#121316] border border-[#2C2E33] text-gray-200 tracking-normal">
+                  <span class="px-2.5 py-0.5 rounded-full bg-bgm-bg border border-bgm-border text-bgm-text2 tracking-normal">
                     ${escapeHtml(product.category)}
                   </span>
                 </span>
@@ -2699,15 +3386,15 @@
                 </span>
               </div>
 
-              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3 pr-8">${escapeHtml(product.name)}</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-bgm-text leading-snug mb-3 pr-8">${escapeHtml(product.name)}</h2>
 
               <div class="flex flex-wrap items-baseline gap-3 mb-4">
-                <span class="text-xl sm:text-2xl font-bold text-[#D8BA68]">${formatPKR(salePrice)} PKR</span>
+                <span class="text-xl sm:text-2xl font-bold text-bgm-gold">${formatPKR(salePrice)} PKR</span>
                 ${
                   isOnSale
                     ? `
-                      <span class="text-sm sm:text-base text-[#9CA3AF] line-through">${formatPKR(realPrice)} PKR</span>
-                      <span class="px-2 py-0.5 rounded bg-rose-600/20 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+                      <span class="text-sm sm:text-base text-bgm-muted line-through">${formatPKR(realPrice)} PKR</span>
+                      <span class="px-2 py-0.5 rounded bg-rose-600/20 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-semibold">
                         Save ${formatPKR(realPrice - salePrice)}
                       </span>
                     `
@@ -2715,25 +3402,25 @@
                 }
               </div>
 
-              <p class="text-sm text-[#9CA3AF] leading-relaxed whitespace-pre-line mb-5">
+              <p class="text-sm text-bgm-muted leading-relaxed whitespace-pre-line mb-5">
                 ${escapeHtml(
                   product.description ||
                     "Crafted exclusively for the modern gentleman who appreciates timeless sophistication and superior durability."
                 )}
               </p>
 
-              <div class="bg-[#121316] border border-[#2C2E33] rounded-xl p-3.5 mb-5">
+              <div class="bg-bgm-bg border border-bgm-border rounded-xl p-3.5 mb-5">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="w-2 h-2 rounded-full bg-[#D8BA68]"></span>
-                  <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Catalog Display Mode</h4>
+                  <span class="w-2 h-2 rounded-full bg-bgm-gold"></span>
+                  <h4 class="text-xs font-semibold text-bgm-text uppercase tracking-wider">How to Order</h4>
                 </div>
-                <p class="text-xs text-[#9CA3AF] leading-relaxed">
-                  Online checkout is currently disabled while we showcase our latest collection. Direct WhatsApp ordering will be enabled soon.
+                <p class="text-xs text-bgm-muted leading-relaxed">
+                  ${escapeHtml(orderNoteText)}
                 </p>
               </div>
             </div>
 
-            <div class="space-y-3 pt-3 border-t border-[#2C2E33]">
+            <div class="space-y-3 pt-3 border-t border-bgm-border">
               <div class="flex items-center gap-2.5">
                 ${whatsappActionHtml}
 
@@ -2743,8 +3430,8 @@
                   title="${isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}"
                   class="px-4 h-11 rounded-full border transition-colors flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer ${
                     isWishlisted
-                      ? "bg-[#D8BA68]/15 border-[#D8BA68] text-[#D8BA68]"
-                      : "border-[#2C2E33] hover:border-[#D8BA68] text-gray-300 hover:text-[#D8BA68]"
+                      ? "bg-bgm-gold/15 border-bgm-gold text-bgm-gold"
+                      : "border-bgm-border hover:border-bgm-gold text-bgm-text2 hover:text-bgm-gold"
                   }"
                 >
                   <svg class="w-4 h-4" fill="${isWishlisted ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2757,7 +3444,7 @@
               <button
                 type="button"
                 id="modalCopyLinkBtn"
-                class="w-full py-2.5 px-4 rounded-full bg-[#121316] hover:bg-[#222429] text-gray-300 hover:text-[#D8BA68] border border-[#2C2E33] text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                class="w-full py-2.5 px-4 rounded-full bg-bgm-bg hover:bg-bgm-cardHover text-bgm-text2 hover:text-bgm-gold border border-bgm-border text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
@@ -2830,8 +3517,8 @@
           const previewSrc = item.type === "existing" ? optimizeCloudinaryUrl(item.url, IMG_THUMB) : item.url;
           return `
           <div class="relative w-16 h-16 rounded-lg overflow-hidden border ${
-            idx === 0 ? "border-[#D8BA68]" : "border-[#2C2E33]"
-          } bg-[#1C1D21] group">
+            idx === 0 ? "border-bgm-gold" : "border-bgm-border"
+          } bg-bgm-card group">
             <img
               src="${escapeHtml(previewSrc)}"
               alt="Preview ${idx + 1}"
@@ -2839,7 +3526,7 @@
             />
             ${
               idx === 0
-                ? `<span class="absolute bottom-0 inset-x-0 bg-[#D8BA68] text-[#121316] text-[9px] font-bold text-center leading-tight py-0.5">COVER</span>`
+                ? `<span class="absolute bottom-0 inset-x-0 bg-bgm-gold text-bgm-onaccent text-[9px] font-bold text-center leading-tight py-0.5">COVER</span>`
                 : ""
             }
             <button
@@ -3241,8 +3928,8 @@
 
       if (allProducts.length === 0) {
         adminProductList.innerHTML = `
-          <div class="rounded-xl bg-[#121316] border border-[#2C2E33] p-6 text-center">
-            <p class="text-sm text-[#9CA3AF] mb-2">Your Firestore catalog is currently empty.</p>
+          <div class="rounded-xl bg-bgm-bg border border-bgm-border p-6 text-center">
+            <p class="text-sm text-bgm-muted mb-2">Your Firestore catalog is currently empty.</p>
             <p class="text-xs text-gray-500">Use the form on the left or click "+ Load 4 Sample BGM Products" above.</p>
           </div>
         `;
@@ -3250,7 +3937,7 @@
       }
 
       if (filtered.length === 0) {
-        adminProductList.innerHTML = `<p class="text-sm text-[#9CA3AF] py-6 text-center">No inventory items match your filter.</p>`;
+        adminProductList.innerHTML = `<p class="text-sm text-bgm-muted py-6 text-center">No inventory items match your filter.</p>`;
         return;
       }
 
@@ -3263,32 +3950,32 @@
           const { salePrice, realPrice, isOnSale, discountPercent } = getPriceDetails(item);
 
           return `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#121316] border border-[#2C2E33] hover:border-[#D8BA68]/40 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-bgm-bg border border-bgm-border hover:border-bgm-gold/40 transition-colors">
               <div class="flex items-center gap-3 min-w-0">
                 <img
                   src="${escapeHtml(optimizeCloudinaryUrl(cover, IMG_THUMB))}"
                   alt="${escapeHtml(item.name)}"
                   loading="lazy"
                   onerror="this.onerror=null;this.src='https://placehold.co/120x120/1C1D21/D8BA68?text=BGM';"
-                  class="w-14 h-14 rounded-lg object-cover shrink-0 bg-[#1C1D21] border border-[#2C2E33]"
+                  class="w-14 h-14 rounded-lg object-cover shrink-0 bg-bgm-card border border-bgm-border"
                 />
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
-                    <p class="font-semibold text-sm text-white truncate">${escapeHtml(item.name)}</p>
+                    <p class="font-semibold text-sm text-bgm-text truncate">${escapeHtml(item.name)}</p>
                     ${
                       isOnSale
-                        ? `<span class="px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-300 text-[9px] font-bold uppercase shrink-0">-${discountPercent}%</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-600 dark:text-rose-300 text-[9px] font-bold uppercase shrink-0">-${discountPercent}%</span>`
                         : ""
                     }
                     ${
                       item.featured
-                        ? `<span class="px-1.5 py-0.5 rounded bg-[#D8BA68]/20 text-[#D8BA68] text-[9px] font-bold uppercase shrink-0">Featured</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded bg-bgm-gold/20 text-bgm-gold text-[9px] font-bold uppercase shrink-0">Featured</span>`
                         : ""
                     }
                   </div>
-                  <p class="text-xs text-[#9CA3AF] mt-0.5">
+                  <p class="text-xs text-bgm-muted mt-0.5">
                     ${escapeHtml(item.category)} &bull;
-                    <span class="text-[#D8BA68] font-semibold">${formatPKR(salePrice)} PKR</span>
+                    <span class="text-bgm-gold font-semibold">${formatPKR(salePrice)} PKR</span>
                     ${
                       isOnSale
                         ? ` <span class="line-through text-gray-500">${formatPKR(realPrice)}</span>`
@@ -3311,14 +3998,14 @@
                 <button
                   type="button"
                   data-edit="${item.id}"
-                  class="edit-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C1D21] hover:bg-[#D8BA68] text-gray-200 hover:text-[#121316] border border-[#2C2E33] transition-colors cursor-pointer"
+                  class="edit-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-bgm-card hover:bg-bgm-gold text-bgm-text2 hover:text-bgm-onaccent border border-bgm-border transition-colors cursor-pointer"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   data-del="${item.id}"
-                  class="del-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/20 transition-colors cursor-pointer"
+                  class="del-prod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/25 text-red-600 dark:text-red-300 border border-red-500/20 transition-colors cursor-pointer"
                 >
                   Delete
                 </button>
@@ -3351,7 +4038,17 @@
         if (Array.isArray(data.slides) && data.slides.length > 0) {
           heroSlides = data.slides;
         }
+        if (data.site && typeof data.site === "object") {
+          site = { ...DEFAULT_SITE, ...data.site };
+        }
       }
+      try {
+        localStorage.setItem("bgm_site", JSON.stringify(site));
+      } catch {
+        /* storage may be blocked */
+      }
+      applySiteSettings();
+      if (!settingsDirty) populateSettingsForm();
       renderAllCategoryUI();
       renderHeroSlider();
     });
@@ -3433,6 +4130,8 @@
     });
 
     // Initial render
+    applySiteSettings();
+    populateSettingsForm();
     renderAllCategoryUI();
     renderHeroSlider();
     updateWishlistBadge();
