@@ -380,7 +380,7 @@
 
       <!-- Top Hero Slider -->
       <div id="heroSliderContainer" class="relative rounded-2xl overflow-hidden border border-bgm-border bg-bgm-card mb-5 sm:mb-6 shadow-xl">
-        <div id="heroSlidesTrack" class="relative h-56 sm:h-80 md:h-96 w-full">
+        <div id="heroSlidesTrack" class="relative h-56 sm:h-auto sm:aspect-[7/2] w-full">
           <!-- Populated dynamically from Firestore / default slides -->
         </div>
 
@@ -2640,7 +2640,7 @@
               onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://placehold.co/1400x500/1C1D21/D8BA68?text=BGM+Beyond+Gentlemen';"
               class="w-full h-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent"></div>
+      
             <div class="relative z-10 h-full max-w-2xl px-5 sm:px-14 flex flex-col justify-center">
               <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-bgm-gold mb-1.5 sm:mb-2">
                 ${escapeHtml(slide.tag || "BGM Collection")}
